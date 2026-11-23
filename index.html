@@ -9,7 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@500;600;700;800&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 
 <style>
 /* =========================================================
@@ -590,7 +590,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .totop:hover{background:var(--cream);color:var(--ink)}
 
 /* scene transitions: curtain between sections */
-.curtain{height:14vh;position:relative;pointer-events:none}
+.sec-gap{height:14vh;position:relative;pointer-events:none}
 
 /* =========================================================
    RESPONSIVE
@@ -659,17 +659,278 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+/* =========================================================
+   LOGO (recreated from the official Ciocârliei Houses mark)
+   ========================================================= */
+.lg{display:block;overflow:visible;color:currentColor}
+.lg .lg-frame{fill:none;stroke:currentColor;stroke-width:2.2}
+.lg .lg-l{font-family:'Jost','Plus Jakarta Sans',sans-serif;font-weight:300;font-size:66px;fill:currentColor;text-anchor:middle}
+.lg .lg-a path{fill:none;stroke:currentColor;stroke-width:5.4;stroke-linecap:butt;stroke-linejoin:miter}
+.lg .lg-houses{font-family:'Jost','Plus Jakarta Sans',sans-serif;font-weight:400;font-size:17px;letter-spacing:10px;fill:currentColor;text-anchor:middle}
+.lg .lg-bird path{fill:currentColor}
+.lg .lg-bird .wing{transform-box:fill-box;transform-origin:85% 95%}
+
+/* =========================================================
+   PRELOADER v3
+   ========================================================= */
+.loader{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--gold-hi);display:grid;place-items:center;padding:var(--gutter)}
+.loader__logo{width:min(680px,84vw)}
+.loader__meta{position:absolute;left:var(--gutter);right:var(--gutter);bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:var(--cream)}
+.loader__count{font-family:var(--f-display);font-weight:500;font-size:clamp(44px,8vw,110px);line-height:.8;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.loader__count sup{font-size:.3em;vertical-align:top;margin-left:.1em;color:var(--gold-hi)}
+.loader__note{max-width:260px;font-size:12px;opacity:.6;text-align:right}
+.loader__bar{position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold-hi);transform-origin:left;transform:scaleX(0)}
+
+/* =========================================================
+   CURSOR v3 — drafting compass + circular caption
+   ========================================================= */
+.cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;color:var(--gold-hi);opacity:0;transition:color .6s,opacity .4s}
+.cur.is-live{opacity:1}
+body.is-light .cur{color:var(--gold-ink)}
+.cur__dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:currentColor;transform:rotate(45deg);transition:opacity .3s,width .4s,height .4s,margin .4s;
+  box-shadow:0 0 0 1px rgba(20,22,21,.25)}
+.cur__ring{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;display:grid;place-items:center;
+  transition:width .55s var(--ease),height .55s var(--ease),margin .55s var(--ease)}
+.cur__skew{position:absolute;inset:0;border-radius:50%;transition:background .5s,backdrop-filter .5s}
+.cur__comp{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:spin 14s linear infinite;filter:drop-shadow(0 0 1px rgba(20,22,21,.35))}
+.cur__comp circle{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.cur__comp .tk{stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke;transition:opacity .4s}
+.cur__txt{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);opacity:0;transform:scale(.6);transition:opacity .45s,transform .7s var(--ease);animation:spin 11s linear infinite reverse}
+.cur__txt text{font-family:var(--f-sans);font-size:9.6px;font-weight:600;letter-spacing:2.6px;fill:var(--cream)}
+.cur__ic{position:relative;font-family:var(--f-serif);font-style:italic;font-size:22px;line-height:1;color:var(--cream);opacity:0;transform:scale(.4);transition:opacity .4s,transform .6s var(--ease)}
+.cur.is-link .cur__ring{width:30px;height:30px;margin:-15px 0 0 -15px}
+.cur.is-link .cur__skew{background:color-mix(in srgb,currentColor 18%,transparent)}
+.cur.is-link .cur__dot{width:4px;height:4px;margin:-2px 0 0 -2px}
+.cur.is-view .cur__ring{width:124px;height:124px;margin:-62px 0 0 -62px}
+.cur.is-view .cur__skew{background:rgba(20,22,21,.34);backdrop-filter:blur(8px) saturate(120%);-webkit-backdrop-filter:blur(8px) saturate(120%)}
+.cur.is-view .cur__comp .tk{opacity:0}
+.cur.is-view .cur__txt,.cur.is-view .cur__ic{opacity:1;transform:none}
+.cur.is-view .cur__dot{opacity:0}
+.cur.is-down .cur__ring{transform:scale(.85)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+
+/* =========================================================
+   HEADER v3
+   ========================================================= */
+.logo{display:block;width:clamp(150px,14vw,210px);color:var(--gold-hi);transition:color .8s;padding:0}
+body.is-light .logo{color:var(--gold-ink)}
+.snd,.menu-btn{position:relative;height:40px;border-radius:999px;border:1px solid rgba(244,241,234,.3);display:inline-flex;align-items:center;gap:10px;padding:0 14px;
+  font-size:12px;font-weight:500;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s,color .4s,border-color .4s}
+body.is-light .hdr .snd,body.is-light .hdr .menu-btn{border-color:rgba(24,24,24,.22)}
+.snd:hover,.menu-btn:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.snd .eq{height:12px}
+.snd.is-on .eq i{animation:eq .9s ease-in-out infinite alternate}
+.snd.is-on .eq i:nth-child(2){animation-delay:-.3s}.snd.is-on .eq i:nth-child(3){animation-delay:-.6s}.snd.is-on .eq i:nth-child(4){animation-delay:-.15s}
+.menu-btn{padding:0 8px 0 16px}
+.burger-ic{position:relative;width:26px;height:26px;border-radius:50%;background:var(--gold-hi)}
+body.is-light .hdr .burger-ic{background:var(--gold-ink)}
+.burger-ic i{position:absolute;left:7px;right:7px;height:1.2px;background:var(--ink);transition:transform .5s var(--ease),top .5s var(--ease)}
+body.is-light .hdr .burger-ic i{background:var(--stone)}
+.burger-ic i:nth-child(1){top:10px}.burger-ic i:nth-child(2){top:15px}
+body.menu-open .burger-ic i:nth-child(1){top:12.5px;transform:rotate(45deg)}
+body.menu-open .burger-ic i:nth-child(2){top:12.5px;transform:rotate(-45deg)}
+body.menu-open .hdr{color:var(--cream)}
+body.menu-open .hdr .pills,body.menu-open .hdr .pill--cta,body.menu-open .hdr .lang,body.menu-open .hdr .snd{visibility:hidden}
+body.menu-open .logo{color:var(--gold-hi)}
+body.menu-open .hdr::before{opacity:0}
+
+/* =========================================================
+   CURTAIN (page transitions, fgc-style staggered panels)
+   ========================================================= */
+.curtain{position:fixed;inset:0;height:auto;z-index:180;pointer-events:none;visibility:hidden}
+.curtain.is-busy{pointer-events:auto}
+.curtain__p{position:absolute;top:-2px;bottom:-2px;width:calc(100% / 6 + 2px);background:var(--ink);transform:translateY(-101%);will-change:transform}
+.curtain__p:nth-child(even){background:#181b19}
+.curtain__mid{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;color:var(--gold-hi);visibility:hidden}
+.curtain__mid .lg{width:min(300px,62vw)}
+.curtain__lbl{font-family:var(--f-serif);font-style:italic;font-size:clamp(22px,3vw,34px);color:var(--cream);text-align:center}
+
+/* =========================================================
+   MENU v3 — sections + houses drawn as a mini site plan
+   ========================================================= */
+.menu{position:fixed;inset:0;z-index:95;color:var(--cream);background:var(--ink);overflow:hidden}
+.menu[hidden]{display:none}
+.menu__bg{position:absolute;inset:0;pointer-events:none}
+.menu__bg .mb{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity .9s var(--ease),transform 2.2s var(--ease)}
+.menu__bg .mb.is-on{opacity:.22;transform:none}
+.menu__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 18%,rgba(20,22,21,.6) 60%,rgba(20,22,21,.85))}
+.menu__inner{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);
+  padding:calc(var(--hdr) + 28px) var(--gutter) 36px}
+.menu__nav{display:flex;flex-direction:column;justify-content:center;gap:2px}
+.mi{display:flex;align-items:baseline;gap:18px;padding:6px 0;width:fit-content}
+.mi__n{font-family:var(--f-serif);font-style:italic;font-size:16px;color:var(--gold-hi);width:26px}
+.mi__t{display:block;overflow:hidden;padding:0 .5em .06em 0}
+.mi__w{display:block;font-family:var(--f-display);font-weight:600;font-size:clamp(30px,4.3vw,64px);line-height:1;letter-spacing:-.03em;transition:transform .7s var(--ease),color .4s}
+.mi__w em{font-family:var(--f-serif);font-weight:400;letter-spacing:-.01em}
+.mi:hover .mi__w,.mi.is-cur .mi__w{transform:translateX(14px);color:var(--gold-hi)}
+.menu__nav:hover .mi:not(:hover) .mi__w{opacity:.35}
+.menu__side{display:flex;flex-direction:column;justify-content:center;gap:34px;min-width:0}
+.mh{border:1px solid var(--line-dark);border-radius:8px;padding:18px 18px 14px;background:rgba(255,255,255,.03)}
+.mh__top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.mh__top .eyebrow{color:var(--gold-hi)}
+.mh__leg{display:flex;gap:12px;font-size:11px;opacity:.75}
+.mh__leg span{display:inline-flex;align-items:center;gap:6px}
+.mh__leg i{width:7px;height:7px;border-radius:50%}
+.mh__row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mh__street{position:relative;height:26px;margin:6px 0;display:grid;place-items:center;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.55}
+.mh__street::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(244,241,234,.3)}
+.mh__street span{position:relative;background:var(--ink);padding:0 10px}
+.hb{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;border-radius:6px;transition:background .4s,transform .5s var(--ease)}
+.hb:hover,.hb:focus-visible{background:rgba(255,255,255,.07);transform:translateY(-4px)}
+.hb svg{width:100%;max-width:58px;height:auto;overflow:visible}
+.hb .hl{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.hb .hg{fill:none;stroke:currentColor;stroke-width:1;opacity:.45;stroke-dasharray:2 3}
+.hb .hw{fill:rgba(244,241,234,.06);stroke:currentColor;stroke-width:1;transition:fill .5s}
+.hb:hover .hw,.hb:focus-visible .hw{fill:#E9C98F;filter:drop-shadow(0 0 4px rgba(233,201,143,.8))}
+.hb:hover .hl{stroke-dasharray:160;animation:hdraw 1s var(--ease)}
+@keyframes hdraw{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
+.hb__n{font-family:var(--f-display);font-weight:600;font-size:13px;display:flex;align-items:center;gap:5px}
+.hb__n i{width:6px;height:6px;border-radius:50%}
+.hb.sd{opacity:.42}
+.hb.sd:hover{opacity:.8}
+.hb__tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,6px);white-space:nowrap;font-size:11px;padding:6px 10px;border-radius:8px;background:var(--cream);color:var(--ink);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease);z-index:3}
+.hb:hover .hb__tip,.hb:focus-visible .hb__tip{opacity:1;transform:translate(-50%,0)}
+.mc{display:grid;grid-template-columns:1fr auto;gap:18px 24px;align-items:end}
+.mc__tel{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;user-select:all}
+.mc__mail{font-size:14px;opacity:.75;margin-top:4px;user-select:all}
+.mc__msg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.mc__msg a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;transition:background .4s,color .4s,border-color .4s,transform .5s var(--ease)}
+.mc__msg a:hover{background:var(--gold-hi);color:var(--ink);border-color:var(--gold-hi);transform:translateY(-3px)}
+.mc__msg svg{width:18px;height:18px}
+.menu .lang{border-color:rgba(244,241,234,.25)}
+
+/* =========================================================
+   JURNAL DE ȘANTIER (YouTube films)
+   ========================================================= */
+.yt{color:var(--cream)}
+.yt .sec-head .h-display{grid-column:4/11}
+.yt .sec-head p{grid-column:11/13;font-size:13.5px;opacity:.72}
+.yt__feat{position:relative;display:block;aspect-ratio:21/9;border-radius:6px;overflow:hidden;background:#222}
+.yt__feat .ph{position:absolute;inset:-4% 0;background:center/cover no-repeat;transition:transform 1.4s var(--ease)}
+.yt__feat:hover .ph{transform:scale(1.04)}
+.yt__feat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,22,21,.85),rgba(20,22,21,0) 55%)}
+.yt__fcap{position:absolute;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.yt__fcap h3{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,3.4vw,52px);letter-spacing:-.03em;line-height:1}
+.yt__fcap h3 em{font-family:var(--f-serif);font-weight:400;color:var(--gold-hi)}
+.yt__play{flex-shrink:0;width:clamp(64px,7vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .4s,transform .6s var(--ease)}
+.yt__feat:hover .yt__play{background:var(--gold-hi);color:var(--ink);transform:scale(1.06)}
+.yt__line{position:relative;margin-top:clamp(40px,6vw,80px)}
+.yt__track{position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line-dark)}
+.yt__row{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,22%);gap:18px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
+.yt__row::-webkit-scrollbar{display:none}
+.yc{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+.yc__d{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);height:19px}
+.yc__d i{width:9px;height:9px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 0 4px var(--ink),0 0 0 5px rgba(226,199,159,.35)}
+.yc__ph{position:relative;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:center/cover no-repeat #222;transition:transform .7s var(--ease)}
+.yc__ph::after{content:"";position:absolute;inset:0;background:rgba(20,22,21,.15);transition:background .4s}
+.yc:hover .yc__ph{transform:translateY(-6px)}
+.yc:hover .yc__ph::after{background:rgba(20,22,21,0)}
+.yc__ph b{position:absolute;right:10px;bottom:10px;z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(20,22,21,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.yc__t{font-size:13.5px;opacity:.85}
+.yt__more{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.yt__nav{display:flex;gap:6px}
+.yt__nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;transition:background .4s,color .4s}
+.yt__nav button:hover{background:var(--cream);color:var(--ink)}
+
+/* =========================================================
+   LOCATION v3 — real map (satellite / street), pan & zoom
+   ========================================================= */
+.loc__wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
+.mapmode{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line-dark);margin-bottom:20px}
+.mapmode button{height:34px;padding:0 16px;border-radius:999px;font-size:12px;font-weight:500;opacity:.7;transition:background .4s,color .4s,opacity .3s}
+.mapmode button.is-on{background:var(--cream);color:var(--ink);opacity:1}
+.poi{list-style:none;border-top:1px solid var(--line-dark)}
+.poi li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-dark);cursor:pointer;transition:padding .5s var(--ease),color .4s}
+.poi li .k{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;background:rgba(244,241,234,.12)}
+.poi li .t{font-weight:500;font-size:14.5px}
+.poi li .s{display:block;font-size:11.5px;opacity:.6;margin-top:1px;font-weight:400}
+.poi li .m{font-family:var(--f-serif);font-style:italic;font-size:22px;color:var(--gold-hi);white-space:nowrap}
+.poi li .m small{font-family:var(--f-sans);font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-left:3px;color:var(--cream)}
+.poi li:hover,.poi li.is-on{padding-left:8px}
+.poi li.is-on .k{background:var(--gold-hi);color:var(--ink)}
+.loc__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.mapv{position:relative;aspect-ratio:16/11;border-radius:8px;overflow:hidden;background:#1d2a22;border:1px solid var(--line-dark);cursor:grab;touch-action:pan-y}
+.mapv.is-drag{cursor:grabbing}
+.mapv__stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mapv__img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;transition:opacity .8s var(--ease)}
+.mapv__img.osm{opacity:0;filter:saturate(.75) sepia(.08)}
+.mapv.is-osm .mapv__img.osm{opacity:1}
+.mapv__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mapv__svg line{stroke:#E2C79F;stroke-width:2.5;stroke-dasharray:8 8;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .4s;animation:dash 1.2s linear infinite}
+.mapv__svg line.is-on{opacity:1}
+.mapv__svg circle{fill:rgba(226,199,159,.12);stroke:#E2C79F;stroke-width:1.2;stroke-dasharray:4 6;vector-effect:non-scaling-stroke}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.mp{position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));z-index:2}
+.mp button{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink);background:var(--cream);
+  box-shadow:0 0 0 3px rgba(20,22,21,.35),0 6px 16px rgba(0,0,0,.35);transition:background .3s,transform .4s var(--ease)}
+.mp.is-on button,.mp button:hover{background:#E2C79F;transform:scale(1.18)}
+.mp .tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);white-space:nowrap;padding:7px 11px;border-radius:10px;font-size:12px;color:var(--cream);
+  background:rgba(20,22,21,.75);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.mp:hover .tip,.mp.is-on .tip{opacity:1;transform:translate(-50%,0)}
+.mp--home{z-index:3}
+.mp--home button{width:58px;height:58px;background:var(--ink);color:#E2C79F;box-shadow:0 0 0 2px #E2C79F,0 10px 30px rgba(0,0,0,.5)}
+.mp--home button svg{width:30px;height:30px}
+.mp--home::before,.mp--home::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #E2C79F;animation:pulse 2.6s var(--ease) infinite}
+.mp--home::after{animation-delay:1.3s}
+.mp--home .tip{opacity:1;transform:translate(-50%,0);background:#E2C79F;color:var(--ink);font-weight:600;border-color:#E2C79F}
+.mapv__ctrl{position:absolute;right:14px;top:14px;z-index:4;display:flex;flex-direction:column;gap:6px}
+.mapv__ctrl button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--cream);background:rgba(20,22,21,.6);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,color .3s}
+.mapv__ctrl button:hover{background:var(--cream);color:var(--ink)}
+.mapv__card{position:absolute;left:14px;bottom:34px;z-index:4;width:min(320px,calc(100% - 28px));padding:16px 18px;border-radius:14px;color:var(--cream);
+  background:rgba(20,22,21,.72);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--ease);pointer-events:none}
+.mapv__card.is-on{opacity:1;transform:none}
+.mapv__card h5{font-family:var(--f-display);font-weight:600;font-size:19px;letter-spacing:-.02em}
+.mapv__card p{font-size:12px;opacity:.7;margin-top:2px}
+.mapv__card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
+.mapv__card dt{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.mapv__card dd{font-family:var(--f-display);font-weight:600;font-size:16px;margin-top:2px}
+.mapv__attr{position:absolute;right:8px;bottom:6px;z-index:4;font-size:9.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.mapv__hint{position:absolute;left:14px;top:14px;z-index:4;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(20,22,21,.55);color:var(--cream);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+@media (max-width:1100px){
+  .menu__inner{grid-template-columns:1fr;align-content:start}
+  .menu__nav{justify-content:flex-start}
+  .hdr .lang{display:none}
+  .snd__l{display:none}
+  .loc__wrap{grid-template-columns:1fr}
+  .yt .sec-head p{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .logo{width:132px}
+  .menu-btn__l{display:none}
+  .menu-btn{padding:0 7px}
+  .snd{padding:0 12px}
+  .hdr__right{gap:6px}
+  .mi__w{font-size:30px}
+  .mh{padding:14px 10px 10px}
+  .mh__row{gap:3px}
+  .hb__n{font-size:11px}
+  .hb__tip{display:none}
+  .mc{grid-template-columns:1fr}
+  .yt__feat{aspect-ratio:16/10}
+  .yt__fcap{flex-direction:column;align-items:flex-start}
+  .yt__row{grid-auto-columns:78%}
+  .mapv{aspect-ratio:4/5}
+  .mapv__card{bottom:28px}
+  .loader__meta{flex-direction:column;align-items:flex-start}
+  .loader__note{text-align:left}
+}
 </style>
 </head>
 
 <body class="is-loading">
 
-<!-- ================= PRELOADER ================= -->
+<!-- ================= PRELOADER (logo animation) ================= -->
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__mid">
-    <div class="loader__brand">CIOCÂRLIEI<i>Houses</i></div>
-  </div>
-  <div class="loader__foot">
+  <div class="loader__logo" data-logo="loader"></div>
+  <div class="loader__meta">
     <div class="loader__count"><span id="loadNum">0</span><sup>%</sup></div>
     <p class="loader__note" data-i18n="loader">Arhitectură contemporană în ritmul naturii. Valea Morilor, Chișinău.</p>
   </div>
@@ -677,9 +938,20 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 </div>
 
 <!-- ================= CURSOR ================= -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <div class="cursor__ring"><span class="cursor__label" id="cursorLabel">EXPLOREAZĂ</span></div>
-  <div class="cursor__dot"></div>
+<div class="cur" id="cur" aria-hidden="true">
+  <div class="cur__ring" id="curRing">
+    <span class="cur__skew" id="curSkew"></span>
+    <svg class="cur__comp" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49"/><path class="tk" d="M50 -6V8M50 92v14M-6 50H8M92 50h14"/></svg>
+    <svg class="cur__txt" viewBox="0 0 128 128"><defs><path id="curPath" d="M64 64m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text><textPath href="#curPath" id="curTxt">EXPLOREAZĂ · EXPLOREAZĂ · EXPLOREAZĂ ·</textPath></text></svg>
+    <span class="cur__ic" id="curIc">↗</span>
+  </div>
+  <div class="cur__dot" id="curDot"></div>
+</div>
+
+<!-- ================= PAGE TRANSITION CURTAIN ================= -->
+<div class="curtain" id="curtain" aria-hidden="true">
+  <i class="curtain__p"></i><i class="curtain__p"></i><i class="curtain__p"></i><i class="curtain__p"></i><i class="curtain__p"></i><i class="curtain__p"></i>
+  <div class="curtain__mid" id="curtainMid"><div data-logo="curtain"></div><div class="curtain__lbl" id="curtainLbl"></div></div>
 </div>
 
 <!-- ================= HEADER ================= -->
@@ -690,27 +962,54 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     <a class="pill" href="#proprietati" data-nav="proprietati" data-i18n="nav.props">Proprietăți</a>
     <a class="pill" href="#locatie" data-nav="locatie" data-i18n="nav.loc">Locație</a>
   </nav>
-  <a href="#top" class="logo" aria-label="Ciocârliei Houses — acasă">CIOCÂRLIEI<i>Houses</i></a>
+  <a href="#top" class="logo" id="hdrLogo" aria-label="Ciocârliei Houses — acasă" data-logo="header"></a>
   <div class="hdr__right">
     <div class="lang" role="group" aria-label="Limbă">
       <button class="is-on" data-lang="ro">RO</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
     </div>
-    <a class="pill" href="#contact" data-i18n="nav.contact">Contacte</a>
+    <button class="snd" id="snd" aria-pressed="false" aria-label="Muzică ambientală"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="snd__l" data-i18n="nav.sound">Sunet</span></button>
     <a class="pill pill--cta magnetic" href="#contact"><span data-i18n="nav.cta">Programează <span class="long">vizionare</span></span></a>
-    <button class="burger" id="burger" aria-label="Meniu"><span></span><span></span></button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="menu-btn__l" id="menuLbl" data-i18n="nav.menu">Meniu</span><span class="burger-ic"><i></i><i></i></span></button>
   </div>
 </header>
 
-<div class="mmenu" id="mmenu">
-  <a class="big" href="#arhitectura"><span data-i18n="nav.arch">Arhitectură</span><em>01</em></a>
-  <a class="big" href="#proprietati"><span data-i18n="nav.props">Proprietăți</span><em>02</em></a>
-  <a class="big" href="#locatie"><span data-i18n="nav.loc">Locație</span><em>03</em></a>
-  <a class="big" href="#contact"><span data-i18n="nav.contact">Contacte</span><em>04</em></a>
-  <div class="mmenu__foot">
-    <div class="lang" role="group" aria-label="Limbă">
-      <button class="is-on" data-lang="ro">RO</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
+<!-- ================= MENU ================= -->
+<div class="menu" id="menu" hidden>
+  <div class="menu__bg" id="menuBg">
+    <div class="mb" style="background-image:url('assets/hero.webp')"></div>
+    <div class="mb" style="background-image:url('assets/arch-1.webp')"></div>
+    <div class="mb" style="background-image:url('assets/facade-7.webp')"></div>
+    <div class="mb" style="background-image:url('assets/detail-curte.webp')"></div>
+    <div class="mb" style="background-image:url('assets/plan-general.webp')"></div>
+    <div class="mb" style="background-image:url('assets/yt/dnBtJi8v3o8.webp')"></div>
+    <div class="mb" style="background-image:url('assets/map-sat.webp')"></div>
+    <div class="mb" style="background-image:url('assets/contact.webp')"></div>
+  </div>
+  <div class="menu__inner">
+    <nav class="menu__nav" aria-label="Meniu">
+      <a class="mi" href="#top" data-b="0"><span class="mi__n">00</span><span class="mi__t"><span class="mi__w" data-i18n="nav.home">Acasă</span></span></a>
+      <a class="mi" href="#arhitectura" data-b="1"><span class="mi__n">01</span><span class="mi__t"><span class="mi__w" data-i18n="nav.arch">Arhitectură</span></span></a>
+      <a class="mi" href="#detalii" data-b="2"><span class="mi__n">02</span><span class="mi__t"><span class="mi__w" data-i18n="nav.det">Detalii</span></span></a>
+      <a class="mi" href="#viata" data-b="3"><span class="mi__n">03</span><span class="mi__t"><span class="mi__w" data-i18n="nav.life">Stil de viață</span></span></a>
+      <a class="mi" href="#proprietati" data-b="4"><span class="mi__n">04</span><span class="mi__t"><span class="mi__w" data-i18n="nav.plan">Plan general</span></span></a>
+      <a class="mi" href="#santier" data-b="5"><span class="mi__n">05</span><span class="mi__t"><span class="mi__w" data-i18n="nav.site">Jurnal de șantier</span></span></a>
+      <a class="mi" href="#locatie" data-b="6"><span class="mi__n">06</span><span class="mi__t"><span class="mi__w" data-i18n="nav.loc">Locație</span></span></a>
+      <a class="mi" href="#contact" data-b="7"><span class="mi__n">07</span><span class="mi__t"><span class="mi__w" data-i18n="nav.contact">Contacte</span></span></a>
+    </nav>
+    <div class="menu__side">
+      <div class="mh" id="mh">
+        <div class="mh__top"><span class="eyebrow" data-i18n="menu.houses">Cele 14 case · alege una</span>
+          <span class="mh__leg"><span><i class="dot-av"></i><span data-i18n="st.av">Disponibilă</span></span><span><i class="dot-rs"></i><span data-i18n="st.rs">Rezervată</span></span><span><i class="dot-sd"></i><span data-i18n="st.sd">Vândută</span></span></span></div>
+        <div class="mh__row" id="mhTop"></div>
+        <div class="mh__street"><span>str. Ciocârliei 27/3</span></div>
+        <div class="mh__row" id="mhBot"></div>
+      </div>
+      <div class="mc">
+        <div><div class="mc__tel">+373 60 89 88 08</div><div class="mc__mail">ciocarliei.md@gmail.com</div></div>
+        <div class="lang" role="group" aria-label="Limbă"><button class="is-on" data-lang="ro">RO</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+        <div class="mc__msg" data-social="all"></div>
+      </div>
     </div>
-    <a href="tel:+37360898808" class="muted">+373 60 89 88 08</a>
   </div>
 </div>
 
@@ -751,12 +1050,12 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     <div class="hero__bottom">
       <p><span class="num" data-i18n="hero.n1">Iunie 2027</span><span data-i18n="hero.b1">Darea în exploatare. Un ansamblu privat de 14 case, gândit pentru familiile care aleg liniștea fără a renunța la oraș.</span></p>
       <p class="hide-m"><span class="num">265–305 m²</span><span data-i18n="hero.b2">Case pe două niveluri, cu terasă, garaj pentru două mașini și curte privată de 415–533 m².</span></p>
-      <p class="hide-m"><span class="num">2 min</span><span data-i18n="hero.b3">până la aleile Parcului Valea Morilor. Zece minute până în inima orașului.</span></p>
+      <p class="hide-m"><span class="num">2 min</span><span data-i18n="hero.b3">cu mașina până la Parcul Valea Morilor, aflat la aproximativ 500 m. Centrul orașului e la 3 km.</span></p>
       <div class="social">
         <a href="https://www.facebook.com/ciocarliei.md/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
         <a href="https://www.youtube.com/@ciocarliei" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
         <a href="https://t.me/CiocarlieiHouses" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></a>
-        <a href="https://wa.me/37360898808" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 8.5c0 3 2.5 5.8 5.6 6.3l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z"/></svg></a>
+        <a href="https://api.whatsapp.com/send/?phone=%2B37360898808&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 8.5c0 3 2.5 5.8 5.6 6.3l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z"/></svg></a>
       </div>
     </div>
   </div>
@@ -805,7 +1104,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
       <span>Piatră</span><span class="star">✦</span><em>lumină</em><span class="star">✦</span><span>Lemn</span><span class="star">✦</span><em>liniște</em><span class="star">✦</span><span>Valea Morilor</span><span class="star">✦</span><em>grădină</em><span class="star">✦</span>
     </div>
   </div>
-  <div class="curtain"></div>
+  <div class="sec-gap"></div>
 </section>
 
 <!-- ================= 02 HOTSPOTS (DARK) ================= -->
@@ -956,47 +1255,60 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
   </div>
 </aside>
 
-<!-- ================= 05 LOCATION (FOREST) ================= -->
+<!-- ================= 05 JURNAL DE ȘANTIER (DARK) ================= -->
+<section class="yt" id="santier" data-theme="dark">
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-idx"><span class="n">04</span><span class="l"></span><span class="eyebrow" data-i18n="yt.idx">Jurnal de șantier</span></div>
+      <h2 class="h-display reveal-lines" data-i18n-html="yt.h">Construim<br><em>sub ochii tăi.</em></h2>
+      <p class="reveal" data-i18n="yt.p">Filmul de prezentare și filmările cu drona de pe șantier, publicate pe canalul Ciocârliei Houses.</p>
+    </div>
+    <a class="yt__feat" href="https://www.youtube.com/watch?v=2cWFqEOo3c4" target="_blank" rel="noopener" data-cursor="PLAY">
+      <span class="ph" style="background-image:url('assets/yt/2cWFqEOo3c4.webp')"></span>
+      <span class="yt__fcap"><h3 data-i18n-html="yt.f">Filmul de <em>prezentare</em></h3><span class="yt__play"><svg width="22" height="26" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg></span></span>
+    </a>
+    <div class="yt__line">
+      <span class="yt__track"></span>
+      <div class="yt__row" id="ytRow"></div>
+    </div>
+    <div class="yt__more">
+      <a class="btn magnetic" href="https://www.youtube.com/@ciocarliei" target="_blank" rel="noopener"><span data-i18n="yt.all">Toate filmările pe YouTube</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+      <div class="yt__nav"><button id="ytL" aria-label="Înapoi"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 7H1M6 2L1 7l5 5"/></svg></button><button id="ytR" aria-label="Înainte"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 LOCATION (FOREST) ================= -->
 <section class="loc" id="locatie" data-theme="forest">
   <div class="sec">
     <div class="sec-head">
-      <div class="sec-idx"><span class="n">04</span><span class="l"></span><span class="eyebrow" data-i18n="loc.idx">Locație & stil de viață</span></div>
+      <div class="sec-idx"><span class="n">05</span><span class="l"></span><span class="eyebrow" data-i18n="loc.idx">Locație & stil de viață</span></div>
       <h2 class="h-display reveal-lines" data-i18n-html="loc.h">Aproape de tot.<br><em>Departe de</em> zgomot.</h2>
     </div>
 
     <div class="loc__wrap">
-      <ul class="poi" id="poiList"></ul>
-      <div class="map" id="map">
-        <svg viewBox="0 0 800 550" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(244,241,234,.04)"/></pattern>
-          </defs>
-          <rect width="800" height="550" fill="url(#grid)"/>
-          <path class="park" d="M300 120 C380 70 520 90 560 160 C600 230 560 330 470 350 C390 370 300 330 270 260 C245 200 250 150 300 120Z"/>
-          <path class="lake" d="M360 190 C400 165 470 170 495 205 C515 235 490 275 445 282 C400 290 355 270 345 240 C338 220 342 202 360 190Z"/>
-          <path class="rd m" d="M0 420 C160 400 260 380 360 400 S600 450 800 430"/>
-          <path class="rd m" d="M640 0 C620 120 640 260 700 550"/>
-          <path class="rd m" d="M120 0 C150 140 180 280 150 550"/>
-          <path class="rd" d="M0 300 C120 290 200 300 270 260"/>
-          <path class="rd" d="M560 160 C620 150 700 150 800 170"/>
-          <path class="rd" d="M200 470 C260 470 330 500 360 550"/>
-          <path class="rd" d="M0 120 C80 130 200 110 300 120"/>
-          <path class="rd" d="M470 350 C480 400 500 450 520 550"/>
-          <path class="rd" d="M150 360 C190 340 220 330 250 330"/>
-          <path class="rd" d="M640 260 C700 270 760 260 800 250"/>
-          <text class="lbl s" x="395" y="236">Lacul Valea Morilor</text>
-          <text class="lbl" x="318" y="140">Parcul Valea Morilor</text>
-          <text class="lbl" x="660" y="40">Centru</text>
-          <text class="lbl" x="24" y="410">Str. Ciocârliei</text>
-          <path class="route" id="route" d=""/>
-        </svg>
-        <div class="map__n">N ↑</div>
-        <div class="map__legend" data-i18n="loc.leg">Hartă orientativă · distanțe cu mașina / pe jos</div>
+      <div>
+        <div class="mapmode" role="group" aria-label="Tip hartă"><button class="is-on" data-m="sat" data-i18n="map.sat">Satelit</button><button data-m="osm" data-i18n="map.osm">Hartă</button></div>
+        <ul class="poi" id="poiList"></ul>
+        <div class="loc__links">
+          <a class="btn magnetic" href="https://www.google.com/maps/search/?api=1&amp;query=47.0071294,28.8004043" target="_blank" rel="noopener"><span data-i18n="map.gm">Deschide în Google Maps</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+        </div>
+      </div>
+      <div class="mapv" id="mapv" data-lenis-prevent>
+        <div class="mapv__stage" id="mapStage">
+          <img class="mapv__img sat" src="assets/map-sat.webp" alt="Imagine din satelit a zonei Telecentru – Valea Morilor, Chișinău" draggable="false">
+          <img class="mapv__img osm" src="assets/map-osm.webp" alt="Harta străzilor din zona Telecentru – Valea Morilor, Chișinău" draggable="false">
+          <svg class="mapv__svg" id="mapSvg" viewBox="0 0 2284 2221" preserveAspectRatio="none"><circle id="mapRadius" r="0"/><line id="mapRoute" x1="0" y1="0" x2="0" y2="0"/></svg>
+        </div>
+        <span class="mapv__hint" data-i18n="map.hint">Trage pentru a explora</span>
+        <div class="mapv__ctrl"><button id="mzIn" aria-label="Mărește">+</button><button id="mzOut" aria-label="Micșorează">−</button><button id="mzHome" aria-label="Centrează pe proiect"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5"/><path d="M8 0v4M8 12v4M0 8h4M12 8h4"/></svg></button></div>
+        <div class="mapv__card" id="mapCard" aria-live="polite"></div>
+        <div class="mapv__attr">© OpenStreetMap contributors · Imagini satelit © Esri</div>
       </div>
     </div>
 
     <div class="loc__quote">
-      <p class="reveal-words" data-i18n-html="loc.q">Dimineața începe cu o alergare pe malul lacului, seara se încheie pe terasă, cu orașul aprins la orizont. <em>Între ele — exact viața pe care ți-o dorești.</em></p>
+      <p class="reveal-words" data-i18n-html="loc.q">Dimineața începe cu o plimbare prin Valea Morilor, seara se încheie pe terasă, cu orașul aprins la orizont. <em>Între ele, exact viața pe care ți-o dorești.</em></p>
     </div>
   </div>
 </section>
@@ -1007,7 +1319,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
   <div class="sec">
     <div class="contact__grid">
       <div class="contact__aside">
-        <div class="sec-idx" style="margin-bottom:28px"><span class="n">05</span><span class="l"></span><span class="eyebrow" data-i18n="ct.idx">Vizionare privată</span></div>
+        <div class="sec-idx" style="margin-bottom:28px"><span class="n">06</span><span class="l"></span><span class="eyebrow" data-i18n="ct.idx">Vizionare privată</span></div>
         <h2 class="h-2 reveal-lines" data-i18n-html="ct.h">Te așteptăm<br><em>acasă.</em></h2>
         <p class="reveal" data-i18n="ct.p">Programează o vizită personală. Un consultant îți va prezenta casele, materialele și terenul — în ritmul tău, fără grabă.</p>
         <dl>
@@ -1017,8 +1329,8 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
           <div><dt data-i18n="ct.hrs">Dare în exploatare</dt><dd data-i18n="ct.hrsv">Iunie 2027</dd></div>
         </dl>
         <div class="msg">
-          <a href="https://wa.me/37360898808" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 8.5c0 3 2.5 5.8 5.6 6.3l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z"/></svg>WhatsApp</a>
-          <a href="viber://chat?number=%2B37360898808">Viber</a>
+          <a href="https://api.whatsapp.com/send/?phone=%2B37360898808&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 8.5c0 3 2.5 5.8 5.6 6.3l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z"/></svg>WhatsApp</a>
+          <a href="https://msng.link/o?37360898808=vi" target="_blank" rel="noopener">Viber</a>
           <a href="https://t.me/CiocarlieiHouses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>Telegram</a>
           <a href="https://m.me/ciocarliei.md" target="_blank" rel="noopener">Messenger</a>
         </div>
@@ -1057,7 +1369,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     <div class="foot__row">
       <div><span class="muted">© 2026</span>Ciocârliei Houses</div>
       <div><span class="muted" data-i18n="ft.nav">Navigare</span><a href="#arhitectura" data-i18n="nav.arch">Arhitectură</a> · <a href="#proprietati" data-i18n="nav.props">Proprietăți</a> · <a href="#locatie" data-i18n="nav.loc">Locație</a></div>
-      <div><span class="muted">Social</span><a href="https://www.facebook.com/ciocarliei.md/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@ciocarliei" target="_blank" rel="noopener">YouTube</a> · <a href="https://t.me/CiocarlieiHouses" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/37360898808" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://m.me/ciocarliei.md" target="_blank" rel="noopener">Messenger</a></div>
+      <div><span class="muted">Social</span><a href="https://www.facebook.com/ciocarliei.md/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@ciocarliei" target="_blank" rel="noopener">YouTube</a> · <a href="https://t.me/CiocarlieiHouses" target="_blank" rel="noopener">Telegram</a> · <a href="https://api.whatsapp.com/send/?phone=%2B37360898808&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://m.me/ciocarliei.md" target="_blank" rel="noopener">Messenger</a></div>
       <a href="#top" class="totop magnetic" aria-label="Înapoi sus"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 13V1M2 6l5-5 5 5"/></svg></a>
     </div>
   </footer>
@@ -1067,6 +1379,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
@@ -1135,7 +1448,7 @@ const POIS = [
 const I18N = {
   ru:{ 'nav.home':'Главная','nav.arch':'Архитектура','nav.props':'Дома','nav.loc':'Локация','nav.contact':'Контакты','nav.cta':'Записаться <span class="long">на просмотр</span>',
     'hero.k1':'Кишинёв · Валя Морилор','hero.k2':'Четырнадцать авторских домов, где свет, камень и тишина парка становятся частью каждого дня.','hero.sound':'Звук OFF','hero.film':'Смотреть фильм',
-    'hero.b1':'Архитектура со смыслом рядом с парком. Закрытый квартал из 14 вилл для тех, кто выбирает тишину, не отказываясь от города.','hero.b2':'Двухуровневые дома с панорамными террасами, частным двором и садом.','hero.b3':'до аллей парка Валя Морилор. Десять минут до центра города.','hero.scroll':'Листайте',
+    'hero.b1':'Архитектура со смыслом рядом с парком. Закрытый квартал из 14 вилл для тех, кто выбирает тишину, не отказываясь от города.','hero.b2':'Двухуровневые дома с панорамными террасами, частным двором и садом.','hero.b3':'на машине до парка Валя Морилор, он примерно в 500 м. До центра города 3 км.','hero.scroll':'Листайте',
     'philo.idx':'Философия и архитектура','philo.h':'Дома, которые дышат<br><em>вместе с</em> парком.','philo.lead':'Мы начали с простого вопроса: каким должен быть дом, который не спорит с природой, а <em>продолжает</em> её? Ответ — в спокойных горизонталях, честных материалах и окнах, превращающих каждое время года в картину.',
     'philo.p1':'Каждый из четырнадцати домов задуман как самостоятельный архитектурный объект: чистый объём, выверенные пропорции и прямая связь интерьера, террасы и сада.','philo.p2':'Ничего декоративного. Всё выбрано так, чтобы красиво стареть.',
     'mat.1':'Натуральный камень','mat.1d':'Вентфасад','mat.2':'Термодерево','mat.2d':'Ламели и потолки','mat.3':'Панорамные окна','mat.3d':'Алюминий, трёхкамерный стеклопакет','mat.4':'Просторные террасы','mat.4d':'До 48 м² снаружи',
@@ -1148,7 +1461,7 @@ const I18N = {
     'f.name':'Имя и фамилия','f.phone':'Телефон','f.email':'Email (необязательно)','f.date':'Удобная дата','f.interest':'Меня интересует','f.msg':'Сообщение','f.note':'Ваши данные конфиденциальны и используются только для связи с вами.','f.send':'Отправить заявку','f.ok':'Спасибо.','f.okp':'Заявка принята. Мы свяжемся с вами в течение 24 часов.','ft.nav':'Навигация','loader':'Современная архитектура в ритме природы. Валя Морилор, Кишинёв.' },
   en:{ 'nav.home':'Home','nav.arch':'Architecture','nav.props':'Residences','nav.loc':'Location','nav.contact':'Contact','nav.cta':'Book a <span class="long">private viewing</span>',
     'hero.k1':'Chișinău · Valea Morilor','hero.k2':'Fourteen signature houses where light, stone and the calm of the park become part of everyday life.','hero.sound':'Sound OFF','hero.film':'Watch the full film',
-    'hero.b1':'Meaningful architecture by the park. A private enclave of 14 villas for those who choose quiet without giving up the city.','hero.b2':'Two-level houses with panoramic terraces, a private courtyard and garden.','hero.b3':'to the alleys of Valea Morilor Park. Ten minutes to the city centre.','hero.scroll':'Scroll',
+    'hero.b1':'Meaningful architecture by the park. A private enclave of 14 villas for those who choose quiet without giving up the city.','hero.b2':'Two-level houses with panoramic terraces, a private courtyard and garden.','hero.b3':'by car to Valea Morilor Park, about 500 m away. The city centre is 3 km away.','hero.scroll':'Scroll',
     'philo.idx':'Philosophy & Architecture','philo.h':'Houses that breathe<br><em>with</em> the park.','philo.lead':'We began with a simple question: what does a house look like when it does not compete with nature, but <em>continues</em> it? The answer lies in calm horizontals, honest materials and windows that turn every season into a painting.',
     'philo.p1':'Each of the fourteen houses is conceived as a standalone piece of architecture: pure volume, calibrated proportions and a direct relationship between interior, terrace and garden.','philo.p2':'Nothing is decorative. Everything is chosen to age beautifully.',
     'mat.1':'Natural stone','mat.1d':'Ventilated façade','mat.2':'Thermo-treated wood','mat.2d':'Louvres & ceilings','mat.3':'Panoramic windows','mat.3d':'Aluminium, triple glazing','mat.4':'Generous terraces','mat.4d':'Up to 48 m² outdoor',
@@ -1161,6 +1474,10 @@ const I18N = {
     'f.name':'Full name','f.phone':'Phone','f.email':'Email (optional)','f.date':'Preferred date','f.interest':'I am interested in','f.msg':'Message','f.note':'Your data stays confidential and is used only to contact you.','f.send':'Send request','f.ok':'Thank you.','f.okp':'Your request has been received. We will contact you within 24 hours.','ft.nav':'Navigate','loader':'Contemporary architecture in rhythm with nature. Valea Morilor, Chișinău.' }
 };
 Object.assign(I18N.ru, {
+  'nav.sound':'Звук','nav.menu':'Меню','nav.det':'Детали','nav.life':'Образ жизни','nav.plan':'Генплан','nav.site':'Дневник стройки','menu.houses':'14 домов · выберите свой',
+  'yt.idx':'Дневник стройки','yt.h':'Строим<br><em>у вас на глазах.</em>','yt.p':'Презентационный фильм и съёмки с дрона со стройки, опубликованные на канале Ciocârliei Houses.','yt.f':'Презентационный <em>фильм</em>','yt.all':'Все видео на YouTube',
+  'map.sat':'Спутник','map.osm':'Карта','map.gm':'Открыть в Google Maps','map.hint':'Перетащите, чтобы исследовать',
+  'loc.q':'Утро начинается с прогулки по Валя Морилор, вечер заканчивается на террасе с огнями города на горизонте. <em>Между ними — именно та жизнь, о которой вы мечтаете.</em>',
   'hero.n1':'Июнь 2027','hero.b1':'Сдача в эксплуатацию. Закрытый ансамбль из 14 домов для семей, которые выбирают тишину, не отказываясь от города.',
   'hero.b2':'Двухуровневые дома с террасой, гаражом на две машины и частным двором 415–533 м².','hero.pause':'Пауза',
   'philo.p1':'Каждый из четырнадцати домов задуман как самостоятельный архитектурный объект: чистые объёмы, спокойные пропорции и прямая связь гостиной, террасы и сада.',
@@ -1173,6 +1490,10 @@ Object.assign(I18N.ru, {
   'cat.plan':'Смотреть план дома','cat.btn':'Записаться на просмотр','cat.note':'Цены указаны по данным ciocarliei.md','f.interest':'Меня интересует'
 });
 Object.assign(I18N.en, {
+  'nav.sound':'Sound','nav.menu':'Menu','nav.det':'Details','nav.life':'Lifestyle','nav.plan':'Site plan','nav.site':'Site journal','menu.houses':'14 houses · pick yours',
+  'yt.idx':'Site journal','yt.h':'Built<br><em>in plain sight.</em>','yt.p':'The presentation film and drone footage from the building site, published on the Ciocârliei Houses channel.','yt.f':'The presentation <em>film</em>','yt.all':'All films on YouTube',
+  'map.sat':'Satellite','map.osm':'Map','map.gm':'Open in Google Maps','map.hint':'Drag to explore',
+  'loc.q':'Mornings begin with a walk through Valea Morilor, evenings end on the terrace with the city glowing on the horizon. <em>In between, exactly the life you want.</em>',
   'hero.n1':'June 2027','hero.b1':'Completion date. A private enclave of 14 houses for families who choose quiet without giving up the city.',
   'hero.b2':'Two-level houses with a terrace, a double garage and a private courtyard of 415–533 m².','hero.pause':'Pause',
   'philo.p1':'Each of the fourteen houses is conceived as a standalone piece of architecture: pure volumes, calm proportions and a direct link between living room, terrace and garden.',
@@ -1199,7 +1520,7 @@ function setLang(l){
   const on = $('.fac button.is-on'); if (on) setSplitCap(on);
   movePill();
   pauseLabel();
-  relabelCatalog();
+  relabelCatalog(); relabelV3();
   if (hsOn > -1) openHS(hsOn);
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -1265,38 +1586,10 @@ if (window.Lenis && !reduced){
   lenis.stop();
 } else if (hasG) gsap.registerPlugin(ScrollTrigger);
 
-$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const id = a.getAttribute('href'); if (id.length < 2 && id !== '#') return;
-  const t = id === '#top' ? 0 : $(id); if (t === null) return;
-  e.preventDefault(); document.body.classList.remove('menu-open');
-  if (lenis) lenis.scrollTo(t, { duration:1.6, offset:0 }); else (t === 0 ? scrollTo({top:0,behavior:'smooth'}) : t.scrollIntoView({behavior:'smooth'}));
-}));
-$('#burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
 
 /* =========================================================
    PRELOADER
    ========================================================= */
-function runLoader(done){
-  const num = $('#loadNum'), bar = $('#loadBar');
-  if (!hasG){ $('#loader').remove(); document.body.classList.remove('is-loading'); done(); return; }
-  const o = { v:0 };
-  // progress tied to real loading of hero media where possible, min 2.2s
-  let ready = false;
-  const poster = new Image(); poster.onload = poster.onerror = () => ready = true; poster.src = $('#heroPoster').style.backgroundImage.slice(5,-2);
-  setTimeout(() => ready = true, 4000);
-  const tl = gsap.timeline();
-  tl.to(o, { v:84, duration:1.8, ease:'power2.inOut', onUpdate:() => { num.textContent = Math.round(o.v); bar.style.transform = `scaleX(${o.v/100})`; } })
-    .add(() => {
-      tl.pause();
-      const wait = () => ready ? tl.resume() : setTimeout(wait, 60);
-      wait();
-    })
-    .to(o, { v:100, duration:.6, ease:'power1.out', onUpdate:() => { num.textContent = Math.round(o.v); bar.style.transform = `scaleX(${o.v/100})`; } })
-    .to('.loader__mid, .loader__foot', { yPercent:-30, opacity:0, duration:.7, ease:'power3.in' }, '+=.15')
-    .to('#loader', { clipPath:'inset(0 0 100% 0)', duration:1.1, ease:'expo.inOut' }, '-=.25')
-    .add(() => { $('#loader').remove(); document.body.classList.remove('is-loading'); done(); }, '-=.55');
-}
-
 /* =========================================================
    INTRO + SCROLL ANIMATIONS
    ========================================================= */
@@ -1410,20 +1703,6 @@ if (lenis) lenis.on('scroll', e => onScroll(e.scroll)); else addEventListener('s
    CURSOR + MAGNETIC
    ========================================================= */
 if (fine){
-  const c = $('#cursor'), ring = $('.cursor__ring', c), dot = $('.cursor__dot', c), lbl = $('#cursorLabel');
-  let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
-  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate3d(${mx}px,${my}px,0)`; }, { passive:true });
-  const loop = () => { rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.transform = `translate3d(${rx}px,${ry}px,0)`; requestAnimationFrame(loop); };
-  loop();
-  document.addEventListener('mouseover', e => {
-    const v = e.target.closest('[data-cursor]');
-    const l = e.target.closest('a,button,input,textarea,label');
-    if (v && !l){ lbl.textContent = v.dataset.cursor; c.classList.add('is-view'); c.classList.remove('is-link'); }
-    else if (l){ c.classList.add('is-link'); c.classList.remove('is-view'); }
-    else c.classList.remove('is-view','is-link');
-  });
-  document.addEventListener('mouseleave', () => c.style.opacity = 0);
-  document.addEventListener('mouseenter', () => c.style.opacity = 1);
 
   $$('.magnetic').forEach(m => {
     m.addEventListener('mousemove', e => {
@@ -1859,36 +2138,6 @@ function relabelCatalog(){
 }
 
 /* =========================================================
-   LOCATION MAP
-   ========================================================= */
-const map = $('#map'), poiList = $('#poiList'), route = $('#route');
-POIS.forEach((p, i) => {
-  const li = document.createElement('li'); li.dataset.i = i;
-  li.innerHTML = `<span class="t">${p.t}<span class="s">${p.s}</span></span><span class="m">${p.m ? `${p.m}<small>${p.u}</small>` : '<small class="near">în apropiere</small>'}</span>`;
-  poiList.appendChild(li);
-  const pin = document.createElement('div'); pin.className = 'pin'; pin.dataset.i = i;
-  pin.style.left = p.x + '%'; pin.style.top = p.y + '%';
-  pin.innerHTML = `<button aria-label="${p.t}"></button><span class="tip">${p.t}${p.m ? `<b>${p.m} ${p.u}</b>` : ''}</span>`;
-  map.appendChild(pin);
-});
-const home = document.createElement('div'); home.className = 'pin pin--home'; home.style.left = '18.75%'; home.style.top = '76%';
-home.innerHTML = `<button aria-label="Ciocârliei Houses"></button><span class="tip">Ciocârliei Houses</span>`;
-map.appendChild(home);
-function selPoi(i){
-  $$('.poi li').forEach(l => l.classList.toggle('is-on', +l.dataset.i === i));
-  $$('.pin:not(.pin--home)').forEach(p => p.classList.toggle('is-on', +p.dataset.i === i));
-  if (i < 0){ route.classList.remove('is-on'); return; }
-  const px = POIS[i].x * 8, py = POIS[i].y * 5.5;
-  route.setAttribute('d', `M150 418 C${150 + (px - 150) * .55} 418 ${px} ${418 + (py - 418) * .45} ${px} ${py}`); route.classList.add('is-on');
-}
-$$('.poi li, .pin:not(.pin--home)').forEach(el => {
-  el.addEventListener('mouseenter', () => selPoi(+el.dataset.i));
-  el.addEventListener('click', () => selPoi(+el.dataset.i));
-});
-poiList.addEventListener('mouseleave', () => selPoi(-1));
-map.addEventListener('mouseleave', () => selPoi(-1));
-
-/* =========================================================
    FORM
    ========================================================= */
 const form = $('#form');
@@ -1913,6 +2162,493 @@ form.addEventListener('submit', e => {
   }, 1200);
 });
 $$('.fld input, .fld textarea').forEach(f => f.addEventListener('input', () => f.closest('.fld').classList.remove('err')));
+
+/* =========================================================
+   V3 — logo, curtain transitions, menu, cursor, sound, films, map
+   ========================================================= */
+const hasMP = hasG && typeof window.MotionPathPlugin !== 'undefined';
+if (hasMP) gsap.registerPlugin(MotionPathPlugin);
+const T3 = {
+  ro:{ explore:'EXPLOREAZĂ', play:'PLAY', plan:'PLAN', drone:'Filmare cu drona', struct:'Structura caselor', menu:'Meniu', close:'Închide',
+       walk:'Pe jos', car:'Cu mașina', dist:'Distanță', line:'linie dreaptă', near:'în apropiere', house:'Casa',
+       labels:{ '#top':'Acasă', '#arhitectura':'Arhitectură', '#detalii':'Detalii', '#viata':'Stil de viață', '#proprietati':'Plan general', '#santier':'Jurnal de șantier', '#locatie':'Locație', '#contact':'Contacte' } },
+  ru:{ explore:'СМОТРЕТЬ', play:'PLAY', plan:'ПЛАН', drone:'Съёмка с дрона', struct:'Каркас домов', menu:'Меню', close:'Закрыть',
+       walk:'Пешком', car:'На машине', dist:'Расстояние', line:'по прямой', near:'рядом', house:'Дом',
+       labels:{ '#top':'Главная', '#arhitectura':'Архитектура', '#detalii':'Детали', '#viata':'Образ жизни', '#proprietati':'Генплан', '#santier':'Дневник стройки', '#locatie':'Локация', '#contact':'Контакты' } },
+  en:{ explore:'EXPLORE', play:'PLAY', plan:'PLAN', drone:'Drone footage', struct:'House structures', menu:'Menu', close:'Close',
+       walk:'Walk', car:'Drive', dist:'Distance', line:'straight line', near:'nearby', house:'House',
+       labels:{ '#top':'Home', '#arhitectura':'Architecture', '#detalii':'Details', '#viata':'Lifestyle', '#proprietati':'Site plan', '#santier':'Site journal', '#locatie':'Location', '#contact':'Contact' } }
+};
+const t3 = () => T3[LANG] || T3.ro;
+
+/* ---------- social icons (official accounts) ---------- */
+const SOC = {
+  fb:['https://www.facebook.com/ciocarliei.md/','Facebook','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>'],
+  yt:['https://www.youtube.com/@ciocarliei','YouTube','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>'],
+  wa:['https://api.whatsapp.com/send/?phone=%2B37360898808&text&type=phone_number&app_absent=0','WhatsApp','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 8.5c0 3 2.5 5.8 5.6 6.3l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z"/></svg>'],
+  vi:['https://msng.link/o?37360898808=vi','Viber','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3c5 0 8.5 2.4 8.5 7.4S17 18 12 18c-.9 0-1.8-.1-2.6-.3L6 20.5v-3.6C4.3 15.5 3.5 13.3 3.5 10.4 3.5 5.4 7 3 12 3z"/><path d="M9.3 7.6l1 1.9-.6.7c.5 1 1.3 1.8 2.3 2.3l.7-.6 1.9 1-.5 1.2c-2.6-.2-4.9-2.5-5.1-5.1z"/></svg>'],
+  tg:['https://t.me/CiocarlieiHouses','Telegram','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>'],
+  ms:['https://m.me/ciocarliei.md','Messenger','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3C7 3 3 6.7 3 11.3c0 2.6 1.3 4.9 3.3 6.4V21l3-1.7c.9.3 1.8.4 2.7.4 5 0 9-3.7 9-8.3S17 3 12 3z"/><path d="M7.5 13.6l3-3.3 2.2 2 3.8-3.9-3 3.3-2.2-2z"/></svg>']
+};
+$$('[data-social="all"]').forEach(el => {
+  el.innerHTML = Object.values(SOC).map(([u, n, i]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${i}</a>`).join('');
+});
+
+/* ---------- logo (recreated from the official mark: Â as a house, lark inside) ---------- */
+const LG_X = [70, 139, 208, 277, 346, 415, 484, 553, 622, 691];
+const LG_C = ['C', 'I', 'O', 'C', '', 'R', 'L', 'I', 'E', 'I'];
+const BIRD = `<g class="lg-bird"><g class="lg-bird-in">
+  <path class="wing w2" opacity=".55" d="M2-3C0-13-4-21-12-27C-10-17-8-9-5 0Z"/>
+  <path d="M-17 1L-34-4L-31 2L-34 8Z"/>
+  <path d="M-18 2C-12-4 2-7 12-4C16-3 18-6 22-6C26-6 28-3 29 0L35 1L29 3C27 7 21 9 14 9C3 11-9 9-18 2Z"/>
+  <path class="wing w1" d="M-2-2C-6-14-14-24-28-28C-20-18-14-10-9 1Z"/></g></g>`;
+function logoSVG(){
+  return `<svg class="lg" viewBox="0 0 760 150" role="img" aria-label="Ciocârliei Houses">
+    <path class="lg-frame" d="M262 133H6V6H754V133H498" pathLength="1"/>
+    ${LG_C.map((c, i) => c ? `<text class="lg-l" x="${LG_X[i]}" y="98">${c}</text>` : '').join('')}
+    <g class="lg-a" transform="translate(346 0)"><path class="lg-ab" d="M-24 98L0 50L24 98" pathLength="1"/><path class="lg-roof" d="M-13 41L0 29L13 41"/></g>
+    <text class="lg-houses" x="385" y="139">HOUSES</text>${BIRD}</svg>`;
+}
+const LAND = { x:346, y:85, scale:.46 };
+$$('[data-logo]').forEach(el => {
+  el.innerHTML = logoSVG();
+  const b = $('.lg-bird', el);
+  if (hasG) { gsap.set(b, { transformOrigin:'50% 60%', x:LAND.x, y:LAND.y, scale:LAND.scale }); gsap.set($$('.wing', el), { scaleY:.3, transformOrigin:'85% 95%' }); }
+  else b.setAttribute('transform', `translate(${LAND.x} ${LAND.y}) scale(${LAND.scale})`);
+});
+fitAll && setTimeout(fitAll, 0);
+
+function flapOn(root){ return gsap.fromTo($$('.wing', root), { scaleY:1 }, { scaleY:-.75, duration:.12, repeat:-1, yoyo:true, ease:'sine.inOut', transformOrigin:'85% 95%' }); }
+function fold(root){ gsap.to($$('.wing', root), { scaleY:.3, duration:.3, transformOrigin:'85% 95%' }); }
+
+/* full intro: frame draws, the lark flies across while the word forms, then lands in the Â */
+function logoIntro(root){
+  const tl = gsap.timeline();
+  const bird = $('.lg-bird', root), letters = $$('.lg-l', root), FL = 2.6, S0 = .15;
+  gsap.set($('.lg-frame', root), { strokeDasharray:1, strokeDashoffset:1 });
+  gsap.set($('.lg-ab', root), { strokeDasharray:1, strokeDashoffset:1 });
+  gsap.set(letters, { opacity:0, y:24 });
+  gsap.set($('.lg-roof', root), { opacity:0, y:-34 });
+  gsap.set($('.lg-houses', root), { opacity:0, letterSpacing:'34px' });
+  gsap.set(bird, { x:-110, y:70, scale:.95, rotation:0 });
+  const flap = flapOn(root);
+  tl.to($('.lg-frame', root), { strokeDashoffset:0, duration:2.3, ease:'power2.inOut' }, 0);
+  if (hasMP) {
+    tl.to(bird, { duration:FL, ease:'power1.inOut', motionPath:{ path:[{x:-110,y:70},{x:90,y:122},{x:240,y:24},{x:420,y:120},{x:600,y:20},{x:735,y:92},{x:610,y:150},{x:470,y:-24},{x:LAND.x,y:LAND.y}], curviness:1.3, autoRotate:true } }, S0);
+  } else {
+    tl.to(bird, { x:LAND.x, y:LAND.y, duration:FL, ease:'power2.inOut' }, S0);
+  }
+  tl.to(bird, { scale:LAND.scale, duration:.8, ease:'power2.in' }, S0 + FL - .8)
+    .to(bird, { rotation:0, duration:.35, ease:'power2.out' }, S0 + FL);
+  letters.forEach(l => {
+    const x = +l.getAttribute('x');
+    tl.to(l, { opacity:1, y:0, duration:.9, ease:'expo.out' }, S0 + FL * .7 * ((x + 110) / 850));
+  });
+  tl.to($('.lg-ab', root), { strokeDashoffset:0, duration:.8, ease:'power2.inOut' }, S0 + FL * .7 * (456 / 850))
+    .to($('.lg-roof', root), { opacity:1, y:0, duration:.7, ease:'back.out(3)' }, S0 + FL - .05)
+    .add(() => { flap.kill(); fold(root); }, S0 + FL)
+    .to($('.lg-houses', root), { opacity:1, letterSpacing:'10px', duration:1.2, ease:'expo.out' }, S0 + FL - .2);
+  return tl;
+}
+/* hover replay: the lark takes off, loops over the word and lands back home */
+function logoHover(root){
+  if (!hasG || root._busy) return; root._busy = true;
+  const bird = $('.lg-bird', root), flap = flapOn(root);
+  const tl = gsap.timeline({ onComplete:() => { root._busy = false; } });
+  if (hasMP) tl.to(bird, { duration:1.7, ease:'power1.inOut', motionPath:{ path:[{x:LAND.x,y:LAND.y},{x:300,y:8},{x:150,y:40},{x:230,y:122},{x:500,y:30},{x:430,y:-26},{x:LAND.x,y:LAND.y}], curviness:1.4, autoRotate:true } }, 0);
+  else tl.to(bird, { y:LAND.y - 40, duration:.85, yoyo:true, repeat:1, ease:'sine.inOut' }, 0);
+  tl.to(bird, { scale:.62, duration:.5, ease:'power2.out' }, 0)
+    .to(bird, { scale:LAND.scale, duration:.5, ease:'power2.in' }, 1.2)
+    .to(bird, { rotation:0, duration:.3 }, 1.7)
+    .add(() => { flap.kill(); fold(root); }, 1.7)
+    .to($$('.lg-l', root), { y:-9, duration:.28, stagger:.045, yoyo:true, repeat:1, ease:'sine.inOut' }, .15)
+    .to($('.lg-roof', root), { y:-14, duration:.25, yoyo:true, repeat:1, ease:'power2.out' }, 1.55);
+}
+const hdrLogo = $('#hdrLogo');
+hdrLogo.addEventListener('mouseenter', () => logoHover(hdrLogo));
+$('.loader__logo') && $('.loader__logo').addEventListener('mouseenter', e => { if (!e.currentTarget._intro) logoHover(e.currentTarget); });
+
+/* ---------- preloader (replaces v2) ---------- */
+function runLoader(done){
+  const L = $('#loader'), num = $('#loadNum'), bar = $('#loadBar');
+  if (!hasG) { L.remove(); document.body.classList.remove('is-loading'); done(); return; }
+  let ready = false;
+  const poster = new Image(); poster.onload = poster.onerror = () => ready = true; poster.src = 'assets/hero.webp';
+  setTimeout(() => ready = true, 4500);
+  const lr = $('.loader__logo'); lr._intro = true;
+  const intro = logoIntro(lr);
+  const o = { v:0 }, upd = () => { num.textContent = Math.round(o.v); bar.style.transform = `scaleX(${o.v / 100})`; };
+  const tl = gsap.timeline();
+  tl.to(o, { v:88, duration:3.1, ease:'power2.inOut', onUpdate:upd })
+    .add(() => { tl.pause(); const w = () => ready ? tl.resume() : setTimeout(w, 60); w(); })
+    .to(o, { v:100, duration:.45, ease:'power1.out', onUpdate:upd })
+    .add(() => { lr._intro = false; }, '+=.2')
+    .to('.loader__meta', { opacity:0, y:20, duration:.5, ease:'power2.in' }, '+=.35')
+    .to(lr, { scale:.94, opacity:0, duration:.6, ease:'power2.in' }, '<')
+    .add(() => {
+      L.style.background = 'transparent';
+      const P = $$('.curtain__p'); const C = $('#curtain');
+      gsap.set(C, { visibility:'visible' }); gsap.set(P, { yPercent:0 });
+      L.remove(); document.body.classList.remove('is-loading'); done();
+      gsap.to(P, { yPercent:101, duration:.75, stagger:.05, ease:'power3.inOut', onComplete:() => { gsap.set(P, { yPercent:-101 }); gsap.set(C, { visibility:'hidden' }); } });
+    });
+}
+
+/* ---------- curtain page transitions (fgc-style) ---------- */
+const curtain = $('#curtain'), cPanels = $$('.curtain__p'), cMid = $('#curtainMid');
+cPanels.forEach((el, i) => { el.style.left = (i * 100 / cPanels.length) + '%'; });
+let tBusy = false;
+function curtainSwap(label, mid){
+  return new Promise(res => {
+    if (!hasG || reduced) { mid && mid(); res(); return; }
+    tBusy = true; curtain.classList.add('is-busy');
+    $('#curtainLbl').textContent = label || '';
+    const lg = $('[data-logo="curtain"]', cMid);
+    gsap.set(curtain, { visibility:'visible' }); gsap.set(cMid, { autoAlpha:0, y:16 });
+    let flap;
+    gsap.timeline({ onComplete:() => { tBusy = false; curtain.classList.remove('is-busy'); gsap.set(curtain, { visibility:'hidden' }); gsap.set(cPanels, { yPercent:-101 }); res(); } })
+      .fromTo(cPanels, { yPercent:-101 }, { yPercent:0, duration:.55, stagger:.045, ease:'power3.inOut' })
+      .to(cMid, { autoAlpha:1, y:0, duration:.45, ease:'power2.out' }, '-=.2')
+      .add(() => { flap = flapOn(lg); mid && mid(); })
+      .to({}, { duration:.45 })
+      .add(() => { flap && flap.kill(); fold(lg); })
+      .to(cMid, { autoAlpha:0, y:-16, duration:.3, ease:'power2.in' })
+      .to(cPanels, { yPercent:101, duration:.6, stagger:.045, ease:'power3.inOut' }, '-=.1');
+  });
+}
+function jump(target){
+  const el = target === '#top' ? 0 : (typeof target === 'string' ? $(target) : target);
+  if (el === null) return;
+  if (lenis) lenis.scrollTo(el, { immediate:true, force:true });
+  else el === 0 ? scrollTo(0, 0) : el.scrollIntoView();
+  if (hasG) ScrollTrigger.update();
+}
+function riseIn(target){
+  if (!hasG || target === '#top') return;
+  const el = $(target); if (!el) return;
+  gsap.fromTo($$('.sec-head .mask>span, .split__sub .mask>span', el), { yPercent:110 }, { yPercent:0, duration:1.1, stagger:.08, ease:'expo.out' });
+}
+function go(target, opts = {}){
+  if (tBusy) return;
+  const label = opts.label || t3().labels[target] || '';
+  curtainSwap(label, () => {
+    if (menuOpen) hideMenu();
+    if (typeof closeHouse === 'function') closeHouse();
+    if (typeof closeLb === 'function') closeLb();
+    jump(target);
+    opts.mid && opts.mid();
+  }).then(() => { riseIn(target); opts.after && opts.after(); });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+  const href = a.getAttribute('href'); if (href.length < 2) return;
+  if (href !== '#top' && !$(href)) return;
+  e.preventDefault(); go(href);
+});
+
+/* ---------- menu ---------- */
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+let menuOpen = false;
+const houseIcon = t => t === 'P+1E'
+  ? `<svg viewBox="0 0 60 46" aria-hidden="true"><path class="hg" d="M2 42H58"/><path class="hl" d="M9 42V25H40V42"/><path class="hl" d="M15 25V9H53V25H40"/><rect class="hw" x="20" y="13" width="13" height="8"/><rect class="hw" x="37" y="13" width="11" height="8"/><rect class="hw" x="13" y="29" width="14" height="13"/><path class="hl" d="M32 42V31H37V42"/></svg>`
+  : `<svg viewBox="0 0 60 46" aria-hidden="true"><path class="hg" d="M2 34C20 30 40 30 58 36"/><path class="hl" d="M5 31V14H55V31"/><path class="hl" d="M12 43V32H48V43"/><path class="hl" d="M3 14H57"/><rect class="hw" x="10" y="18" width="16" height="9"/><rect class="hw" x="30" y="18" width="20" height="9"/><rect class="hw" x="17" y="35" width="11" height="6"/><rect class="hw" x="32" y="35" width="11" height="6"/></svg>`;
+function buildMenuHouses(){
+  const L = CL[LANG];
+  ['#mhTop', '#mhBot'].forEach((sel, r) => {
+    $(sel).innerHTML = HOUSES.filter(h => r === 0 ? h.n <= 7 : h.n > 7).map(h => `
+      <button class="hb ${h.st}" data-n="${h.n}" aria-label="${L.house} ${h.n}, ${L[h.st]}">
+        <span class="hb__tip">${L.house} ${h.n} · ${String(h.a).replace('.', ',')} m² · ${L[h.st]}</span>
+        ${houseIcon(h.t)}<span class="hb__n"><i class="dot-${h.st}"></i>${h.n}</span></button>`).join('');
+  });
+  $$('.hb').forEach(b => b.addEventListener('click', () => {
+    const n = +b.dataset.n;
+    go('#proprietati', { label:`${t3().house} ${n}`, after:() => openHouse(n) });
+  }));
+}
+buildMenuHouses();
+const mbs = $$('#menuBg .mb');
+$$('.mi').forEach(m => m.addEventListener('mouseenter', () => mbs.forEach((b, i) => b.classList.toggle('is-on', i === +m.dataset.b))));
+function showMenu(){
+  menu.hidden = false; menuOpen = true; document.body.classList.add('menu-open');
+  menuBtn.setAttribute('aria-expanded', 'true'); $('#menuLbl').textContent = t3().close;
+  if (lenis) lenis.stop();
+  const cur = $$('.pills .pill').find(p => p.classList.contains('is-active'));
+  $$('.mi').forEach(m => m.classList.toggle('is-cur', cur && m.getAttribute('href') === cur.getAttribute('href')));
+  const ci = $$('.mi').findIndex(m => m.classList.contains('is-cur'));
+  mbs.forEach((b, i) => b.classList.toggle('is-on', i === Math.max(0, ci)));
+}
+function hideMenu(){
+  menu.hidden = true; menuOpen = false; document.body.classList.remove('menu-open');
+  menuBtn.setAttribute('aria-expanded', 'false'); $('#menuLbl').textContent = t3().menu;
+  if (lenis) lenis.start();
+}
+function openMenu(){
+  if (tBusy) return;
+  curtainSwap('', showMenu).then(() => {
+    if (!hasG) return;
+    gsap.fromTo('.mi__w', { yPercent:110 }, { yPercent:0, duration:1, stagger:.05, ease:'expo.out' });
+    gsap.fromTo('.menu__side > *', { y:30, opacity:0 }, { y:0, opacity:1, duration:1, stagger:.1, ease:'expo.out' });
+    gsap.fromTo('.hb', { y:16, opacity:0 }, { y:0, opacity:1, duration:.7, stagger:.03, ease:'expo.out', delay:.2, clearProps:'transform,opacity' });
+  });
+}
+function closeMenu(){
+  if (tBusy) return;
+  if (hasG) gsap.to('.mi__w', { yPercent:-110, duration:.35, stagger:.02, ease:'power3.in' });
+  curtainSwap('', hideMenu);
+}
+menuBtn.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) closeMenu(); });
+
+/* ---------- cursor v3 ---------- */
+if (fine){
+  const c = $('#cur'), ring = $('#curRing'), dot = $('#curDot'), txt = $('#curTxt'), ic = $('#curIc');
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate3d(${mx}px,${my}px,0) rotate(45deg)`; if (!c.classList.contains('is-live')) { rx = mx; ry = my; c.classList.add('is-live'); } }, { passive:true });
+  const loop = () => {
+    rx += (mx - rx) * .17; ry += (my - ry) * .17;
+    const dx = mx - rx, dy = my - ry, v = Math.min(Math.hypot(dx, dy), 80), k = c.classList.contains('is-view') ? .25 : 1;
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0) rotate(${ang}deg) scale(${1 + v / 260 * k},${1 - v / 520 * k}) rotate(${-ang}deg)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+  const setLabel = lab => {
+    const T = t3(), key = { 'EXPLOREAZĂ':'explore', 'PLAY':'play', 'PLAN':'plan' }[lab] || 'explore';
+    const w = T[key]; txt.textContent = `${w} · ${w} · ${w} · `;
+    ic.textContent = key === 'play' ? '▶' : key === 'plan' ? '⌖' : '↗';
+  };
+  document.addEventListener('mouseover', e => {
+    const v = e.target.closest('[data-cursor]');
+    const l = e.target.closest('a,button,input,textarea,label,select,.lot,.hc');
+    if (v && (!l || l === v || v.contains(l) === false)) { setLabel(v.dataset.cursor); c.classList.add('is-view'); c.classList.remove('is-link'); }
+    else if (l) { c.classList.add('is-link'); c.classList.remove('is-view'); }
+    else c.classList.remove('is-view', 'is-link');
+  });
+  addEventListener('mousedown', () => c.classList.add('is-down'));
+  addEventListener('mouseup', () => c.classList.remove('is-down'));
+  document.addEventListener('mouseleave', () => c.classList.remove('is-live'));
+  document.addEventListener('mouseenter', () => c.classList.add('is-live'));
+}
+
+/* ---------- ambient sound (generated live with Web Audio: warm pads, soft bells, a distant lark) ---------- */
+const Amb = (() => {
+  let ctx, master, bus, on = false, timers = [];
+  const rnd = (a, b) => a + Math.random() * (b - a), N = n => 440 * Math.pow(2, (n - 69) / 12);
+  function impulse(sec, decay){
+    const len = ctx.sampleRate * sec, b = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return b;
+  }
+  function pan(node){ if (!ctx.createStereoPanner) return node; const p = ctx.createStereoPanner(); p.pan.value = rnd(-.7, .7); node.connect(p); return p; }
+  function init(){
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    const comp = ctx.createDynamicsCompressor(); comp.connect(master);
+    const verb = ctx.createConvolver(); verb.buffer = impulse(5, 2.4);
+    const wet = ctx.createGain(); wet.gain.value = .7; verb.connect(wet); wet.connect(comp);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+    bus = ctx.createGain(); bus.connect(lp); lp.connect(comp); lp.connect(verb);
+    // soft wind (brown noise through a breathing band-pass)
+    const nb = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate), nd = nb.getChannelData(0); let last = 0;
+    for (let i = 0; i < nd.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; nd[i] = last * 3.5; }
+    const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+    const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 520; nf.Q.value = .6;
+    const ng = ctx.createGain(); ng.gain.value = .045;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = .06; const lg = ctx.createGain(); lg.gain.value = .03; lfo.connect(lg); lg.connect(ng.gain);
+    ns.connect(nf); nf.connect(ng); ng.connect(comp); ns.start(); lfo.start();
+  }
+  const CH = [[50, 57, 62, 66, 69, 76], [47, 54, 59, 62, 66, 73], [43, 50, 55, 59, 62, 69], [45, 52, 57, 61, 64, 71]];
+  let ci = 0;
+  function pad(){
+    const t = ctx.currentTime, dur = 9.5;
+    CH[ci++ % CH.length].forEach((n, k) => [0, 1].forEach(dt => {
+      const o = ctx.createOscillator(); o.type = dt ? 'triangle' : 'sine'; o.frequency.value = N(n); o.detune.value = dt ? rnd(-9, 9) : 0;
+      const g = ctx.createGain(), a = .02 / (1 + k * .18);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 3.4); g.gain.setValueAtTime(a, t + dur - 3); g.gain.linearRampToValueAtTime(0, t + dur + 2.5);
+      o.connect(g); pan(g).connect(bus); o.start(t); o.stop(t + dur + 3);
+    }));
+  }
+  function bell(){
+    const sc = [74, 76, 78, 81, 83, 86, 88], n = sc[Math.floor(Math.random() * sc.length)], t = ctx.currentTime;
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+    o.frequency.value = N(n); o2.frequency.value = N(n) * 2.01; g2.gain.value = .22;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.03, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 4.5);
+    o.connect(g); o2.connect(g2); g2.connect(g); pan(g).connect(bus); o.start(t); o2.start(t); o.stop(t + 4.6); o2.stop(t + 4.6);
+  }
+  function lark(){
+    const out = ctx.createGain(); out.gain.value = .014; pan(out).connect(bus);
+    let t = ctx.currentTime; const n = Math.floor(rnd(4, 9));
+    for (let i = 0; i < n; i++) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = rnd(2600, 4200), d = rnd(.05, .11);
+      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * rnd(1.15, 1.5), t + d * .6); o.frequency.exponentialRampToValueAtTime(f * rnd(.8, 1), t + d);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + d);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02); t += d + rnd(.02, .07);
+    }
+  }
+  function loop(fn, a, b){ const r = () => { if (!on) return; fn(); timers.push(setTimeout(r, rnd(a, b))); }; timers.push(setTimeout(r, rnd(a, b) * .4)); }
+  function start(){
+    if (!ctx) init(); ctx.resume(); on = true;
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.6, ctx.currentTime, .9);
+    pad(); timers.push(setInterval(() => on && pad(), 8000)); loop(bell, 2400, 5600); loop(lark, 7000, 15000);
+  }
+  function stop(){ on = false; timers.forEach(x => { clearTimeout(x); clearInterval(x); }); timers = []; if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .35); }
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
+  return { toggle(){ on ? stop() : start(); return on; } };
+})();
+$('#snd').addEventListener('click', e => {
+  let on = false; try { on = Amb.toggle(); } catch (err) { on = false; }
+  e.currentTarget.classList.toggle('is-on', on); e.currentTarget.setAttribute('aria-pressed', String(on));
+});
+
+/* ---------- jurnal de șantier (official YouTube films) ---------- */
+const FILMS = [
+  { id:'7mxQdOUCYmE', d:'28.06.2024' }, { id:'1t3JmtIvB84', d:'10.2024' }, { id:'44vZNPRFqjA', d:'01.04.2025' },
+  { id:'MxNFs6GI9jE', d:'23.06.2025' }, { id:'5oF7_0fZ5ko', d:'2025' }, { id:'BEZKnLfy4BY', d:'2025' },
+  { id:'DebCH3TR3Rw', d:'13.03.2026' }, { id:'dnBtJi8v3o8', d:'2026' }, { id:'dkadEXiFk5I', d:'270–305 m²', s:true }
+];
+function renderFilms(){
+  $('#ytRow').innerHTML = FILMS.map(f => `<a class="yc" href="https://www.youtube.com/watch?v=${f.id}" target="_blank" rel="noopener" data-cursor="PLAY">
+    <span class="yc__d"><i></i>${f.d}</span>
+    <span class="yc__ph" style="background-image:url('assets/yt/${f.id}.webp')"><b><svg width="10" height="12" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg></b></span>
+    <span class="yc__t">${f.s ? t3().struct : t3().drone}</span></a>`).join('');
+}
+renderFilms();
+const ytRow = $('#ytRow'), ytStep = d => ytRow.scrollBy({ left:d * (ytRow.querySelector('.yc')?.offsetWidth + 18 || 300), behavior:'smooth' });
+$('#ytL').addEventListener('click', () => ytStep(-1)); $('#ytR').addEventListener('click', () => ytStep(1));
+
+/* ---------- real map: satellite / street, pan & zoom, true distances ---------- */
+const MB = { N:47.0285, S:46.996, W:28.788, E:28.837, w:2284, h:2221 };
+const HOME = [47.0071294, 28.8004043];
+const PLACES = [
+  { t:'Parcul Valea Morilor', s:{ ro:'Parc · intrarea dinspre Telecentru', ru:'Парк · вход со стороны Телецентра', en:'Park · Telecentru entrance' }, ll:[47.0077, 28.8068] },
+  { t:'Oficiul Poștal MD-2021', s:{ ro:'Poștă · str. Pietrarilor', ru:'Почта · ул. Пietrarilor', en:'Post office · Pietrarilor St.' }, ll:[47.0041907, 28.8045965] },
+  { t:'Fidesco', s:{ ro:'Supermarket · str. Ciocârliei 15/1', ru:'Супермаркет · ул. Чокырлией 15/1', en:'Supermarket · 15/1 Ciocârliei St.' }, ll:[47.0051128, 28.8058716] },
+  { t:'Bestseller', s:{ ro:'Magazin · str. Drumul Viilor 36/1', ru:'Магазин · ул. Друмул Виилор 36/1', en:'Store · 36/1 Drumul Viilor St.' }, ll:[47.0027682, 28.8073528] },
+  { t:'Moon City', s:{ ro:'Centru comercial · str. Pietrarilor 2/1', ru:'Торговый центр · ул. Пietrarilor 2/1', en:'Shopping centre · 2/1 Pietrarilor St.' }, ll:[47.0004234, 28.8041276] },
+  { t:'Ministerul Apărării', s:{ ro:'Reper', ru:'Ориентир', en:'Landmark' }, ll:[47.0006845, 28.8017595] },
+  { t:'Lacul Valea Morilor', s:{ ro:'Lac & promenadă', ru:'Озеро и набережная', en:'Lake & promenade' }, ll:[47.0184234, 28.8129596] },
+  { t:'Linella', s:{ ro:'Supermarket · str. Vasile Lupu 59/4', ru:'Супермаркет · ул. Василе Лупу 59/4', en:'Supermarket · 59/4 Vasile Lupu St.' }, ll:[47.0216561, 28.8009089] },
+  { t:'Piața Marii Adunări Naționale', s:{ ro:'Centrul Chișinăului', ru:'Центр Кишинёва', en:'Chișinău city centre' }, ll:[47.0245191, 28.8321505] }
+];
+PLACES.forEach(p => p.s.ru = p.s.ru.replace('Пietrarilor', 'Петрарилор'));
+const mY = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+const frac = ([lat, lon]) => [(lon - MB.W) / (MB.E - MB.W), (mY(MB.N) - mY(lat)) / (mY(MB.N) - mY(MB.S))];
+const hav = ([a, b], [c, d]) => { const R = 6371000, p1 = a * Math.PI / 180, p2 = c * Math.PI / 180, dp = p2 - p1, dl = (d - b) * Math.PI / 180;
+  return 2 * R * Math.asin(Math.sqrt(Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2)); };
+const fmtD = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
+const walkMin = m => Math.max(1, Math.round(m * 1.3 / 80));
+const carMin = m => Math.max(2, Math.round(m * 1.4 / 450 + 1));
+PLACES.forEach(p => { p.d = hav(HOME, p.ll); p.f = frac(p.ll); });
+
+const mapv = $('#mapv'), mStage = $('#mapStage');
+const view = { s:1.6, tx:0, ty:0 };
+let MW = 0, MH = 0, SH0 = 0, minS = 1;
+function mapMeasure(){
+  MW = mapv.clientWidth; MH = mapv.clientHeight; SH0 = MW * MB.h / MB.w;
+  mStage.style.width = MW + 'px'; mStage.style.height = SH0 + 'px';
+  minS = Math.max(1, MH / SH0);
+}
+function mapApply(){
+  view.s = Math.min(4, Math.max(minS, view.s));
+  view.tx = Math.min(0, Math.max(MW - MW * view.s, view.tx));
+  view.ty = Math.min(0, Math.max(MH - SH0 * view.s, view.ty));
+  mStage.style.transform = `translate(${view.tx}px,${view.ty}px) scale(${view.s})`;
+  mapv.style.setProperty('--inv', (1 / view.s).toFixed(4));
+}
+function mapTo(fx, fy, s, animate = true){
+  const tgt = { s, tx:MW / 2 - fx * MW * s, ty:MH / 2 - fy * SH0 * s };
+  if (animate && hasG) gsap.to(view, { ...tgt, duration:1.2, ease:'power3.inOut', onUpdate:mapApply });
+  else { Object.assign(view, tgt); mapApply(); }
+}
+const homeF = frac(HOME);
+function mapHome(animate){ mapTo(homeF[0], homeF[1], Math.max(minS, 2.1), animate); }
+
+// pins
+const pinHome = document.createElement('div'); pinHome.className = 'mp mp--home';
+pinHome.style.left = homeF[0] * 100 + '%'; pinHome.style.top = homeF[1] * 100 + '%';
+pinHome.innerHTML = `<button aria-label="Ciocârliei Houses"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 27L16 7l10 20"/><path d="M11 6l5-4 5 4"/></svg></button><span class="tip">Ciocârliei Houses · str. Ciocârliei 27/3</span>`;
+mStage.appendChild(pinHome);
+PLACES.forEach((p, i) => {
+  const el = document.createElement('div'); el.className = 'mp'; el.dataset.i = i;
+  el.style.left = p.f[0] * 100 + '%'; el.style.top = p.f[1] * 100 + '%';
+  el.innerHTML = `<button aria-label="${p.t}">${i + 1}</button><span class="tip">${p.t} · ${fmtD(p.d)}</span>`;
+  mStage.appendChild(el);
+});
+// 500 m ring around the project
+const mPerPx = (MB.E - MB.W) * 111320 * Math.cos(HOME[0] * Math.PI / 180) / MB.w;
+const ring = $('#mapRadius'); ring.setAttribute('cx', homeF[0] * MB.w); ring.setAttribute('cy', homeF[1] * MB.h); ring.setAttribute('r', 500 / mPerPx);
+
+function renderPoi(){
+  const T = t3();
+  $('#poiList').innerHTML = PLACES.map((p, i) => `<li data-i="${i}"><span class="k">${i + 1}</span><span class="t">${p.t}<span class="s">${p.s[LANG] || p.s.ro}</span></span><span class="m">${fmtD(p.d)}</span></li>`).join('');
+  $$('#poiList li').forEach(li => {
+    li.addEventListener('click', () => selPlace(+li.dataset.i));
+    if (fine) li.addEventListener('mouseenter', () => selPlace(+li.dataset.i, true));
+  });
+  if (placeOn > -1) selPlace(placeOn, true, true);
+}
+let placeOn = -1, hovT3;
+function selPlace(i, soft, noMove){
+  placeOn = i; const p = PLACES[i], T = t3();
+  $$('#poiList li').forEach(l => l.classList.toggle('is-on', +l.dataset.i === i));
+  $$('.mp:not(.mp--home)').forEach(m => m.classList.toggle('is-on', +m.dataset.i === i));
+  const r = $('#mapRoute');
+  r.setAttribute('x1', homeF[0] * MB.w); r.setAttribute('y1', homeF[1] * MB.h); r.setAttribute('x2', p.f[0] * MB.w); r.setAttribute('y2', p.f[1] * MB.h); r.classList.add('is-on');
+  $('#mapCard').innerHTML = `<h5>${p.t}</h5><p>${p.s[LANG] || p.s.ro}</p><dl>
+    <div><dt>${T.dist}</dt><dd>${fmtD(p.d)}</dd></div><div><dt>${T.walk}</dt><dd>~${walkMin(p.d)} min</dd></div><div><dt>${T.car}</dt><dd>~${carMin(p.d)} min</dd></div></dl>`;
+  $('#mapCard').classList.add('is-on');
+  if (noMove) return;
+  clearTimeout(hovT3);
+  hovT3 = setTimeout(() => {
+    const cx = (homeF[0] + p.f[0]) / 2, cy = (homeF[1] + p.f[1]) / 2;
+    const dx = Math.abs(homeF[0] - p.f[0]) * MW, dy = Math.abs(homeF[1] - p.f[1]) * SH0;
+    const s = Math.max(minS, Math.min(3.2, MW * .6 / Math.max(dx, 1), MH * .55 / Math.max(dy, 1)));
+    mapTo(cx, cy, s);
+  }, soft ? 160 : 0);
+}
+$$('.mp:not(.mp--home)').forEach(m => m.addEventListener('click', e => { if (!dragMoved) selPlace(+m.dataset.i); }));
+pinHome.addEventListener('click', () => { if (!dragMoved) { mapHome(true); } });
+
+// drag (mouse/pen), wheel zoom, buttons
+let drag = null, dragMoved = false;
+mapv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' || e.target.closest('.mapv__ctrl')) return;
+  drag = { x:e.clientX, y:e.clientY, tx:view.tx, ty:view.ty }; dragMoved = false;
+  if (hasG) gsap.killTweensOf(view);
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!dragMoved && Math.hypot(dx, dy) > 4) { dragMoved = true; mapv.classList.add('is-drag'); }
+  if (dragMoved) { view.tx = drag.tx + dx; view.ty = drag.ty + dy; mapApply(); }
+});
+addEventListener('pointerup', () => { if (drag) { drag = null; mapv.classList.remove('is-drag'); setTimeout(() => dragMoved = false, 0); } });
+function zoomAt(px, py, ns){
+  ns = Math.min(4, Math.max(minS, ns));
+  view.tx = px - (px - view.tx) * (ns / view.s); view.ty = py - (py - view.ty) * (ns / view.s); view.s = ns; mapApply();
+}
+mapv.addEventListener('wheel', e => {
+  e.preventDefault(); const r = mapv.getBoundingClientRect();
+  zoomAt(e.clientX - r.left, e.clientY - r.top, view.s * (e.deltaY < 0 ? 1.12 : 1 / 1.12));
+}, { passive:false });
+mapv.addEventListener('dblclick', e => { const r = mapv.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, view.s * 1.5); });
+const zoomBtn = f => { const tgt = { s:Math.min(4, Math.max(minS, view.s * f)) }; tgt.tx = MW / 2 - (MW / 2 - view.tx) * (tgt.s / view.s); tgt.ty = MH / 2 - (MH / 2 - view.ty) * (tgt.s / view.s);
+  if (hasG) gsap.to(view, { ...tgt, duration:.6, ease:'power3.out', onUpdate:mapApply }); else { Object.assign(view, tgt); mapApply(); } };
+$('#mzIn').addEventListener('click', () => zoomBtn(1.4));
+$('#mzOut').addEventListener('click', () => zoomBtn(1 / 1.4));
+$('#mzHome').addEventListener('click', () => mapHome(true));
+$$('.mapmode button').forEach(b => b.addEventListener('click', () => {
+  $$('.mapmode button').forEach(x => x.classList.toggle('is-on', x === b));
+  mapv.classList.toggle('is-osm', b.dataset.m === 'osm');
+}));
+mapMeasure(); mapHome(false); renderPoi();
+addEventListener('resize', () => { const f = [(MW / 2 - view.tx) / (MW * view.s), (MH / 2 - view.ty) / (SH0 * view.s)]; mapMeasure(); mapTo(f[0], f[1], view.s, false); });
+
+function relabelV3(){
+  buildMenuHouses(); renderFilms(); renderPoi();
+  $('#menuLbl').textContent = menuOpen ? t3().close : t3().menu;
+}
 
 /* =========================================================
    BOOT
