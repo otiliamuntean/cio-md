@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ciocârliei Houses — Case de autor lângă Valea Morilor</title>
-<meta name="description" content="Ciocârliei Houses — 14 case individuale de autor, 270–305 m², la două minute de Parcul Valea Morilor, Chișinău.">
+<meta name="description" content="Ciocârliei Houses — 14 case individuale, 265–305 m², la două minute de Parcul Valea Morilor, Chișinău.">
 <meta name="theme-color" content="#141615">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,7 +262,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .stat{padding:34px 24px 0 0;border-right:1px solid var(--line-light)}
 .stat:last-child{border-right:0}
 .stat+.stat{padding-left:24px}
-.stat .v{font-family:var(--f-display);font-weight:500;font-size:clamp(48px,6.4vw,104px);letter-spacing:-.05em;line-height:1;display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.stat .v{font-family:var(--f-display);font-weight:500;font-size:clamp(30px,4.4vw,72px);letter-spacing:-.05em;line-height:1;display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
 .stat .v small{font-family:var(--f-serif);font-style:italic;font-weight:300;font-size:.38em;letter-spacing:0;color:var(--bronze-2)}
 .stat .c{margin-top:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
 
@@ -350,11 +350,11 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .cat .sec-head p{grid-column:11/13;font-size:13px;opacity:.65}
 .cat__wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:start}
 .cat__list{list-style:none;border-top:1px solid var(--line-light)}
-.vrow{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:16px;padding:26px 0;border-bottom:1px solid var(--line-light);width:100%;text-align:left;position:relative}
+.vrow{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-light);width:100%;text-align:left;position:relative}
 .vrow::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--char);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
 .vrow.is-on::before{transform:scaleX(1)}
 .vrow .i{font-family:var(--f-serif);font-style:italic;font-size:20px;color:var(--bronze-2)}
-.vrow .nm{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,2.8vw,44px);letter-spacing:-.03em;line-height:1;transition:transform .6s var(--ease),opacity .5s;opacity:.35}
+.vrow .nm{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.1vw,32px);letter-spacing:-.03em;line-height:1;transition:transform .6s var(--ease),opacity .5s;opacity:.35}
 .vrow .nm em{font-family:var(--f-serif);font-weight:300;font-style:italic;letter-spacing:-.01em}
 .vrow .ar{font-size:12px;letter-spacing:.1em;opacity:.55;white-space:nowrap}
 .vrow.is-on .nm,.vrow:hover .nm{opacity:1;transform:translateX(10px)}
@@ -362,7 +362,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .vrow .st.sold{color:#9a5a43}
 
 .cat__view{position:sticky;top:calc(var(--hdr) + 20px)}
-.cat__img{position:relative;aspect-ratio:16/11;overflow:hidden;background:#d9d4ca}
+.cat__img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#d9d4ca}
 .cat__img .im{position:absolute;inset:0;background:center/cover no-repeat;clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--ease-io)}
 .cat__img .im.is-on{clip-path:inset(0 0 0 0)}
 .cat__img .im.is-out{clip-path:inset(0 100% 0 0)}
@@ -375,19 +375,43 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .specs dd{font-family:var(--f-display);font-weight:500;font-size:22px;letter-spacing:-.02em;margin-top:2px}
 .specs dd small{font-family:var(--f-sans);font-size:11px;font-weight:400;opacity:.6;margin-left:2px}
 .cat__desc{font-size:14px;line-height:1.7;opacity:.75;margin-top:18px}
-.plan{border:1px solid var(--line-light);padding:16px;background:rgba(255,255,255,.45)}
-.plan__tabs{display:flex;gap:6px;margin-bottom:12px}
-.plan__tabs button{height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--line-light);font-size:11px;letter-spacing:.08em;transition:background .4s,color .4s}
-.plan__tabs button.is-on{background:var(--char);color:var(--stone);border-color:var(--char)}
-.plan svg{width:100%;height:auto}
-.plan svg .room{fill:rgba(35,51,41,.04);stroke:var(--char);stroke-width:1.2;transition:fill .4s}
-.plan svg .room:hover{fill:rgba(181,154,109,.2)}
-.plan svg text{font-family:var(--f-sans);font-size:8.5px;fill:var(--char);opacity:.75;pointer-events:none}
-.plan svg text.a{font-size:7px;opacity:.5}
-.plan svg .wall{fill:none;stroke:var(--char);stroke-width:3.5}
-.plan svg .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.plan__cap{display:flex;justify-content:space-between;font-size:11px;opacity:.6;margin-top:10px}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.filt button{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line-light);font-size:12px;font-weight:500;transition:background .4s,color .4s,border-color .4s}
+.filt button small{font-weight:400;opacity:.6;margin-left:4px}
+.filt button.is-on{background:var(--char);color:var(--stone);border-color:var(--char)}
+.cat__list li[hidden]{display:none}
+.vrow .st.rs{color:var(--bronze-2)}
+.vrow .st.av{color:var(--forest)}
+.vrow.is-sold .nm,.vrow.is-sold .ar{opacity:.22}
+.vrow.is-sold.is-on .nm,.vrow.is-sold:hover .nm{opacity:.55}
+.cat__stamp{position:absolute;right:18px;top:18px;z-index:2;padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:var(--stone);color:var(--char)}
+.cat__stamp:empty{display:none}
+.cat__img .im.is-ghost{filter:grayscale(1) contrast(.9) brightness(1.05)}
+.plan{border:1px solid var(--line-light);padding:14px;background:rgba(255,255,255,.5);display:flex;flex-direction:column;gap:12px;min-width:0}
+.plan__head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.plan__head .eyebrow{font-size:10px}
+.plan__leg{display:flex;align-items:center;gap:6px;font-size:10.5px;opacity:.75}
+.plan__leg i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px}
+.plan__leg .av{background:var(--forest)}.plan__leg .rs{background:var(--bronze-2)}.plan__leg .sd{background:#a59f95}
+.site{position:relative;aspect-ratio:1920/873;overflow:hidden;background:#eee}
+.site img{width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+.site .mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:600;color:#fff;
+  border:1.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .45s var(--ease),box-shadow .45s}
+.site .mk.av{background:var(--forest)}.site .mk.rs{background:var(--bronze-2)}.site .mk.sd{background:#a59f95}
+.site .mk.is-on{transform:scale(1.45);box-shadow:0 0 0 6px rgba(181,154,109,.35),0 4px 14px rgba(0,0,0,.3);z-index:2}
+.site .mk[hidden]{display:grid!important;opacity:.25}
+.plan__open{display:flex;align-items:center;gap:12px;text-align:left;border-top:1px solid var(--line-light);padding-top:12px}
+.plan__open img{width:84px;height:48px;object-fit:cover;border:1px solid var(--line-light);transition:transform .6s var(--ease)}
+.plan__open:hover img{transform:scale(1.06)}
+.plan__open b{display:block;font-weight:500;font-size:13px}
+.plan__open small{font-size:11px;opacity:.6}
+.lb{position:fixed;inset:0;z-index:150;background:rgba(20,22,21,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 16px 24px;
+  opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s;color:var(--cream)}
+.lb.is-on{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.lb img{max-width:min(1400px,100%);max-height:78vh;object-fit:contain;background:#fff;transform:scale(.96);transition:transform .7s var(--ease)}
+.lb.is-on img{transform:none}
+.lb p{font-size:12px;opacity:.7;letter-spacing:.08em}
+.lb__x{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-dark);font-size:16px}
 .cat__cta{display:flex;gap:16px;align-items:center;margin-top:28px;flex-wrap:wrap}
 
 /* =========================================================
@@ -609,7 +633,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     <div class="lang" role="group" aria-label="Limbă">
       <button class="is-on" data-lang="ro">RO</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
     </div>
-    <a href="tel:+37360000000" class="muted">+373 60 000 000</a>
+    <a href="tel:+37360898808" class="muted">+373 60 89 88 08</a>
   </div>
 </div>
 
@@ -618,11 +642,11 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero" data-theme="dark">
   <div class="hero__media">
-    <div class="hero__poster" id="heroPoster" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2400&q=80')"></div>
-    <!-- ÎNLOCUIEȘTE SRC CU LINK-UL VIDEO MP4 DE PE CIOCARLIEI.MD -->
-    <video id="heroVideo" autoplay muted loop playsinline preload="auto"
-      poster="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2400&q=80">
-      <source src="https://videos.pexels.com/video-files/7578552/7578552-uhd_2560_1440_30fps.mp4" type="video/mp4">
+    <div class="hero__poster" id="heroPoster" style="background-image:url('assets/hero.webp')"></div>
+    <!-- ÎNLOCUIEȘTE SRC CU LINK-UL VIDEO MP4 DE PE CIOCARLIEI.MD
+         (filmul original e pe YouTube: 2cWFqEOo3c4; momentan rulează un montaj din randările reale ale caselor) -->
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero.webp">
+      <source src="assets/hero.mp4" type="video/mp4">
     </video>
   </div>
   <div class="hero__shade"></div>
@@ -633,11 +657,11 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     <div class="hero__top">
       <p class="hero__kicker"><b data-i18n="hero.k1">Chișinău · Valea Morilor</b><span data-i18n="hero.k2">Paisprezece case de autor, unde lumina, piatra și liniștea parcului devin parte din viața de zi cu zi.</span></p>
       <div class="hero__btns">
-        <button class="glass-btn" id="soundBtn" aria-pressed="false">
-          <span class="ic"><span class="eq"><i></i><i></i><i></i><i></i></span></span><span id="soundLbl" data-i18n="hero.sound">Sunet OFF</span>
-        </button>
-        <button class="glass-btn" id="filmBtn" data-cursor="PLAY">
+        <a class="glass-btn" id="filmBtn" href="https://www.youtube.com/watch?v=2cWFqEOo3c4" target="_blank" rel="noopener">
           <span class="ic"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg></span><span data-i18n="hero.film">Vezi filmul complet</span>
+        </a>
+        <button class="glass-btn" id="pauseBtn" aria-pressed="false">
+          <span class="ic"><span class="eq is-on"><i></i><i></i><i></i><i></i></span></span><span id="pauseLbl" data-i18n="hero.pause">Pauză</span>
         </button>
       </div>
     </div>
@@ -648,8 +672,8 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     </h1>
 
     <div class="hero__bottom">
-      <p><span class="num">2026</span><span data-i18n="hero.b1">Arhitectură cu sens, lângă parc. Un cartier privat de 14 vile, gândit pentru cei care aleg liniștea fără a renunța la oraș.</span></p>
-      <p class="hide-m"><span class="num">270–305 m²</span><span data-i18n="hero.b2">Case pe două niveluri, cu terase panoramice, curte privată și grădină proprie.</span></p>
+      <p><span class="num" data-i18n="hero.n1">Iunie 2027</span><span data-i18n="hero.b1">Darea în exploatare. Un ansamblu privat de 14 case, gândit pentru familiile care aleg liniștea fără a renunța la oraș.</span></p>
+      <p class="hide-m"><span class="num">265–305 m²</span><span data-i18n="hero.b2">Case pe două niveluri, cu terasă, garaj pentru două mașini și curte privată de 415–533 m².</span></p>
       <p class="hide-m"><span class="num">2 min</span><span data-i18n="hero.b3">până la aleile Parcului Valea Morilor. Zece minute până în inima orașului.</span></p>
       <div class="social">
         <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
@@ -672,28 +696,28 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     <div class="philo__grid">
       <p class="philo__lead reveal-words" data-i18n-html="philo.lead">Am pornit de la o întrebare simplă: cum arată o casă care nu concurează cu natura, ci o <em>continuă</em>? Răspunsul l-am găsit în linii orizontale calme, materiale oneste și ferestre care transformă fiecare anotimp într-un tablou.</p>
 
-      <div class="frame clip philo__img1" data-cursor="EXPLOREAZĂ"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Fațada unei vile moderne din piatră și sticlă" loading="lazy"></div>
+      <div class="frame clip philo__img1" data-cursor="EXPLOREAZĂ"><img src="assets/arch-1.webp" alt="Fațada Casei 9, din piatră deschisă la culoare și sticlă" loading="lazy"></div>
 
       <div class="philo__txt">
-        <p class="reveal" data-i18n="philo.p1">Fiecare dintre cele paisprezece case este concepută ca un obiect de arhitectură de sine stătător: volum pur, proporții atent calibrate și o relație directă între interior, terasă și grădină.</p>
-        <p class="reveal" data-i18n="philo.p2">Nimic nu este decorativ. Totul este ales să îmbătrânească frumos.</p>
+        <p class="reveal" data-i18n="philo.p1">Fiecare dintre cele paisprezece case este gândită ca un obiect de arhitectură de sine stătător: volume pure, proporții calme și o legătură directă între living, terasă și grădină.</p>
+        <p class="reveal" data-i18n="philo.p2">Două tipologii: șapte case pe parter și etaj (P+1E) și șapte case cu demisol și parter (D+P), urmând panta terenului.</p>
         <ul class="mat">
-          <li class="reveal"><span class="k">i.</span><span class="t" data-i18n="mat.1">Piatră naturală</span><span class="d" data-i18n="mat.1d">Fațadă ventilată</span></li>
-          <li class="reveal"><span class="k">ii.</span><span class="t" data-i18n="mat.2">Lemn termotratat</span><span class="d" data-i18n="mat.2d">Lamele & plafoane</span></li>
-          <li class="reveal"><span class="k">iii.</span><span class="t" data-i18n="mat.3">Ferestre panoramice</span><span class="d" data-i18n="mat.3d">Tâmplărie din aluminiu, tripan</span></li>
-          <li class="reveal"><span class="k">iv.</span><span class="t" data-i18n="mat.4">Terase spațioase</span><span class="d" data-i18n="mat.4d">Până la 48 m² exterior</span></li>
+          <li class="reveal"><span class="k">i.</span><span class="t" data-i18n="mat.1">Piatră naturală</span><span class="d" data-i18n="mat.1d">Placaj de fațadă în tonuri de travertin</span></li>
+          <li class="reveal"><span class="k">ii.</span><span class="t" data-i18n="mat.2">Antracit & lemn</span><span class="d" data-i18n="mat.2d">Volume închise la culoare, accente calde</span></li>
+          <li class="reveal"><span class="k">iii.</span><span class="t" data-i18n="mat.3">Ferestre panoramice</span><span class="d" data-i18n="mat.3d">Vitraje de la podea la tavan</span></li>
+          <li class="reveal"><span class="k">iv.</span><span class="t" data-i18n="mat.4">Terasă & garaj dublu</span><span class="d" data-i18n="mat.4d">La fiecare casă</span></li>
         </ul>
       </div>
 
-      <div class="frame philo__img2" data-cursor="EXPLOREAZĂ"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="Living luminos cu ferestre panoramice" loading="lazy"></div>
-      <div class="frame clip philo__img3" data-cursor="EXPLOREAZĂ"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=80" alt="Bucătărie minimalistă cu insulă din piatră" loading="lazy"></div>
+      <div class="frame philo__img2" data-cursor="EXPLOREAZĂ"><img src="assets/arch-2.webp" alt="Curtea interioară a Casei 8, cu vitraje mari și scară exterioară" loading="lazy"></div>
+      <div class="frame clip philo__img3" data-cursor="EXPLOREAZĂ"><img src="assets/arch-3.webp" alt="Casa 14, intrare cu trepte și grădină" loading="lazy"></div>
     </div>
 
     <div class="stats">
       <div class="stat"><div class="v"><span class="cnt" data-to="14">0</span></div><div class="c" data-i18n="st.1">Case individuale</div></div>
-      <div class="stat"><div class="v"><span class="cnt" data-to="270">0</span>–<span class="cnt" data-to="305">0</span><small>m²</small></div><div class="c" data-i18n="st.2">Suprafață utilă</div></div>
+      <div class="stat"><div class="v"><span class="cnt" data-to="265">0</span>–<span class="cnt" data-to="305">0</span><small>m²</small></div><div class="c" data-i18n="st.2">Suprafață construită</div></div>
+      <div class="stat"><div class="v"><span class="cnt" data-to="415">0</span>–<span class="cnt" data-to="533">0</span><small>m²</small></div><div class="c" data-i18n="st.4">Teren privat</div></div>
       <div class="stat"><div class="v"><span class="cnt" data-to="2">0</span><small>min</small></div><div class="c" data-i18n="st.3">Până la parc</div></div>
-      <div class="stat"><div class="v"><span class="cnt" data-to="6">0</span><small>ari</small></div><div class="c" data-i18n="st.4">Lot de teren mediu</div></div>
     </div>
   </div>
 
@@ -714,16 +738,16 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
         <div class="sec-idx" style="margin-bottom:22px"><span class="n">02</span><span class="l"></span><span class="eyebrow" data-i18n="sp.idx">Fișa proiectului</span></div>
         <h2 class="h-2 reveal-lines" data-i18n-html="sp.h">Detaliile care<br><em>fac diferența.</em></h2>
       </div>
-      <p class="reveal" data-i18n="sp.p">Atinge punctele luminoase pentru a descoperi soluțiile constructive ale Vilei Panorama — așa cum apar în dosarul de arhitectură.</p>
+      <p class="reveal" data-i18n="sp.p">Atinge punctele luminoase de pe fațada Casei 7 pentru a vedea fișa fiecărui element.</p>
     </div>
     <div class="spots__imgwrap">
-      <div class="spots__img" id="spotImg" style="background-image:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2400&q=80')"></div>
-      <div class="spots__shade"></div>
-
-    <button class="hs" data-hs="0" style="left:30%;top:46%"><i></i><span data-i18n="hs.0">Fațadă ventilată</span></button>
-    <button class="hs" data-hs="1" style="left:62%;top:38%"><i></i><span data-i18n="hs.1">Terasă panoramică</span></button>
-    <button class="hs" data-hs="2" style="left:47%;top:60%"><i></i><span data-i18n="hs.2">Ferestre tripan</span></button>
-    <button class="hs" data-hs="3" style="left:76%;top:76%"><i></i><span data-i18n="hs.3">Grădină privată</span></button>
+      <div class="spots__img" id="spotImg" style="background-image:url('assets/facade-7.webp')">
+        <div class="spots__shade"></div>
+        <button class="hs" data-hs="0" data-x=".5" data-y=".47"><i></i><span data-i18n="hs.0">Fațadă din piatră</span></button>
+        <button class="hs" data-hs="1" data-x=".42" data-y=".31"><i></i><span data-i18n="hs.1">Balcon la etaj</span></button>
+        <button class="hs" data-hs="2" data-x=".655" data-y=".58"><i></i><span data-i18n="hs.2">Vitraje panoramice</span></button>
+        <button class="hs" data-hs="3" data-x=".76" data-y=".71"><i></i><span data-i18n="hs.3">Curte privată</span></button>
+      </div>
     </div>
 
     <article class="gcard" id="gcard" role="dialog" aria-live="polite">
@@ -735,12 +759,12 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 
     <div class="spots__legend">
       <ol id="hsLegend">
-        <li><button data-hs="0">01 · <span data-i18n="hs.0">Fațadă ventilată</span></button></li>
-        <li><button data-hs="1">02 · <span data-i18n="hs.1">Terasă panoramică</span></button></li>
-        <li><button data-hs="2">03 · <span data-i18n="hs.2">Ferestre tripan</span></button></li>
-        <li><button data-hs="3">04 · <span data-i18n="hs.3">Grădină privată</span></button></li>
+        <li><button data-hs="0">01 · <span data-i18n="hs.0">Fațadă din piatră</span></button></li>
+        <li><button data-hs="1">02 · <span data-i18n="hs.1">Balcon la etaj</span></button></li>
+        <li><button data-hs="2">03 · <span data-i18n="hs.2">Vitraje panoramice</span></button></li>
+        <li><button data-hs="3">04 · <span data-i18n="hs.3">Curte privată</span></button></li>
       </ol>
-      <span class="eyebrow muted">Vila A — Panorama · 285 m²</span>
+      <span class="eyebrow muted">Casa 7 · P+1E · 273 m² · teren 503 m²</span>
     </div>
   </div>
 </section>
@@ -748,11 +772,11 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 <!-- ================= 03 SPLIT SCREEN (DARK) ================= -->
 <section class="split" id="viata" data-theme="dark">
   <div class="split__bg" id="splitBg" data-cursor="EXPLOREAZĂ">
-    <div class="sl is-on" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2400&q=80')"></div>
-    <div class="sl" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=80')"></div>
-    <div class="sl" style="background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=2400&q=80')"></div>
-    <div class="sl" style="background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=2400&q=80')"></div>
-    <div class="sl" style="background-image:url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=2400&q=80')"></div>
+    <div class="sl is-on" style="background-image:url('assets/park.webp')"></div>
+    <div class="sl" style="background-image:url('assets/detail-terasa.webp')"></div>
+    <div class="sl" style="background-image:url('assets/detail-curte.webp')"></div>
+    <div class="sl" style="background-image:url('assets/detail-living.webp')"></div>
+    <div class="sl" style="background-image:url('assets/detail-acces.webp')"></div>
   </div>
 
   <aside class="split__panel">
@@ -766,10 +790,10 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     <ul class="fac" id="fac">
       <li class="fac__pill" id="facPill" aria-hidden="true"></li>
       <li><button class="is-on" data-i="0" data-cap="Aleile umbrite ale parcului încep chiar la capătul străzii." data-i18n-cap="fac.c0"><span data-i18n="fac.0">Parcul Valea Morilor</span> <small>01</small></button></li>
-      <li><button data-i="1" data-cap="Living-uri cu înălțime generoasă, deschise spre răsărit." data-i18n-cap="fac.c1"><span data-i18n="fac.1">Terase panoramice</span> <small>02</small></button></li>
-      <li><button data-i="2" data-cap="Curte proprie, împrejmuită discret, cu gazon și iluminat de grădină." data-i18n-cap="fac.c2"><span data-i18n="fac.2">Curte privată</span> <small>03</small></button></li>
-      <li><button data-i="3" data-cap="Lumini calde, marmură și textile naturale — un spațiu pentru seri lungi." data-i18n-cap="fac.c3"><span data-i18n="fac.3">Zona de lounge</span> <small>04</small></button></li>
-      <li><button data-i="4" data-cap="Acces controlat, supraveghere video și pază permanentă." data-i18n-cap="fac.c4"><span data-i18n="fac.4">Securitate 24/7</span> <small>05</small></button></li>
+      <li><button data-i="1" data-cap="Terase și balcoane deschise spre verdeață, la fiecare casă." data-i18n-cap="fac.c1"><span data-i18n="fac.1">Terase panoramice</span> <small>02</small></button></li>
+      <li><button data-i="2" data-cap="Curte proprie de 415 până la 533 m², cu gazon și loc pentru seri în aer liber." data-i18n-cap="fac.c2"><span data-i18n="fac.2">Curte privată</span> <small>03</small></button></li>
+      <li><button data-i="3" data-cap="Living-uri cu vitraje înalte, deschise direct spre grădină." data-i18n-cap="fac.c3"><span data-i18n="fac.3">Zona de lounge</span> <small>04</small></button></li>
+      <li><button data-i="4" data-cap="O stradă interioară liniștită, cu garaj pentru două mașini la fiecare casă." data-i18n-cap="fac.c4"><span data-i18n="fac.4">Acces privat</span> <small>05</small></button></li>
     </ul>
     <a href="#proprietati" class="btn magnetic" style="align-self:flex-start"><span data-i18n="split.btn">Explorează planurile</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
   </aside>
@@ -783,33 +807,45 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
   <div class="sec">
     <div class="sec-head">
       <div class="sec-idx"><span class="n">03</span><span class="l"></span><span class="eyebrow" data-i18n="cat.idx">Proprietăți</span></div>
-      <h2 class="h-display reveal-lines" data-i18n-html="cat.h">Patru tipologii.<br><em>O singură</em> exigență.</h2>
-      <p class="reveal" data-i18n="cat.p">Selectează o vilă pentru a vedea compartimentarea pe ambele niveluri.</p>
+      <h2 class="h-display reveal-lines" data-i18n-html="cat.h">Paisprezece case.<br><em>Două</em> tipologii.</h2>
+      <p class="reveal" data-i18n="cat.p">Alege o casă din listă sau de pe planul general. Darea în exploatare: iunie 2027.</p>
     </div>
 
     <div class="cat__wrap">
-      <ul class="cat__list" id="vList"></ul>
+      <div>
+        <div class="filt" id="filt" role="tablist">
+          <button class="is-on" data-f="all" data-i18n="cat.f0">Toate</button>
+          <button data-f="P+1E">P+1E <small data-i18n="cat.f1">parter + etaj</small></button>
+          <button data-f="D+P">D+P <small data-i18n="cat.f2">demisol + parter</small></button>
+          <button data-f="av" data-i18n="cat.f3">Disponibile</button>
+        </div>
+        <ul class="cat__list" id="vList"></ul>
+      </div>
 
       <div class="cat__view">
-        <div class="cat__img" id="vImg" data-cursor="EXPLOREAZĂ"><span class="cat__tag" id="vTag">Vila A</span></div>
+        <div class="cat__img" id="vImg" data-cursor="EXPLOREAZĂ"><span class="cat__tag" id="vTag">Casa 7</span><span class="cat__stamp" id="vStamp"></span></div>
         <div class="cat__info">
           <div>
             <dl class="specs" id="vSpecs"></dl>
             <p class="cat__desc" id="vDesc"></p>
           </div>
           <div class="plan">
-            <div class="plan__tabs" id="planTabs">
-              <button class="is-on" data-lv="0" data-i18n="plan.0">Parter</button><button data-lv="1" data-i18n="plan.1">Etaj</button>
-            </div>
-            <svg id="planSvg" viewBox="0 0 300 200" role="img" aria-label="Plan arhitectural"></svg>
-            <div class="plan__cap"><span id="planA">Parter · 148 m²</span><span>1:200</span></div>
+            <div class="plan__head"><span class="eyebrow" data-i18n="cat.site">Plan general</span><span class="plan__leg"><i class="av"></i><span data-i18n="st.av">Disponibilă</span><i class="rs"></i><span data-i18n="st.rs">Rezervată</span><i class="sd"></i><span data-i18n="st.sd">Vândută</span></span></div>
+            <div class="site" id="site"><img src="assets/plan-general.webp" alt="Planul general al ansamblului cu cele 14 case" loading="lazy"></div>
+            <button class="plan__open" id="planOpen" data-cursor="PLAN"><img id="planThumb" src="assets/plan-p1e.webp" alt="" loading="lazy"><span><b data-i18n="cat.plan">Vezi planul casei</b><small id="planCap">Plan P+1E</small></span></button>
           </div>
         </div>
         <div class="cat__cta">
-          <a href="#contact" class="btn magnetic"><span data-i18n="cat.btn">Solicită fișa tehnică</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
-          <span class="muted" style="font-size:12px" data-i18n="cat.note">Prețuri disponibile la cerere</span>
+          <a href="#contact" class="btn magnetic" id="vCta"><span data-i18n="cat.btn">Programează vizionarea</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+          <span class="muted" style="font-size:12px" data-i18n="cat.note">Prețurile sunt cele afișate pe ciocarliei.md</span>
         </div>
       </div>
+    </div>
+
+    <div class="lb" id="lb" aria-hidden="true">
+      <button class="lb__x" id="lbX" aria-label="Închide">✕</button>
+      <img id="lbImg" src="" alt="Plan arhitectural">
+      <p id="lbCap"></p>
     </div>
   </div>
 </section>
@@ -861,7 +897,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 
 <!-- ================= 06 CONTACT (DARK) ================= -->
 <section class="contact" id="contact" data-theme="dark">
-  <div class="contact__bg" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2400&q=70')"></div>
+  <div class="contact__bg" style="background-image:url('assets/contact.webp')"></div>
   <div class="sec">
     <div class="contact__grid">
       <div class="contact__aside">
@@ -869,10 +905,10 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
         <h2 class="h-2 reveal-lines" data-i18n-html="ct.h">Te așteptăm<br><em>acasă.</em></h2>
         <p class="reveal" data-i18n="ct.p">Programează o vizită personală. Un consultant îți va prezenta casele, materialele și terenul — în ritmul tău, fără grabă.</p>
         <dl>
-          <div><dt data-i18n="ct.tel">Telefon</dt><dd><a href="tel:+37360000000">+373 60 000 000</a></dd></div>
-          <div><dt>Email</dt><dd><a href="mailto:sales@ciocarliei.md">sales@ciocarliei.md</a></dd></div>
-          <div><dt data-i18n="ct.adr">Adresă</dt><dd data-i18n="ct.adrv">str. Ciocârliei, Chișinău</dd></div>
-          <div><dt data-i18n="ct.hrs">Program</dt><dd data-i18n="ct.hrsv">Lun–Sâm, 09:00–19:00</dd></div>
+          <div><dt data-i18n="ct.tel">Telefon</dt><dd><a href="tel:+37360898808">+373 60 89 88 08</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:ciocarliei.md@gmail.com">ciocarliei.md@gmail.com</a></dd></div>
+          <div><dt data-i18n="ct.adr">Adresă</dt><dd data-i18n="ct.adrv">str. Ciocârliei 27/3, Chișinău</dd></div>
+          <div><dt data-i18n="ct.hrs">Dare în exploatare</dt><dd data-i18n="ct.hrsv">Iunie 2027</dd></div>
         </dl>
       </div>
 
@@ -883,10 +919,12 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
         <div class="fld"><input id="f4" name="date" placeholder=" " ><label for="f4" data-i18n="f.date">Data preferată</label><span class="ln"></span></div>
         <div class="chips">
           <span data-i18n="f.interest">Sunt interesat(ă) de</span>
-          <label><input type="checkbox" name="v" value="A" checked><i>Vila A — Panorama</i></label>
-          <label><input type="checkbox" name="v" value="B"><i>Vila B — Forest</i></label>
-          <label><input type="checkbox" name="v" value="C"><i>Vila C — Atrium</i></label>
-          <label><input type="checkbox" name="v" value="D"><i>Vila D — Terra</i></label>
+          <label><input type="checkbox" name="v" value="5"><i>Casa 5</i></label>
+          <label><input type="checkbox" name="v" value="6"><i>Casa 6</i></label>
+          <label><input type="checkbox" name="v" value="7" checked><i>Casa 7</i></label>
+          <label><input type="checkbox" name="v" value="8"><i>Casa 8</i></label>
+          <label><input type="checkbox" name="v" value="9"><i>Casa 9</i></label>
+          <label><input type="checkbox" name="v" value="14"><i>Casa 14</i></label>
         </div>
         <div class="fld full"><textarea id="f5" name="msg" placeholder=" "></textarea><label for="f5" data-i18n="f.msg">Mesaj</label><span class="ln"></span></div>
         <div class="form__foot">
@@ -933,53 +971,50 @@ const isMobile = () => innerWidth <= 760;
 /* =========================================================
    DATA
    ========================================================= */
-const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=80`;
-
+/* Hotspot-uri pe fațada Casei 7 (date de pe ciocarliei.md/casa-7) */
 const HOTSPOTS = [
-  { t:'Fațadă ventilată', d:'Plăci de travertin natural montate pe substructură din aluminiu, cu strat de aer care protejează casa de supraîncălzire vara și de pierderi de căldură iarna.',
-    l:[['Arhitecți','Studio Ciocârliei'],['Material','Travertin 30 mm'],['Izolație','Vată bazaltică 150 mm'],['Garanție','50 ani']] },
-  { t:'Terasă panoramică', d:'Terasa de la etaj prelungește dormitorul matrimonial spre coroanele copacilor și apusul de peste Valea Morilor.',
-    l:[['Suprafață','38 m²'],['Pardoseală','Lemn termotratat'],['Balustradă','Sticlă securizată'],['Orientare','Sud-Vest']] },
-  { t:'Ferestre tripan', d:'Vitraje de la podea la tavan, cu profile subțiri din aluminiu și rupere de punte termică — maximum de lumină, minimum de pierderi.',
-    l:[['Sistem','Aluminiu, profil 75 mm'],['Sticlă','Tripan, Low-E'],['Înălțime','3,1 m'],['Fonoizolare','42 dB']] },
-  { t:'Grădină privată', d:'Lot amenajat de arhitect peisagist, cu gazon rulat, arbori maturi și iluminat ambiental care conturează casa la căderea serii.',
-    l:[['Suprafață lot','6,2 ari'],['Irigare','Automată'],['Iluminat','LED 2700K'],['Gard','Lamele din lemn']] }
+  { t:'Fațadă din piatră', d:'Volumele principale sunt placate cu piatră în tonuri calde de travertin, alternate cu panouri antracit. Un contrast sobru, care rămâne frumos în timp.',
+    l:[['Casa','7 · P+1E'],['Finisaj','Piatră, ton travertin'],['Contrast','Panouri antracit'],['Accent','Lemn la intrare']] },
+  { t:'Balcon la etaj', d:'Balconul de deasupra garajului prelungește etajul spre coroanele copacilor, cu parapet transparent din sticlă. În spate, terasa de 51 m² se deschide spre curte.',
+    l:[['Terasă','51,2 m²'],['Balcoane','13,3 + 15,4 m²'],['Parapet','Sticlă'],['Etaj','133,3 m²']] },
+  { t:'Vitraje panoramice', d:'Ferestrele de la podea la tavan aduc lumina adânc în living și deschid casa spre grădină.',
+    l:[['Tip','Podea – tavan'],['Living','26 m²'],['Bucătărie & sufragerie','29,5 m²'],['Parter','139,1 m²']] },
+  { t:'Curte privată', d:'Fiecare casă are curtea ei, delimitată de jardiniere și garduri vii. Casa 7 are cel mai mare teren din rândul caselor P+1E.',
+    l:[['Teren','503 m²'],['Curte privată','268,7 m²'],['Garaj','34 m², 2 automobile'],['Preț','710.000 €']] }
 ];
 
-const VILLAS = [
-  { k:'A', n:'Panorama', img:'photo-1613490493576-7fde63acd811', area:285, lot:'6,2 ari', lv:'P + 1', bd:4, bt:3, st:'Disponibil',
-    d:'Cea mai deschisă dintre tipologii: living dublu-înălțime, terasă panoramică la etaj și vedere liberă spre parc.',
-    p:[148,137] },
-  { k:'B', n:'Forest', img:'photo-1600585154340-be6161a56a0c', area:270, lot:'5,8 ari', lv:'P + 1', bd:3, bt:3, st:'Disponibil',
-    d:'Gândită pentru familiile care iubesc grădina: parterul se deschide complet spre curte prin glisante fără prag.',
-    p:[142,128] },
-  { k:'C', n:'Atrium', img:'photo-1600047509807-ba8f99d2cdde', area:295, lot:'6,4 ari', lv:'P + 1', bd:4, bt:4, st:'Rezervat',
-    d:'Organizată în jurul unui patio interior care aduce lumină naturală în fiecare cameră, inclusiv în baia principală.',
-    p:[155,140] },
-  { k:'D', n:'Terra', img:'photo-1600596542815-ffad4c1539a9', area:305, lot:'7,0 ari', lv:'P + 1', bd:5, bt:4, st:'Disponibil',
-    d:'Cea mai generoasă vilă din proiect, cu birou separat, cameră de oaspeți la parter și terasă acoperită de 48 m².',
-    p:[160,145] }
+/* Cele 14 case — preluate de pe ciocarliei.md (noiembrie 2026).
+   st: av = disponibilă, rs = rezervată, sd = vândută (după marcajul de pe randări). */
+const HOUSES = [
+  { n:1,  t:'P+1E', a:280,   lot:438, bd:3, bt:3, st:'sd' },
+  { n:2,  t:'P+1E', a:273,   lot:415, bd:3, bt:3, st:'rs', pr:655000 },
+  { n:3,  t:'P+1E', a:282,   lot:445, bd:3, bt:4, st:'sd' },
+  { n:4,  t:'P+1E', a:282,   lot:433, bd:3, bt:4, st:'sd' },
+  { n:5,  t:'P+1E', a:273,   lot:462, bd:3, bt:3, st:'av', pr:695000, img:'casa-5', plan:'plan-p1e-5' },
+  { n:6,  t:'P+1E', a:282,   lot:435, bd:3, bt:4, st:'av', pr:695000, img:'casa-6' },
+  { n:7,  t:'P+1E', a:273,   lot:503, bd:3, bt:3, st:'av', pr:710000, img:'casa-7', plan:'plan-p1e' },
+  { n:8,  t:'D+P',  a:265,   lot:477, bd:3, bt:3, st:'av', pr:675000, img:'casa-8' },
+  { n:9,  t:'D+P',  a:287,   lot:476, bd:3, bt:3, st:'av', pr:695000, img:'casa-9', plan:'plan-dp' },
+  { n:10, t:'D+P',  a:305.1, lot:469, bd:2, bt:3, st:'sd' },
+  { n:11, t:'D+P',  a:287,   lot:464, bd:3, bt:3, st:'sd' },
+  { n:12, t:'D+P',  a:304.9, lot:469, bd:3, bt:4, st:'sd' },
+  { n:13, t:'D+P',  a:287,   lot:459, bd:3, bt:3, st:'sd' },
+  { n:14, t:'D+P',  a:265,   lot:533, bd:3, bt:3, st:'av', pr:755000, img:'casa-14' }
 ];
+/* poziția fiecărei case pe planul general (px pe imaginea de 1440×655) */
+const SITE_XY = {1:[240,215],2:[366,215],3:[531,215],4:[681,215],5:[835,215],6:[989,215],7:[1143,215],
+  8:[233,455],9:[399,440],10:[565,440],11:[731,440],12:[895,440],13:[1052,440],14:[1233,455]};
 
-/* plan layouts (viewBox 300x200), [x,y,w,h,name] */
-const PLANS = {
-  A:[[[20,20,150,95,'Living'],[170,20,110,60,'Bucătărie'],[170,80,110,35,'Dining'],[20,115,80,65,'Oaspeți'],[100,115,60,65,'Hol'],[160,115,50,65,'Baie'],[210,115,70,65,'Garaj']],
-     [[20,20,120,90,'Dormitor matrimonial'],[140,20,60,50,'Dressing'],[140,70,60,40,'Baie'],[200,20,80,90,'Terasă'],[20,110,90,70,'Dormitor 2'],[110,110,80,70,'Dormitor 3'],[190,110,90,70,'Baie / Birou']]],
-  B:[[[20,20,170,100,'Living & Dining'],[190,20,90,70,'Bucătărie'],[190,90,90,30,'Cămară'],[20,120,90,60,'Birou'],[110,120,60,60,'Hol'],[170,120,110,60,'Garaj']],
-     [[20,20,130,90,'Dormitor matrimonial'],[150,20,60,90,'Baie'],[210,20,70,90,'Dormitor 2'],[20,110,100,70,'Dormitor 3'],[120,110,70,70,'Baie'],[190,110,90,70,'Terasă']]],
-  C:[[[20,20,110,80,'Living'],[130,20,60,80,'Patio'],[190,20,90,80,'Bucătărie'],[20,100,110,80,'Dining'],[130,100,60,80,'Hol'],[190,100,90,80,'Garaj']],
-     [[20,20,110,80,'Dormitor matrimonial'],[130,20,60,80,'Gol patio'],[190,20,90,80,'Dormitor 2'],[20,100,60,80,'Baie'],[80,100,50,80,'Dressing'],[130,100,60,80,'Baie'],[190,100,90,80,'Dormitor 3']]],
-  D:[[[20,20,140,100,'Living'],[160,20,120,55,'Bucătărie'],[160,75,120,45,'Dining'],[20,120,70,60,'Oaspeți'],[90,120,60,60,'Birou'],[150,120,50,60,'Baie'],[200,120,80,60,'Garaj dublu']],
-     [[20,20,120,90,'Dormitor matrimonial'],[140,20,60,90,'Dressing & Baie'],[200,20,80,60,'Dormitor 2'],[200,80,80,30,'Baie'],[20,110,80,70,'Dormitor 3'],[100,110,80,70,'Dormitor 4'],[180,110,100,70,'Terasă acoperită']]]
-};
-
+/* Puncte de interes listate pe ciocarliei.md. Pozițiile pe hartă sunt schematice. */
 const POIS = [
-  { t:'Parcul Valea Morilor', s:'Alei, lac, zone de sport', m:'2', u:'min', x:41, y:30 },
-  { t:'Lacul Valea Morilor', s:'Promenadă & debarcader', m:'5', u:'min', x:53, y:41 },
-  { t:'Centrul istoric', s:'Bd. Ștefan cel Mare', m:'10', u:'min', x:84, y:10 },
-  { t:'Școli & grădinițe', s:'Instituții private și de stat', m:'4', u:'min', x:22, y:64 },
-  { t:'Supermarket & cafenele', s:'Zona Sculeni / Ion Creangă', m:'3', u:'min', x:70, y:83 },
-  { t:'Aeroportul Chișinău', s:'Prin centrul orașului', m:'22', u:'min', x:94, y:94 }
+  { t:'Parcul Valea Morilor', s:'Parc, lac, alei', m:'2', u:'min', x:45, y:34 },
+  { t:'Linella', s:'Supermarket', x:28, y:58 },
+  { t:'Fidesco', s:'Supermarket', x:34, y:86 },
+  { t:'Moon City', s:'Centru comercial', x:72, y:68 },
+  { t:'Alpha Gym', s:'Sală de fitness', x:60, y:84 },
+  { t:'Oficiul poștal MD-2021', s:'Servicii', x:10, y:60 },
+  { t:'Biserica „Sf. Dimitrie cel Nou”', s:'Lăcaș de cult', x:24, y:30 },
+  { t:'Centrul Chișinăului', s:'Bd. Ștefan cel Mare', x:84, y:12 }
 ];
 
 /* =========================================================
@@ -997,7 +1032,7 @@ const I18N = {
     'split.h':'Оазис<br>тишины','split.p':'Закрытый квартал с пешеходными аллеями, мягкой подсветкой и зрелой зеленью.','fac.0':'Парк Валя Морилор','fac.1':'Панорамные террасы','fac.2':'Частный двор','fac.3':'Лаунж-зона','fac.4':'Охрана 24/7','split.btn':'Смотреть планировки',
     'cat.idx':'Дома','cat.h':'Четыре типологии.<br><em>Один</em> стандарт.','cat.p':'Выберите виллу, чтобы увидеть планировку обоих этажей.','plan.0':'Первый этаж','plan.1':'Второй этаж','cat.btn':'Запросить техпаспорт','cat.note':'Цены по запросу',
     'loc.idx':'Локация и стиль жизни','loc.h':'Близко ко всему.<br><em>Далеко от</em> шума.','loc.leg':'Схема · время на машине / пешком','loc.q':'Утро начинается с пробежки у озера, вечер заканчивается на террасе с огнями города на горизонте. <em>Между ними — именно та жизнь, о которой вы мечтаете.</em>',
-    'ct.idx':'Частный просмотр','ct.h':'Ждём вас<br><em>дома.</em>','ct.p':'Запишитесь на персональный визит. Консультант покажет дома, материалы и участок — в вашем ритме.','ct.tel':'Телефон','ct.adr':'Адрес','ct.adrv':'ул. Чокырлией, Кишинёв','ct.hrs':'График','ct.hrsv':'Пн–Сб, 09:00–19:00',
+    'ct.idx':'Частный просмотр','ct.h':'Ждём вас<br><em>дома.</em>','ct.p':'Запишитесь на персональный визит. Консультант покажет дома, материалы и участок — в вашем ритме.','ct.tel':'Телефон','ct.adr':'Адрес','ct.adrv':'ул. Чокырлией 27/3, Кишинёв','ct.hrs':'Сдача в эксплуатацию','ct.hrsv':'Июнь 2027',
     'f.name':'Имя и фамилия','f.phone':'Телефон','f.email':'Email (необязательно)','f.date':'Удобная дата','f.interest':'Меня интересует','f.msg':'Сообщение','f.note':'Ваши данные конфиденциальны и используются только для связи с вами.','f.send':'Отправить заявку','f.ok':'Спасибо.','f.okp':'Заявка принята. Мы свяжемся с вами в течение 24 часов.','ft.nav':'Навигация','loader':'Современная архитектура в ритме природы. Валя Морилор, Кишинёв.' },
   en:{ 'nav.home':'Home','nav.arch':'Architecture','nav.props':'Residences','nav.loc':'Location','nav.contact':'Contact','nav.cta':'Book a <span class="long">private viewing</span>',
     'hero.k1':'Chișinău · Valea Morilor','hero.k2':'Fourteen signature houses where light, stone and the calm of the park become part of everyday life.','hero.sound':'Sound OFF','hero.film':'Watch the full film',
@@ -1010,9 +1045,33 @@ const I18N = {
     'split.h':'An oasis<br>of calm','split.p':'A gated enclave with pedestrian alleys, ambient lighting and mature greenery.','fac.0':'Valea Morilor Park','fac.1':'Panoramic terraces','fac.2':'Private courtyard','fac.3':'Lounge area','fac.4':'24/7 Security','split.btn':'Explore the plans',
     'cat.idx':'Residences','cat.h':'Four typologies.<br><em>One</em> standard.','cat.p':'Select a villa to see the layout of both levels.','plan.0':'Ground floor','plan.1':'Upper floor','cat.btn':'Request the spec sheet','cat.note':'Prices on request',
     'loc.idx':'Location & lifestyle','loc.h':'Close to everything.<br><em>Far from</em> the noise.','loc.leg':'Indicative map · drive / walk times','loc.q':'Mornings begin with a run by the lake, evenings end on the terrace with the city glowing on the horizon. <em>In between — exactly the life you want.</em>',
-    'ct.idx':'Private viewing','ct.h':'Welcome<br><em>home.</em>','ct.p':'Book a personal visit. A consultant will walk you through the houses, materials and land — at your own pace.','ct.tel':'Phone','ct.adr':'Address','ct.adrv':'Ciocârliei St., Chișinău','ct.hrs':'Hours','ct.hrsv':'Mon–Sat, 09:00–19:00',
+    'ct.idx':'Private viewing','ct.h':'Welcome<br><em>home.</em>','ct.p':'Book a personal visit. A consultant will walk you through the houses, materials and land — at your own pace.','ct.tel':'Phone','ct.adr':'Address','ct.adrv':'27/3 Ciocârliei St., Chișinău','ct.hrs':'Completion','ct.hrsv':'June 2027',
     'f.name':'Full name','f.phone':'Phone','f.email':'Email (optional)','f.date':'Preferred date','f.interest':'I am interested in','f.msg':'Message','f.note':'Your data stays confidential and is used only to contact you.','f.send':'Send request','f.ok':'Thank you.','f.okp':'Your request has been received. We will contact you within 24 hours.','ft.nav':'Navigate','loader':'Contemporary architecture in rhythm with nature. Valea Morilor, Chișinău.' }
 };
+Object.assign(I18N.ru, {
+  'hero.n1':'Июнь 2027','hero.b1':'Сдача в эксплуатацию. Закрытый ансамбль из 14 домов для семей, которые выбирают тишину, не отказываясь от города.',
+  'hero.b2':'Двухуровневые дома с террасой, гаражом на две машины и частным двором 415–533 м².','hero.pause':'Пауза',
+  'philo.p1':'Каждый из четырнадцати домов задуман как самостоятельный архитектурный объект: чистые объёмы, спокойные пропорции и прямая связь гостиной, террасы и сада.',
+  'philo.p2':'Две типологии: семь домов с первым и вторым этажом (P+1E) и семь домов с цокольным и первым этажом (D+P), вписанных в рельеф.',
+  'mat.1':'Натуральный камень','mat.1d':'Облицовка фасада в тонах травертина','mat.2':'Антрацит и дерево','mat.2d':'Тёмные объёмы, тёплые акценты','mat.3':'Панорамные окна','mat.3d':'Остекление от пола до потолка','mat.4':'Терраса и двойной гараж','mat.4d':'В каждом доме',
+  'st.2':'Площадь дома','st.4':'Частный участок','sp.p':'Нажмите на светящиеся точки на фасаде Дома 7, чтобы открыть карточку каждого элемента.',
+  'hs.0':'Каменный фасад','hs.1':'Балкон на втором этаже','hs.2':'Панорамное остекление','hs.3':'Частный двор','fac.4':'Частный въезд',
+  'cat.h':'Четырнадцать домов.<br><em>Две</em> типологии.','cat.p':'Выберите дом в списке или на генплане. Сдача в эксплуатацию: июнь 2027.',
+  'cat.f0':'Все','cat.f1':'1-й + 2-й этаж','cat.f2':'цоколь + 1-й этаж','cat.f3':'Свободные','cat.site':'Генплан','st.av':'Свободен','st.rs':'Забронирован','st.sd':'Продан',
+  'cat.plan':'Смотреть план дома','cat.btn':'Записаться на просмотр','cat.note':'Цены указаны по данным ciocarliei.md','f.interest':'Меня интересует'
+});
+Object.assign(I18N.en, {
+  'hero.n1':'June 2027','hero.b1':'Completion date. A private enclave of 14 houses for families who choose quiet without giving up the city.',
+  'hero.b2':'Two-level houses with a terrace, a double garage and a private courtyard of 415–533 m².','hero.pause':'Pause',
+  'philo.p1':'Each of the fourteen houses is conceived as a standalone piece of architecture: pure volumes, calm proportions and a direct link between living room, terrace and garden.',
+  'philo.p2':'Two typologies: seven houses with ground and upper floor (P+1E) and seven with lower ground and ground floor (D+P), following the slope of the land.',
+  'mat.1':'Natural stone','mat.1d':'Travertine-toned façade cladding','mat.2':'Anthracite & wood','mat.2d':'Dark volumes, warm accents','mat.3':'Panoramic windows','mat.3d':'Floor-to-ceiling glazing','mat.4':'Terrace & double garage','mat.4d':'In every house',
+  'st.2':'Built area','st.4':'Private plot','sp.p':'Tap the glowing points on the façade of House 7 to open the sheet for each element.',
+  'hs.0':'Stone façade','hs.1':'Upper balcony','hs.2':'Panoramic glazing','hs.3':'Private courtyard','fac.4':'Private access',
+  'cat.h':'Fourteen houses.<br><em>Two</em> typologies.','cat.p':'Pick a house from the list or the site plan. Completion: June 2027.',
+  'cat.f0':'All','cat.f1':'ground + upper','cat.f2':'lower ground + ground','cat.f3':'Available','cat.site':'Site plan','st.av':'Available','st.rs':'Reserved','st.sd':'Sold',
+  'cat.plan':'View the house plan','cat.btn':'Book a viewing','cat.note':'Prices as listed on ciocarliei.md','f.interest':'I am interested in'
+});
 const RO = {};
 $$('[data-i18n]').forEach(el => RO[el.dataset.i18n] ??= el.innerHTML);
 $$('[data-i18n-html]').forEach(el => RO[el.dataset.i18nHtml] ??= el.innerHTML);
@@ -1027,7 +1086,9 @@ function setLang(l){
   $$('.lang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === l));
   const on = $('.fac button.is-on'); if (on) setSplitCap(on);
   movePill();
-  soundLabel();
+  pauseLabel();
+  relabelCatalog();
+  if (hsOn > -1) openHS(hsOn);
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
@@ -1257,22 +1318,13 @@ const vid = $('#heroVideo');
 vid.addEventListener('error', () => vid.style.display = 'none', true);
 $('source', vid).addEventListener('error', () => vid.style.display = 'none');
 vid.addEventListener('playing', () => $('#heroPoster').style.opacity = 0);
-function soundLabel(){
-  const on = !vid.muted;
-  const L = { ro:['Sunet ON','Sunet OFF'], ru:['Звук ON','Звук OFF'], en:['Sound ON','Sound OFF'] }[LANG];
-  $('#soundLbl').textContent = on ? L[0] : L[1];
+function pauseLabel(){
+  const L = { ro:['Pauză','Redă'], ru:['Пауза','Смотреть'], en:['Pause','Play'] }[LANG];
+  $('#pauseLbl').textContent = vid.paused ? L[1] : L[0];
+  $('#pauseBtn .eq').classList.toggle('is-on', !vid.paused);
 }
-$('#soundBtn').addEventListener('click', e => {
-  vid.muted = !vid.muted; vid.play().catch(()=>{});
-  e.currentTarget.classList.toggle('is-sound', !vid.muted);
-  e.currentTarget.setAttribute('aria-pressed', String(!vid.muted));
-  soundLabel();
-});
-$('#filmBtn').addEventListener('click', () => {
-  vid.muted = false; $('#soundBtn').classList.add('is-sound'); soundLabel();
-  vid.currentTime = 0; vid.play().catch(()=>{});
-  if (vid.requestFullscreen) vid.requestFullscreen().catch(()=>{}); else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
-});
+$('#pauseBtn').addEventListener('click', () => { vid.paused ? vid.play().catch(()=>{}) : vid.pause(); });
+vid.addEventListener('play', pauseLabel); vid.addEventListener('pause', pauseLabel);
 
 /* =========================================================
    THREE.JS — interactive particle wave (hero)
@@ -1381,15 +1433,29 @@ function initGL(){
    HOTSPOTS
    ========================================================= */
 const HS_I18N = {
-  ru:[{t:'Вентфасад',d:'Плиты натурального травертина на алюминиевой подсистеме с воздушным зазором — защита от перегрева летом и теплопотерь зимой.'},
-      {t:'Панорамная терраса',d:'Терраса второго этажа продолжает главную спальню к кронам деревьев и закатам над Валя Морилор.'},
-      {t:'Тройной стеклопакет',d:'Остекление от пола до потолка в тонких алюминиевых профилях с терморазрывом — максимум света, минимум потерь.'},
-      {t:'Частный сад',d:'Участок, спроектированный ландшафтным архитектором: рулонный газон, взрослые деревья и мягкая подсветка.'}],
-  en:[{t:'Ventilated façade',d:'Natural travertine panels on an aluminium sub-frame with an air gap that keeps the house cool in summer and warm in winter.'},
-      {t:'Panoramic terrace',d:'The upper terrace extends the master bedroom towards the treetops and the sunsets over Valea Morilor.'},
-      {t:'Triple glazing',d:'Floor-to-ceiling glazing in slim thermally-broken aluminium frames — maximum light, minimum loss.'},
-      {t:'Private garden',d:'A plot shaped by a landscape architect, with rolled lawn, mature trees and ambient lighting.'}]
+  ru:[{t:'Каменный фасад',d:'Основные объёмы облицованы камнем тёплого травертинового оттенка в сочетании с панелями антрацит. Сдержанный контраст, который красиво стареет.'},
+      {t:'Балкон на втором этаже',d:'Балкон над гаражом продолжает второй этаж к кронам деревьев, со стеклянным ограждением. С тыльной стороны терраса 51 м² открывается во двор.'},
+      {t:'Панорамное остекление',d:'Окна от пола до потолка наполняют гостиную светом и открывают дом в сад.'},
+      {t:'Частный двор',d:'У каждого дома свой двор, отделённый живой изгородью. У Дома 7 самый большой участок среди домов P+1E.'}],
+  en:[{t:'Stone façade',d:'The main volumes are clad in warm travertine-toned stone, set against anthracite panels. A quiet contrast that ages well.'},
+      {t:'Upper balcony',d:'The balcony above the garage extends the upper floor towards the treetops, behind a clear glass balustrade. At the back, a 51 m² terrace opens onto the courtyard.'},
+      {t:'Panoramic glazing',d:'Floor-to-ceiling windows bring light deep into the living room and open the house to the garden.'},
+      {t:'Private courtyard',d:'Every house has its own courtyard, screened by hedges. House 7 has the largest plot among the P+1E houses.'}]
 };
+
+/* place hotspots on the cover-fitted facade image */
+const spotImg = $('#spotImg'), FAC_W = 2200, FAC_H = 1238;
+function placeHS(){
+  const W = spotImg.offsetWidth, Hh = spotImg.offsetHeight;
+  const k = Math.max(W / FAC_W, Hh / FAC_H), dw = FAC_W * k, dh = FAC_H * k;
+  const ox = (W - dw) / 2, oy = (Hh - dh) / 2;
+  $$('.hs', spotImg).forEach(b => {
+    const x = ox + +b.dataset.x * dw, y = oy + +b.dataset.y * dh;
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    b.style.visibility = (x < 24 || x > W - 24) ? 'hidden' : '';
+  });
+}
+placeHS(); addEventListener('resize', placeHS);
 const gcard = $('#gcard'), stage = $('#spotStage');
 let hsOn = -1;
 function openHS(i){
@@ -1426,8 +1492,8 @@ gcard.addEventListener('click', e => e.stopPropagation());
    ========================================================= */
 const facBtns = $$('.fac button'), slides = $$('#splitBg .sl'), pill = $('#facPill');
 const FAC_CAP = {
-  ru:['Тенистые аллеи парка начинаются прямо в конце улицы.','Гостиные с щедрой высотой, открытые к восходу.','Собственный двор с газоном и садовой подсветкой.','Тёплый свет, мрамор и натуральный текстиль — пространство для долгих вечеров.','Контролируемый доступ, видеонаблюдение и круглосуточная охрана.'],
-  en:['The shaded alleys of the park begin right at the end of the street.','Living rooms with generous ceiling heights, open to the sunrise.','A private courtyard, discreetly enclosed, with lawn and garden lighting.','Warm light, marble and natural textiles — a space for long evenings.','Controlled access, video surveillance and round-the-clock security.']
+  ru:['Тенистые аллеи парка начинаются прямо в конце улицы.','Террасы и балконы, открытые к зелени, в каждом доме.','Собственный двор от 415 до 533 м² с газоном и местом для вечеров на воздухе.','Гостиные с высоким остеклением, открытые прямо в сад.','Тихая внутренняя улица и гараж на две машины у каждого дома.'],
+  en:['The shaded alleys of the park begin right at the end of the street.','Terraces and balconies open to the greenery, in every house.','A private courtyard of 415 to 533 m², with lawn and room for evenings outdoors.','Living rooms with tall glazing, opening straight onto the garden.','A quiet inner street, with a double garage at every house.']
 };
 function movePill(){
   const on = $('.fac button.is-on'); if (!on) return;
@@ -1457,59 +1523,125 @@ document.fonts && document.fonts.ready.then(movePill);
 slides.forEach(s => { const im = new Image(); im.src = s.style.backgroundImage.slice(5, -2); });
 
 /* =========================================================
-   CATALOG
+   CATALOG — 14 case, plan general, plan casă
    ========================================================= */
-const vList = $('#vList'), vImg = $('#vImg');
-VILLAS.forEach((v, i) => {
-  const li = document.createElement('li');
-  li.innerHTML = `<button class="vrow${i===0?' is-on':''}" data-i="${i}">
-    <span class="i">0${i+1}</span>
-    <span class="nm">Vila ${v.k} — <em>${v.n}</em><span class="st${v.st==='Rezervat'?' sold':''}">${v.st}</span></span>
-    <span class="ar">${v.area} m² · ${v.lot}</span></button>`;
+const CL = {
+  ro:{ av:'Disponibilă', rs:'Rezervată', sd:'Vândută', area:'Suprafață construită', lot:'Teren', lv:'Regim', bd:'Dormitoare', bt:'Băi', pr:'Preț', ask:'La cerere',
+       house:'Casa', plot:'teren', typo:'Tipologia', planEx:'Plan orientativ', planOwn:'Planul casei',
+       'P+1E':'Parter și etaj: zona de zi deschisă spre grădină la parter, dormitoarele la etaj. Garaj pentru două automobile și terasă.',
+       'D+P':'Demisol și parter, așezate pe panta terenului. Garaj pentru două automobile și terasă.' },
+  ru:{ av:'Свободен', rs:'Забронирован', sd:'Продан', area:'Площадь дома', lot:'Участок', lv:'Этажность', bd:'Спальни', bt:'Санузлы', pr:'Цена', ask:'По запросу',
+       house:'Дом', plot:'участок', typo:'Типология', planEx:'Ориентировочный план', planOwn:'План дома',
+       'P+1E':'Первый этаж и второй: дневная зона открыта в сад, спальни наверху. Гараж на два автомобиля и терраса.',
+       'D+P':'Цокольный и первый этаж, вписанные в рельеф участка. Гараж на два автомобиля и терраса.' },
+  en:{ av:'Available', rs:'Reserved', sd:'Sold', area:'Built area', lot:'Plot', lv:'Levels', bd:'Bedrooms', bt:'Bathrooms', pr:'Price', ask:'On request',
+       house:'House', plot:'plot', typo:'Typology', planEx:'Indicative plan', planOwn:'House plan',
+       'P+1E':'Ground floor and upper floor: living spaces open to the garden, bedrooms upstairs. Double garage and terrace.',
+       'D+P':'Lower ground and ground floor, set into the slope of the land. Double garage and terrace.' }
+};
+const A = n => `assets/${n}.webp`;
+const num = v => String(v).replace('.', ',');
+const eur = v => v.toLocaleString('de-DE') + ' €';
+const ghostOf = t => t === 'P+1E' ? 'casa-6' : 'casa-9';
+const planOf = h => h.plan || (h.t === 'P+1E' ? 'plan-p1e' : 'plan-dp');
+const planSrcHouse = p => ({ 'plan-p1e':7, 'plan-p1e-5':5, 'plan-dp':9 })[p];
+
+const vList = $('#vList'), vImg = $('#vImg'), site = $('#site');
+HOUSES.forEach(h => {
+  const li = document.createElement('li'); li.dataset.n = h.n;
+  li.innerHTML = `<button class="vrow${h.st === 'sd' ? ' is-sold' : ''}" data-n="${h.n}">
+    <span class="i">${String(h.n).padStart(2, '0')}</span>
+    <span class="nm"><span class="hl">Casa</span> ${h.n} <em>${h.t}</em><span class="st ${h.st}" data-st="${h.st}">${CL.ro[h.st]}</span></span>
+    <span class="ar">${num(h.a)} m² · <span class="pl">teren</span> ${h.lot} m²</span></button>`;
   vList.appendChild(li);
-  const im = document.createElement('div'); im.className = 'im' + (i===0?' is-on':''); im.style.backgroundImage = `url('${U(v.img)}')`;
-  vImg.appendChild(im);
+  const [x, y] = SITE_XY[h.n];
+  const mk = document.createElement('button'); mk.className = `mk ${h.st}`; mk.dataset.n = h.n; mk.textContent = h.n;
+  mk.style.left = (x / 1440 * 100) + '%'; mk.style.top = (y / 655 * 100) + '%';
+  mk.setAttribute('aria-label', `Casa ${h.n}`);
+  site.appendChild(mk);
 });
-let vCur = 0, lvCur = 0;
-function renderSpecs(v){
-  $('#vTag').textContent = `Vila ${v.k} · ${v.n}`;
+
+let hCur = null;
+function showImg(src, ghost){
+  const old = $$('.im', vImg);
+  const im = document.createElement('div'); im.className = 'im' + (ghost ? ' is-ghost' : '');
+  im.style.backgroundImage = `url('${src}')`;
+  vImg.appendChild(im);
+  requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('is-on')));
+  old.forEach(o => { o.classList.add('is-out'); setTimeout(() => o.remove(), 1200); });
+}
+function renderHouse(h){
+  const L = CL[LANG];
+  $('#vTag').textContent = h.img ? `${L.house} ${h.n} · ${h.t}` : `${L.typo} ${h.t}`;
+  $('#vStamp').textContent = h.st === 'av' ? '' : L[h.st];
   $('#vSpecs').innerHTML = [
-    ['Suprafață', `${v.area}<small>m²</small>`], ['Lot de teren', v.lot], ['Niveluri', v.lv], ['Dormitoare', v.bd], ['Băi', v.bt], ['Status', v.st]
-  ].map(([a,b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  $('#vDesc').textContent = v.d;
-  if (hasG) gsap.fromTo('#vSpecs > div, #vDesc', { y:14, opacity:0 }, { y:0, opacity:1, duration:.8, stagger:.04, ease:'expo.out' });
+    [L.area, `${num(h.a)}<small>m²</small>`], [L.lot, `${h.lot}<small>m²</small>`], [L.lv, h.t],
+    [L.bd, h.bd], [L.bt, h.bt], h.st === 'sd' ? [L.pr, '—'] : [L.pr, h.pr ? eur(h.pr) : L.ask]
+  ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#vDesc').textContent = L[h.t];
+  const p = planOf(h), own = planSrcHouse(p) === h.n;
+  $('#planThumb').src = A(p);
+  $('#planCap').textContent = own ? `${L.planOwn} ${h.n}` : `${L.planEx} ${h.t} · ${L.house} ${planSrcHouse(p)}`;
 }
-function renderPlan(){
-  const v = VILLAS[vCur], rooms = PLANS[v.k][lvCur], svg = $('#planSvg');
-  const outer = `<rect class="wall draw" x="20" y="20" width="260" height="160" style="--len:840"/>`;
-  svg.innerHTML = outer + rooms.map(([x,y,w,h,n], j) => {
-    const a = Math.round(w * h / (260*160) * v.p[lvCur]);
-    return `<g style="opacity:0;animation:fi .6s ${.25 + j*.06}s forwards"><rect class="room" x="${x}" y="${y}" width="${w}" height="${h}"/>
-      <text x="${x + w/2}" y="${y + h/2}" text-anchor="middle">${n}</text>
-      <text class="a" x="${x + w/2}" y="${y + h/2 + 11}" text-anchor="middle">${a} m²</text></g>`;
-  }).join('') + `<path d="M140 180 v-8 a12 12 0 0 1 12 12" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/>`;
-  const L = { ro:['Parter','Etaj'], ru:['Первый этаж','Второй этаж'], en:['Ground floor','Upper floor'] }[LANG];
-  $('#planA').textContent = `${L[lvCur]} · ${v.p[lvCur]} m²`;
-  $$('#planTabs button').forEach(b => b.classList.toggle('is-on', +b.dataset.lv === lvCur));
+function selHouse(n, force){
+  const h = HOUSES.find(x => x.n === n);
+  if (!h || (hCur === n && !force)) return;
+  const prev = HOUSES.find(x => x.n === hCur);
+  const src = A(h.img || ghostOf(h.t)), ghost = !h.img;
+  const same = prev && (prev.img || ghostOf(prev.t)) === (h.img || ghostOf(h.t)) && !prev.img === ghost;
+  hCur = n;
+  if (!same || force) showImg(src, ghost);
+  $$('.vrow').forEach(b => b.classList.toggle('is-on', +b.dataset.n === n));
+  $$('.site .mk').forEach(m => m.classList.toggle('is-on', +m.dataset.n === n));
+  renderHouse(h);
+  if (hasG) gsap.fromTo('#vSpecs > div, #vDesc', { y:12, opacity:0 }, { y:0, opacity:1, duration:.7, stagger:.035, ease:'expo.out' });
 }
-const sty = document.createElement('style'); sty.textContent = '@keyframes fi{to{opacity:1}}'; document.head.appendChild(sty);
-function selVilla(i){
-  if (i === vCur) return;
-  const ims = $$('.im', vImg);
-  ims.forEach((im, j) => {
-    im.classList.remove('is-out');
-    if (j === vCur){ im.classList.add('is-out'); im.classList.remove('is-on'); im.style.zIndex = 0; }
-    else if (j === i){ im.style.zIndex = 1; im.classList.remove('is-on'); void im.offsetWidth; im.classList.add('is-on'); }
-    else { im.style.transition = 'none'; im.classList.remove('is-on'); void im.offsetWidth; im.style.transition = ''; }
+let hovT;
+$$('.vrow').forEach(b => {
+  b.addEventListener('click', () => selHouse(+b.dataset.n));
+  if (fine) b.addEventListener('mouseenter', () => { clearTimeout(hovT); hovT = setTimeout(() => selHouse(+b.dataset.n), 90); });
+});
+$$('.site .mk').forEach(m => m.addEventListener('click', () => selHouse(+m.dataset.n)));
+
+$$('#filt button').forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.f;
+  $$('#filt button').forEach(x => x.classList.toggle('is-on', x === b));
+  const ok = h => f === 'all' || (f === 'av' ? h.st === 'av' : h.t === f);
+  HOUSES.forEach(h => {
+    $(`#vList li[data-n="${h.n}"]`).hidden = !ok(h);
+    $(`.site .mk[data-n="${h.n}"]`).hidden = !ok(h);
   });
-  vCur = i;
-  $$('.vrow').forEach(b => b.classList.toggle('is-on', +b.dataset.i === i));
-  renderSpecs(VILLAS[i]); renderPlan();
+  const cur = HOUSES.find(h => h.n === hCur);
+  if (!ok(cur)) { const first = HOUSES.find(ok); if (first) selHouse(first.n); }
+  if (hasG) ScrollTrigger.refresh();
+}));
+
+/* plan lightbox */
+const lb = $('#lb');
+$('#planOpen').addEventListener('click', () => {
+  $('#lbImg').src = $('#planThumb').src; $('#lbCap').textContent = $('#planCap').textContent;
+  lb.classList.add('is-on'); lb.setAttribute('aria-hidden', 'false'); if (lenis) lenis.stop();
+});
+const closeLb = () => { lb.classList.remove('is-on'); lb.setAttribute('aria-hidden', 'true'); if (lenis) lenis.start(); };
+$('#lbX').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); closeHS(); } });
+
+/* CTA: bifează casa selectată în formular */
+$('#vCta').addEventListener('click', () => {
+  const c = $(`.chips input[value="${hCur}"]`);
+  if (c) c.checked = true;
+});
+
+function relabelCatalog(){
+  const L = CL[LANG];
+  $$('.vrow .st').forEach(s => s.textContent = L[s.dataset.st]);
+  $$('.vrow .hl').forEach(s => s.textContent = L.house);
+  $$('.vrow .pl').forEach(s => s.textContent = L.plot);
+  const h = HOUSES.find(x => x.n === hCur); if (h) renderHouse(h);
 }
-$$('.vrow').forEach(b => { b.addEventListener('click', () => selVilla(+b.dataset.i)); if (fine) b.addEventListener('mouseenter', () => selVilla(+b.dataset.i)); });
-$$('#planTabs button').forEach(b => b.addEventListener('click', () => { lvCur = +b.dataset.lv; renderPlan(); }));
-renderSpecs(VILLAS[0]); renderPlan();
-VILLAS.forEach(v => { const im = new Image(); im.src = U(v.img); });
+selHouse(7, true);
+HOUSES.filter(h => h.img).forEach(h => { const im = new Image(); im.src = A(h.img); });
 
 /* =========================================================
    LOCATION MAP
@@ -1517,11 +1649,11 @@ VILLAS.forEach(v => { const im = new Image(); im.src = U(v.img); });
 const map = $('#map'), poiList = $('#poiList'), route = $('#route');
 POIS.forEach((p, i) => {
   const li = document.createElement('li'); li.dataset.i = i;
-  li.innerHTML = `<span class="t">${p.t}<span class="s">${p.s}</span></span><span class="m">${p.m}<small>${p.u}</small></span>`;
+  li.innerHTML = `<span class="t">${p.t}<span class="s">${p.s}</span></span><span class="m">${p.m ? `${p.m}<small>${p.u}</small>` : '<small class="near">în apropiere</small>'}</span>`;
   poiList.appendChild(li);
   const pin = document.createElement('div'); pin.className = 'pin'; pin.dataset.i = i;
   pin.style.left = p.x + '%'; pin.style.top = p.y + '%';
-  pin.innerHTML = `<button aria-label="${p.t}"></button><span class="tip">${p.t}<b>${p.m} ${p.u}</b></span>`;
+  pin.innerHTML = `<button aria-label="${p.t}"></button><span class="tip">${p.t}${p.m ? `<b>${p.m} ${p.u}</b>` : ''}</span>`;
   map.appendChild(pin);
 });
 const home = document.createElement('div'); home.className = 'pin pin--home'; home.style.left = '18.75%'; home.style.top = '76%';
