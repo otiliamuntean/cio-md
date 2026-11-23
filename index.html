@@ -24,6 +24,8 @@
   --forest:#233329;
   --bronze:#C8A27A;
   --bronze-2:#B59A6D;
+  --gold-hi:#E2C79F;   /* gold on photos / dark */
+  --gold-ink:#8B6A3E;  /* gold on light travertine */
   --glass:rgba(255,255,255,.08);
   --glass-line:rgba(255,255,255,.25);
   --line-dark:rgba(244,241,234,.16);
@@ -123,7 +125,8 @@ body.is-light .hdr .pill::after{background:var(--char)}
 body.is-light .hdr .pill:hover,body.is-light .hdr .pill.is-active{color:var(--stone);border-color:var(--char)}
 
 .logo{font-family:var(--f-display);font-weight:700;letter-spacing:.34em;font-size:14px;display:flex;align-items:baseline;gap:8px;padding-left:.34em}
-.logo i{font-family:var(--f-serif);font-weight:400;letter-spacing:0;font-size:19px;color:var(--bronze)}
+.logo i{font-family:var(--f-serif);font-weight:500;letter-spacing:0;font-size:20px;color:var(--gold-hi);transition:color .8s}
+body.is-light .logo i{color:var(--gold-ink)}
 .hdr__right{display:flex;justify-content:flex-end;align-items:center;gap:6px}
 .lang{display:flex;height:40px;border-radius:999px;border:1px solid rgba(244,241,234,.22);padding:3px;margin-right:4px;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -159,18 +162,21 @@ body.menu-open .mmenu{clip-path:inset(0 0 0 0);pointer-events:auto}
 .hero__media video,.hero__media .hero__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);will-change:transform}
 .hero__poster{background:center/cover no-repeat}
 .hero__shade{position:absolute;inset:0;
-  background:radial-gradient(120% 80% at 50% 30%,rgba(20,22,21,0) 0%,rgba(20,22,21,.35) 60%,rgba(20,22,21,.85) 100%),
-             linear-gradient(to bottom,rgba(20,22,21,.45) 0%,rgba(20,22,21,0) 25%,rgba(20,22,21,.15) 60%,rgba(20,22,21,.92) 100%)}
+  background:radial-gradient(120% 80% at 50% 30%,rgba(20,22,21,0) 0%,rgba(20,22,21,.3) 60%,rgba(20,22,21,.75) 100%),
+             linear-gradient(to bottom,rgba(20,22,21,.7) 0%,rgba(20,22,21,.15) 28%,rgba(20,22,21,.25) 55%,rgba(20,22,21,.95) 100%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.9}
 .hero__grain{position:absolute;inset:-50%;opacity:.06;pointer-events:none;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
-.hero__inner{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto auto;padding:calc(var(--hdr) + 20px) var(--gutter) 28px}
+.hero__inner{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;padding:calc(var(--hdr) + 20px) var(--gutter) 28px}
 .hero__top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .hero__kicker{max-width:280px;font-size:13px;line-height:1.55;opacity:.85}
-.hero__kicker b{display:block;font-weight:500;letter-spacing:.2em;font-size:10.5px;text-transform:uppercase;color:var(--bronze);margin-bottom:10px}
+.hero__kicker b{display:block;font-weight:600;letter-spacing:.2em;font-size:10.5px;text-transform:uppercase;color:var(--gold-hi);margin-bottom:10px}
+.hero__inner{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.eq.is-on i{animation:eq .9s ease-in-out infinite alternate}
+.eq.is-on i:nth-child(2){animation-delay:-.3s}.eq.is-on i:nth-child(3){animation-delay:-.6s}.eq.is-on i:nth-child(4){animation-delay:-.15s}
 .glass-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 8px;border-radius:999px;
   background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   font-size:12px;font-weight:500;letter-spacing:.04em;transition:background .4s,border-color .4s}
@@ -183,19 +189,20 @@ body.menu-open .mmenu{clip-path:inset(0 0 0 0);pointer-events:auto}
 @keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
 .hero__btns{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 
-.hero__title{position:relative;line-height:.8;margin-bottom:clamp(18px,3vw,36px)}
-.hero__word{font-family:var(--f-display);font-weight:800;letter-spacing:-.045em;text-transform:uppercase;
-  font-size:clamp(56px,16.4vw,300px);display:flex;justify-content:space-between;width:100%;
+.hero__title{position:relative;min-width:0;line-height:.8;margin-bottom:clamp(18px,3vw,36px)}
+.hero__word{font-family:var(--f-display);font-weight:700;letter-spacing:0;text-transform:uppercase;
+  font-size:clamp(44px,13.5vw,260px);display:flex;justify-content:space-between;width:100%;white-space:nowrap;
   color:var(--cream);mix-blend-mode:normal}
 .hero__word .ch{display:inline-block;will-change:transform}
-.hero__word .chw{overflow:hidden;display:inline-block;padding-top:.04em}
+.hero__word .chw{overflow:hidden;display:inline-block;flex-shrink:0;padding:.04em .015em 0}
+.foot__big>span{flex-shrink:0}
 .hero__script{position:absolute;right:2%;bottom:-.32em;font-family:var(--f-serif);font-style:italic;font-weight:300;
-  font-size:clamp(46px,10vw,180px);line-height:1;color:var(--bronze);letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.25);pointer-events:none}
+  font-size:clamp(40px,8.6vw,160px);line-height:1;color:var(--gold-hi);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35);pointer-events:none}
 .hero__script .mask{padding:0 .08em .15em}
 
 .hero__bottom{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:24px;align-items:end;border-top:1px solid var(--line-dark);padding-top:20px;font-size:12.5px}
 .hero__bottom p{max-width:300px;opacity:.82}
-.hero__bottom .num{font-family:var(--f-serif);font-size:28px;line-height:1;font-style:italic;color:var(--bronze);display:block;margin-bottom:4px}
+.hero__bottom .num{font-family:var(--f-serif);font-size:30px;line-height:1;font-style:italic;font-weight:500;color:var(--gold-hi);display:block;margin-bottom:4px}
 .social{display:flex;gap:8px}
 .social a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;transition:background .4s,color .4s,border-color .4s}
 .social a:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
@@ -215,7 +222,7 @@ section{position:relative}
 .sec-idx .n{font-family:var(--f-serif);font-style:italic;font-size:22px;color:var(--bronze)}
 .sec-idx .l{width:48px;height:1px;background:currentColor;opacity:.3}
 .h-display{font-family:var(--f-display);font-weight:600;letter-spacing:-.035em;line-height:.94;font-size:clamp(44px,7.6vw,128px)}
-.h-display em{font-family:var(--f-serif);font-style:italic;font-weight:300;letter-spacing:-.01em;color:var(--bronze)}
+.h-display em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--bronze)}
 .h-2{font-family:var(--f-display);font-weight:600;letter-spacing:-.03em;line-height:.98;font-size:clamp(36px,5vw,80px)}
 .h-2 em{font-family:var(--f-serif);font-style:italic;font-weight:300;letter-spacing:-.01em}
 
@@ -241,6 +248,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 /* =========================================================
    01 PHILOSOPHY (light)
    ========================================================= */
+.philo{--bronze:var(--gold-ink);--bronze-2:var(--gold-ink)}
 .philo .sec-head .h-display{grid-column:4/13}
 .philo__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);row-gap:clamp(48px,8vw,120px)}
 .philo__lead{grid-column:4/11;font-family:var(--f-serif);font-weight:300;font-size:clamp(26px,3vw,46px);line-height:1.18;letter-spacing:-.01em}
@@ -280,7 +288,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .spots__imgwrap{position:absolute;inset:0;overflow:hidden}
 .spots__img{position:absolute;inset:-6% 0;background:center/cover no-repeat;will-change:transform}
 .spots__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,21,.9) 0%,rgba(20,22,21,.1) 30%,rgba(20,22,21,.1) 65%,rgba(20,22,21,.95) 100%)}
-.spots__head{position:absolute;left:var(--gutter);right:var(--gutter);top:clamp(60px,9vw,120px);display:flex;justify-content:space-between;gap:32px;align-items:flex-start;z-index:2}
+.spots__head{text-shadow:0 1px 16px rgba(0,0,0,.5);position:absolute;left:var(--gutter);right:var(--gutter);top:clamp(60px,9vw,120px);display:flex;justify-content:space-between;gap:32px;align-items:flex-start;z-index:2}
 .spots__head p{max-width:320px;font-size:14px;opacity:.75}
 .hs{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center}
 .hs::before,.hs::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.6);animation:pulse 2.6s var(--ease) infinite}
@@ -344,67 +352,126 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .split__count b{font-weight:400;color:var(--bronze)}
 
 /* =========================================================
-   04 CATALOG (light)
+   04 PLAN GENERAL — interactive site plan (light)
    ========================================================= */
+.cat{--bronze:var(--gold-ink);--bronze-2:var(--gold-ink)}
 .cat .sec-head .h-display{grid-column:4/11}
-.cat .sec-head p{grid-column:11/13;font-size:13px;opacity:.65}
-.cat__wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:start}
-.cat__list{list-style:none;border-top:1px solid var(--line-light)}
-.vrow{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-light);width:100%;text-align:left;position:relative}
-.vrow::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--char);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
-.vrow.is-on::before{transform:scaleX(1)}
-.vrow .i{font-family:var(--f-serif);font-style:italic;font-size:20px;color:var(--bronze-2)}
-.vrow .nm{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.1vw,32px);letter-spacing:-.03em;line-height:1;transition:transform .6s var(--ease),opacity .5s;opacity:.35}
-.vrow .nm em{font-family:var(--f-serif);font-weight:300;font-style:italic;letter-spacing:-.01em}
-.vrow .ar{font-size:12px;letter-spacing:.1em;opacity:.55;white-space:nowrap}
-.vrow.is-on .nm,.vrow:hover .nm{opacity:1;transform:translateX(10px)}
-.vrow .st{display:inline-block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid currentColor;margin-left:10px;vertical-align:middle;opacity:.7;font-family:var(--f-sans);font-weight:600}
-.vrow .st.sold{color:#9a5a43}
+.cat .sec-head p{grid-column:11/13;font-size:13.5px;opacity:.75}
+.sp-bar{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-bottom:22px}
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line-light);font-size:12.5px;font-weight:500;transition:background .4s,color .4s,border-color .4s}
+.filt button small{font-weight:400;opacity:.65;margin-left:4px}
+.filt button:hover{border-color:var(--char)}
+.filt button.is-on{background:var(--char);color:var(--stone);border-color:var(--char)}
+.sp-leg{display:flex;align-items:center;gap:16px;font-size:12px;flex-wrap:wrap}
+.sp-leg span{display:inline-flex;align-items:center;gap:7px}
+.sp-leg i{width:10px;height:10px;border-radius:50%}
+.sp-leg b{font-family:var(--f-display);font-weight:600;font-size:15px;margin-right:2px}
+.dot-av{background:var(--forest)}.dot-rs{background:#B8884A}.dot-sd{background:#B9B3A8}
 
-.cat__view{position:sticky;top:calc(var(--hdr) + 20px)}
-.cat__img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#d9d4ca}
-.cat__img .im{position:absolute;inset:0;background:center/cover no-repeat;clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--ease-io)}
-.cat__img .im.is-on{clip-path:inset(0 0 0 0)}
-.cat__img .im.is-out{clip-path:inset(0 100% 0 0)}
-.cat__tag{position:absolute;left:18px;top:18px;z-index:2;color:var(--cream);background:rgba(20,22,21,.25);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.cat__info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);margin-top:32px}
+.sp-scroll{position:relative;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.sp-scroll::-webkit-scrollbar{display:none}
+.sp{position:relative;aspect-ratio:1920/873;min-width:880px;border-radius:6px;overflow:hidden;background:#e9e6df;
+  box-shadow:0 40px 80px -40px rgba(24,24,24,.35),0 0 0 1px var(--line-light)}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.02);transition:filter .6s}
+.sp svg{position:absolute;inset:0;width:100%;height:100%}
+.sp .veil{fill:rgba(246,244,240,.0);transition:fill .5s var(--ease);pointer-events:none}
+.sp.is-hover .veil{fill:rgba(246,244,240,.35)}
+.lot{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:3;transition:fill .45s var(--ease),stroke .45s var(--ease)}
+.lot.av:hover,.lot.av.is-on{fill:rgba(35,51,41,.22);stroke:#233329}
+.lot.rs:hover,.lot.rs.is-on{fill:rgba(184,136,74,.24);stroke:#B8884A}
+.lot.sd:hover,.lot.sd.is-on{fill:rgba(120,114,104,.22);stroke:#8d877c}
+.lot.is-off{fill:rgba(246,244,240,.62);pointer-events:none}
+.badge{pointer-events:none;transition:opacity .4s}
+.badge circle{stroke:#fff;stroke-width:3;transition:r .45s var(--ease)}
+.badge.av circle{fill:#233329}.badge.rs circle{fill:#B8884A}.badge.sd circle{fill:#B9B3A8}
+.badge text{font-family:var(--f-display);font-weight:700;font-size:24px;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.badge.is-on circle{r:34}
+.badge.is-off{opacity:.3}
+.sp-tip{position:fixed;left:0;top:0;z-index:120;width:260px;pointer-events:none;border-radius:16px;overflow:hidden;color:var(--cream);
+  background:rgba(20,22,21,.78);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.45);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .3s,transform .4s var(--ease)}
+.sp-tip.is-on{opacity:1;transform:none}
+.sp-tip .ph{height:120px;background:center/cover no-repeat #333}
+.sp-tip .bd{padding:14px 16px 16px}
+.sp-tip h5{font-family:var(--f-display);font-weight:600;font-size:22px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+.sp-tip h5 em{font-family:var(--f-serif);font-weight:400;font-size:17px;color:#D9B88E}
+.sp-tip p{font-size:12px;opacity:.8;margin-top:4px}
+.sp-tip .pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);font-size:12px}
+.sp-tip .pr b{font-family:var(--f-display);font-weight:600;font-size:16px}
+.sp-tip .cta{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.pill-st{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pill-st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill-st.av{background:rgba(94,140,108,.18);color:#9fd0ad}
+.pill-st.rs{background:rgba(217,184,142,.16);color:#E5C49A}
+.pill-st.sd{background:rgba(255,255,255,.1);color:rgba(244,241,234,.7)}
+.sp-hint{display:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-top:12px;text-align:center}
+
+/* house cards strip */
+.hc-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;margin-top:36px;padding-bottom:10px;
+  margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-snap-type:x mandatory;scrollbar-width:thin}
+.hc{scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;border:1px solid var(--line-light);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.55);
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease),border-color .4s,opacity .4s}
+.hc:hover,.hc.is-on{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(24,24,24,.4);border-color:rgba(24,24,24,.3)}
+.hc[hidden]{display:none}
+.hc .ph{aspect-ratio:16/10;background:center/cover no-repeat #d9d4ca;position:relative}
+.hc .ph .pill-st{position:absolute;left:10px;top:10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(20,22,21,.55)}
+.hc.sd .ph{filter:grayscale(.85) brightness(1.06)}
+.hc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.hc h5{font-family:var(--f-display);font-weight:600;font-size:20px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+.hc h5 em{font-family:var(--f-serif);font-weight:400;font-size:16px;color:var(--bronze)}
+.hc p{font-size:12.5px;opacity:.72}
+.hc .pr{font-weight:600;font-size:13.5px;margin-top:6px}
+.hc.sd .pr{opacity:.45;font-weight:500}
+
+/* house drawer (detail) */
+.dw-back{position:fixed;inset:0;z-index:130;background:rgba(20,22,21,.45);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+.dw-back.is-on{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+.dw{position:fixed;top:0;right:0;bottom:0;z-index:140;width:min(680px,100%);color:var(--cream);background:rgba(20,22,21,.94);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid rgba(255,255,255,.12);
+  transform:translateX(102%);transition:transform .9s var(--ease-io);display:flex;flex-direction:column}
+.dw.is-on{transform:none}
+.dw__top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line-dark)}
+.dw__nav{display:flex;gap:6px}
+.dw__nav button,.dw__x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;transition:background .4s,color .4s}
+.dw__nav button:hover,.dw__x:hover{background:var(--cream);color:var(--ink)}
+.dw__body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px 22px 40px}
+.gal{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#222}
+.gal .g{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.05);transition:opacity .8s var(--ease),transform 1.6s var(--ease)}
+.gal .g{pointer-events:none}
+.gal .g.is-on{opacity:1;transform:none;pointer-events:auto}
+.gal .g.plan{background-size:contain;background-color:#fff}
+.gal__arr{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;z-index:2;
+  background:rgba(20,22,21,.35);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s}
+.gal__arr:hover{background:rgba(20,22,21,.7)}
+.gal__arr.l{left:12px}.gal__arr.r{right:12px}
+.gal__ct{position:absolute;right:12px;bottom:12px;z-index:2;font-size:11px;letter-spacing:.12em;padding:6px 10px;border-radius:999px;background:rgba(20,22,21,.55)}
+.gal__st{position:absolute;left:12px;top:12px;z-index:2}
+.gal__st .pill-st{height:30px;padding:0 14px;font-size:11px;background:rgba(20,22,21,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.gal__note{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;padding:6px 10px;border-radius:999px;background:rgba(20,22,21,.6)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.thumbs button{aspect-ratio:16/10;border-radius:4px;background:center/cover no-repeat #333;opacity:.5;outline:1px solid transparent;outline-offset:2px;transition:opacity .3s,outline-color .3s}
+.thumbs button.plan{background-color:#fff;background-size:contain}
+.thumbs button.is-on,.thumbs button:hover{opacity:1;outline-color:#D9B88E}
+.dw__h{display:flex;align-items:baseline;gap:14px;margin:30px 0 6px}
+.dw__h h3{font-family:var(--f-display);font-weight:700;font-size:clamp(44px,7vw,72px);letter-spacing:-.04em;line-height:.9}
+.dw__h em{font-family:var(--f-serif);font-weight:300;font-size:clamp(26px,3.6vw,36px);color:#D9B88E}
+.dw__lead{font-size:14px;opacity:.75;max-width:520px}
+.dw .specs{grid-template-columns:repeat(3,1fr);margin-top:26px;border-top-color:var(--line-dark)}
+.dw .specs div{border-bottom-color:var(--line-dark);padding:16px 12px 16px 0}
+.dw .specs dd{font-size:24px}
+.dw__amen{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.dw__amen span{height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line-dark);font-size:12px}
+.dw__cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
+.dw__cta .btn{color:var(--cream)}
+.dw__cta .btn .arr svg{color:var(--ink)}
+.dw__tel{font-size:13px;opacity:.75}
+.dw__tel b{display:block;font-family:var(--f-display);font-size:18px;font-weight:600;opacity:1;color:var(--cream);user-select:all}
 .specs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-light)}
 .specs div{padding:14px 0;border-bottom:1px solid var(--line-light)}
-.specs div:nth-child(odd){padding-right:12px}
-.specs dt{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.55}
+.specs dt{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
 .specs dd{font-family:var(--f-display);font-weight:500;font-size:22px;letter-spacing:-.02em;margin-top:2px}
-.specs dd small{font-family:var(--f-sans);font-size:11px;font-weight:400;opacity:.6;margin-left:2px}
-.cat__desc{font-size:14px;line-height:1.7;opacity:.75;margin-top:18px}
-.filt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-.filt button{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line-light);font-size:12px;font-weight:500;transition:background .4s,color .4s,border-color .4s}
-.filt button small{font-weight:400;opacity:.6;margin-left:4px}
-.filt button.is-on{background:var(--char);color:var(--stone);border-color:var(--char)}
-.cat__list li[hidden]{display:none}
-.vrow .st.rs{color:var(--bronze-2)}
-.vrow .st.av{color:var(--forest)}
-.vrow.is-sold .nm,.vrow.is-sold .ar{opacity:.22}
-.vrow.is-sold.is-on .nm,.vrow.is-sold:hover .nm{opacity:.55}
-.cat__stamp{position:absolute;right:18px;top:18px;z-index:2;padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:var(--stone);color:var(--char)}
-.cat__stamp:empty{display:none}
-.cat__img .im.is-ghost{filter:grayscale(1) contrast(.9) brightness(1.05)}
-.plan{border:1px solid var(--line-light);padding:14px;background:rgba(255,255,255,.5);display:flex;flex-direction:column;gap:12px;min-width:0}
-.plan__head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.plan__head .eyebrow{font-size:10px}
-.plan__leg{display:flex;align-items:center;gap:6px;font-size:10.5px;opacity:.75}
-.plan__leg i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px}
-.plan__leg .av{background:var(--forest)}.plan__leg .rs{background:var(--bronze-2)}.plan__leg .sd{background:#a59f95}
-.site{position:relative;aspect-ratio:1920/873;overflow:hidden;background:#eee}
-.site img{width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
-.site .mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:600;color:#fff;
-  border:1.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .45s var(--ease),box-shadow .45s}
-.site .mk.av{background:var(--forest)}.site .mk.rs{background:var(--bronze-2)}.site .mk.sd{background:#a59f95}
-.site .mk.is-on{transform:scale(1.45);box-shadow:0 0 0 6px rgba(181,154,109,.35),0 4px 14px rgba(0,0,0,.3);z-index:2}
-.site .mk[hidden]{display:grid!important;opacity:.25}
-.plan__open{display:flex;align-items:center;gap:12px;text-align:left;border-top:1px solid var(--line-light);padding-top:12px}
-.plan__open img{width:84px;height:48px;object-fit:cover;border:1px solid var(--line-light);transition:transform .6s var(--ease)}
-.plan__open:hover img{transform:scale(1.06)}
-.plan__open b{display:block;font-weight:500;font-size:13px}
-.plan__open small{font-size:11px;opacity:.6}
+.specs dd small{font-family:var(--f-sans);font-size:11px;font-weight:400;opacity:.65;margin-left:2px}
 .lb{position:fixed;inset:0;z-index:150;background:rgba(20,22,21,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 16px 24px;
   opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s;color:var(--cream)}
 .lb.is-on{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
@@ -471,6 +538,10 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .contact__aside dl div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-dark);font-size:13.5px}
 .contact__aside dt{opacity:.5;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;align-self:center}
 .contact__aside a:hover{color:var(--bronze)}
+.msg{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;max-width:380px}
+.msg a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-dark);font-size:12.5px;transition:background .4s,color .4s,border-color .4s}
+.msg a:hover{background:var(--cream);color:var(--ink)!important;border-color:var(--cream)}
+.msg svg{width:15px;height:15px}
 .form{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:12px}
 .fld{position:relative;padding-top:22px}
 .fld.full{grid-column:1/-1}
@@ -510,7 +581,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 
 /* FOOTER */
 .foot{position:relative;padding:0 var(--gutter) 28px;color:var(--cream)}
-.foot__big{font-family:var(--f-display);font-weight:800;letter-spacing:-.05em;font-size:clamp(56px,16.4vw,300px);line-height:.8;display:flex;justify-content:space-between;text-transform:uppercase;
+.foot__big{font-family:var(--f-display);font-weight:700;letter-spacing:0;font-size:clamp(56px,16.4vw,300px);line-height:.8;display:flex;justify-content:space-between;text-transform:uppercase;
   color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.22);padding-top:40px;user-select:none}
 .foot__row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line-dark);padding-top:24px;margin-top:24px;font-size:12px}
 .foot__row .muted{display:block;margin-bottom:6px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
@@ -578,6 +649,12 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
   .loc__quote p{grid-column:1/-1}
   .form{grid-template-columns:1fr}
   .foot__row{grid-template-columns:1fr 1fr}
+  .sp-bar{flex-direction:column;align-items:flex-start}
+  .sp-hint{display:block}
+  .hc-row{grid-auto-columns:76%}
+  .dw .specs{grid-template-columns:1fr 1fr}
+  .dw__body{padding:16px 16px 32px}
+  .dw__top{padding:12px 16px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -676,9 +753,10 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
       <p class="hide-m"><span class="num">265–305 m²</span><span data-i18n="hero.b2">Case pe două niveluri, cu terasă, garaj pentru două mașini și curte privată de 415–533 m².</span></p>
       <p class="hide-m"><span class="num">2 min</span><span data-i18n="hero.b3">până la aleile Parcului Valea Morilor. Zece minute până în inima orașului.</span></p>
       <div class="social">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
-        <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a0 0 0 010 0z"/></svg></a>
+        <a href="https://www.facebook.com/ciocarliei.md/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+        <a href="https://www.youtube.com/@ciocarliei" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+        <a href="https://t.me/CiocarlieiHouses" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></a>
+        <a href="https://wa.me/37360898808" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 8.5c0 3 2.5 5.8 5.6 6.3l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z"/></svg></a>
       </div>
     </div>
   </div>
@@ -802,53 +880,81 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
   <div class="split__cap"><span class="eyebrow" id="splitEy">Parcul Valea Morilor</span><p id="splitCap">Aleile umbrite ale parcului încep chiar la capătul străzii.</p></div>
 </section>
 
-<!-- ================= 04 CATALOG (LIGHT) ================= -->
+<!-- ================= 04 PLAN GENERAL (LIGHT) ================= -->
 <section class="cat" id="proprietati" data-theme="light">
   <div class="sec">
     <div class="sec-head">
-      <div class="sec-idx"><span class="n">03</span><span class="l"></span><span class="eyebrow" data-i18n="cat.idx">Proprietăți</span></div>
-      <h2 class="h-display reveal-lines" data-i18n-html="cat.h">Paisprezece case.<br><em>Două</em> tipologii.</h2>
-      <p class="reveal" data-i18n="cat.p">Alege o casă din listă sau de pe planul general. Darea în exploatare: iunie 2027.</p>
+      <div class="sec-idx"><span class="n">03</span><span class="l"></span><span class="eyebrow" data-i18n="cat.idx">Plan general</span></div>
+      <h2 class="h-display reveal-lines" data-i18n-html="cat.h">Alege-ți locul.<br><em>Paisprezece</em> case.</h2>
+      <p class="reveal" data-i18n="cat.p">Treci cu mouse-ul peste plan și apasă pe un lot pentru galerie, planul casei și preț. Darea în exploatare: iunie 2027.</p>
     </div>
 
-    <div class="cat__wrap">
-      <div>
-        <div class="filt" id="filt" role="tablist">
-          <button class="is-on" data-f="all" data-i18n="cat.f0">Toate</button>
-          <button data-f="P+1E">P+1E <small data-i18n="cat.f1">parter + etaj</small></button>
-          <button data-f="D+P">D+P <small data-i18n="cat.f2">demisol + parter</small></button>
-          <button data-f="av" data-i18n="cat.f3">Disponibile</button>
-        </div>
-        <ul class="cat__list" id="vList"></ul>
+    <div class="sp-bar">
+      <div class="filt" id="filt" role="group" aria-label="Filtru case">
+        <button class="is-on" data-f="all" data-i18n="cat.f0">Toate</button>
+        <button data-f="P+1E">P+1E <small data-i18n="cat.f1">parter + etaj</small></button>
+        <button data-f="D+P">D+P <small data-i18n="cat.f2">demisol + parter</small></button>
+        <button data-f="av" data-i18n="cat.f3">Disponibile</button>
       </div>
-
-      <div class="cat__view">
-        <div class="cat__img" id="vImg" data-cursor="EXPLOREAZĂ"><span class="cat__tag" id="vTag">Casa 7</span><span class="cat__stamp" id="vStamp"></span></div>
-        <div class="cat__info">
-          <div>
-            <dl class="specs" id="vSpecs"></dl>
-            <p class="cat__desc" id="vDesc"></p>
-          </div>
-          <div class="plan">
-            <div class="plan__head"><span class="eyebrow" data-i18n="cat.site">Plan general</span><span class="plan__leg"><i class="av"></i><span data-i18n="st.av">Disponibilă</span><i class="rs"></i><span data-i18n="st.rs">Rezervată</span><i class="sd"></i><span data-i18n="st.sd">Vândută</span></span></div>
-            <div class="site" id="site"><img src="assets/plan-general.webp" alt="Planul general al ansamblului cu cele 14 case" loading="lazy"></div>
-            <button class="plan__open" id="planOpen" data-cursor="PLAN"><img id="planThumb" src="assets/plan-p1e.webp" alt="" loading="lazy"><span><b data-i18n="cat.plan">Vezi planul casei</b><small id="planCap">Plan P+1E</small></span></button>
-          </div>
-        </div>
-        <div class="cat__cta">
-          <a href="#contact" class="btn magnetic" id="vCta"><span data-i18n="cat.btn">Programează vizionarea</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
-          <span class="muted" style="font-size:12px" data-i18n="cat.note">Prețurile sunt cele afișate pe ciocarliei.md</span>
-        </div>
+      <div class="sp-leg">
+        <span><i class="dot-av"></i><b id="cntAv">6</b><span data-i18n="st.av">Disponibilă</span></span>
+        <span><i class="dot-rs"></i><b id="cntRs">1</b><span data-i18n="st.rs">Rezervată</span></span>
+        <span><i class="dot-sd"></i><b id="cntSd">7</b><span data-i18n="st.sd">Vândută</span></span>
       </div>
     </div>
 
-    <div class="lb" id="lb" aria-hidden="true">
-      <button class="lb__x" id="lbX" aria-label="Închide">✕</button>
-      <img id="lbImg" src="" alt="Plan arhitectural">
-      <p id="lbCap"></p>
+    <div class="sp-scroll" id="spScroll">
+      <div class="sp" id="sp">
+        <img src="assets/plan-general.webp" alt="Planul general al ansamblului Ciocârliei Houses, cu 14 loturi de o parte și de alta a străzii interioare">
+        <svg viewBox="0 0 1920 873" preserveAspectRatio="none" id="spSvg" aria-label="Loturi interactive">
+          <rect class="veil" width="1920" height="873"/>
+          <g id="spLots"></g>
+          <g id="spBadges"></g>
+        </svg>
+      </div>
     </div>
+    <p class="sp-hint" data-i18n="cat.hint">← glisează planul →</p>
+
+    <div class="hc-row" id="hcRow" aria-label="Lista caselor"></div>
+  </div>
+
+  <div class="lb" id="lb" aria-hidden="true">
+    <button class="lb__x" id="lbX" aria-label="Închide">✕</button>
+    <img id="lbImg" src="" alt="Plan arhitectural">
+    <p id="lbCap"></p>
   </div>
 </section>
+
+<div class="sp-tip" id="spTip" aria-hidden="true"><div class="ph"></div><div class="bd"><h5></h5><p></p><div class="pr"></div></div></div>
+<div class="dw-back" id="dwBack"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwTitle" aria-hidden="true">
+  <div class="dw__top">
+    <span class="eyebrow" style="color:#D9B88E">Ciocârliei Houses</span>
+    <div class="dw__nav">
+      <button id="dwPrev" aria-label="Casa anterioară"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 7H1M6 2L1 7l5 5"/></svg></button>
+      <button id="dwNext" aria-label="Casa următoare"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>
+      <button class="dw__x" id="dwX" aria-label="Închide">✕</button>
+    </div>
+  </div>
+  <div class="dw__body" id="dwBody">
+    <div class="gal" id="gal">
+      <div class="gal__st" id="galSt"></div>
+      <button class="gal__arr l" id="galL" aria-label="Imaginea anterioară"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 7H1M6 2L1 7l5 5"/></svg></button>
+      <button class="gal__arr r" id="galR" aria-label="Imaginea următoare"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>
+      <span class="gal__ct" id="galCt">1 / 4</span>
+      <span class="gal__note" id="galNote" hidden></span>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="dw__h"><h3 id="dwTitle">Casa 7</h3><em id="dwType">P+1E</em></div>
+    <p class="dw__lead" id="dwLead"></p>
+    <dl class="specs" id="dwSpecs"></dl>
+    <div class="dw__amen" id="dwAmen"></div>
+    <div class="dw__cta">
+      <a href="#contact" class="btn magnetic" id="dwCta"><span data-i18n="cat.btn">Programează vizionarea</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+      <span class="dw__tel"><span data-i18n="ct.tel">Telefon</span><b>+373 60 89 88 08</b></span>
+    </div>
+  </div>
+</aside>
 
 <!-- ================= 05 LOCATION (FOREST) ================= -->
 <section class="loc" id="locatie" data-theme="forest">
@@ -910,6 +1016,12 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
           <div><dt data-i18n="ct.adr">Adresă</dt><dd data-i18n="ct.adrv">str. Ciocârliei 27/3, Chișinău</dd></div>
           <div><dt data-i18n="ct.hrs">Dare în exploatare</dt><dd data-i18n="ct.hrsv">Iunie 2027</dd></div>
         </dl>
+        <div class="msg">
+          <a href="https://wa.me/37360898808" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 8.5c0 3 2.5 5.8 5.6 6.3l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z"/></svg>WhatsApp</a>
+          <a href="viber://chat?number=%2B37360898808">Viber</a>
+          <a href="https://t.me/CiocarlieiHouses" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>Telegram</a>
+          <a href="https://m.me/ciocarliei.md" target="_blank" rel="noopener">Messenger</a>
+        </div>
       </div>
 
       <form class="form" id="form" novalidate>
@@ -945,7 +1057,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
     <div class="foot__row">
       <div><span class="muted">© 2026</span>Ciocârliei Houses</div>
       <div><span class="muted" data-i18n="ft.nav">Navigare</span><a href="#arhitectura" data-i18n="nav.arch">Arhitectură</a> · <a href="#proprietati" data-i18n="nav.props">Proprietăți</a> · <a href="#locatie" data-i18n="nav.loc">Locație</a></div>
-      <div><span class="muted">Social</span><a href="#">Instagram</a> · <a href="#">Telegram</a> · <a href="#">Facebook</a></div>
+      <div><span class="muted">Social</span><a href="https://www.facebook.com/ciocarliei.md/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@ciocarliei" target="_blank" rel="noopener">YouTube</a> · <a href="https://t.me/CiocarlieiHouses" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/37360898808" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://m.me/ciocarliei.md" target="_blank" rel="noopener">Messenger</a></div>
       <a href="#top" class="totop magnetic" aria-label="Înapoi sus"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 13V1M2 6l5-5 5 5"/></svg></a>
     </div>
   </footer>
@@ -1056,7 +1168,7 @@ Object.assign(I18N.ru, {
   'mat.1':'Натуральный камень','mat.1d':'Облицовка фасада в тонах травертина','mat.2':'Антрацит и дерево','mat.2d':'Тёмные объёмы, тёплые акценты','mat.3':'Панорамные окна','mat.3d':'Остекление от пола до потолка','mat.4':'Терраса и двойной гараж','mat.4d':'В каждом доме',
   'st.2':'Площадь дома','st.4':'Частный участок','sp.p':'Нажмите на светящиеся точки на фасаде Дома 7, чтобы открыть карточку каждого элемента.',
   'hs.0':'Каменный фасад','hs.1':'Балкон на втором этаже','hs.2':'Панорамное остекление','hs.3':'Частный двор','fac.4':'Частный въезд',
-  'cat.h':'Четырнадцать домов.<br><em>Две</em> типологии.','cat.p':'Выберите дом в списке или на генплане. Сдача в эксплуатацию: июнь 2027.',
+  'cat.idx':'Генплан','cat.h':'Выберите своё место.<br><em>Четырнадцать</em> домов.','cat.p':'Наведите на план и нажмите на участок, чтобы открыть галерею, план дома и цену. Сдача: июнь 2027.','cat.hint':'← листайте план →',
   'cat.f0':'Все','cat.f1':'1-й + 2-й этаж','cat.f2':'цоколь + 1-й этаж','cat.f3':'Свободные','cat.site':'Генплан','st.av':'Свободен','st.rs':'Забронирован','st.sd':'Продан',
   'cat.plan':'Смотреть план дома','cat.btn':'Записаться на просмотр','cat.note':'Цены указаны по данным ciocarliei.md','f.interest':'Меня интересует'
 });
@@ -1068,7 +1180,7 @@ Object.assign(I18N.en, {
   'mat.1':'Natural stone','mat.1d':'Travertine-toned façade cladding','mat.2':'Anthracite & wood','mat.2d':'Dark volumes, warm accents','mat.3':'Panoramic windows','mat.3d':'Floor-to-ceiling glazing','mat.4':'Terrace & double garage','mat.4d':'In every house',
   'st.2':'Built area','st.4':'Private plot','sp.p':'Tap the glowing points on the façade of House 7 to open the sheet for each element.',
   'hs.0':'Stone façade','hs.1':'Upper balcony','hs.2':'Panoramic glazing','hs.3':'Private courtyard','fac.4':'Private access',
-  'cat.h':'Fourteen houses.<br><em>Two</em> typologies.','cat.p':'Pick a house from the list or the site plan. Completion: June 2027.',
+  'cat.idx':'Site plan','cat.h':'Choose your place.<br><em>Fourteen</em> houses.','cat.p':'Hover the plan and tap a plot to open its gallery, floor plan and price. Completion: June 2027.','cat.hint':'← swipe the plan →',
   'cat.f0':'All','cat.f1':'ground + upper','cat.f2':'lower ground + ground','cat.f3':'Available','cat.site':'Site plan','st.av':'Available','st.rs':'Reserved','st.sd':'Sold',
   'cat.plan':'View the house plan','cat.btn':'Book a viewing','cat.note':'Prices as listed on ciocarliei.md','f.interest':'I am interested in'
 });
@@ -1123,6 +1235,18 @@ $$('.reveal-words').forEach(splitWords);
 // hero letters
 const hw = $('#heroWord');
 hw.innerHTML = [...hw.textContent].map(c => `<span class="chw"><span class="ch">${c}</span></span>`).join('');
+
+/* scale the giant words so their letters fill the width exactly, whatever font loads */
+function fitWord(el, max){
+  const kids = [...el.children]; if (!kids.length || !el.clientWidth) return;
+  el.style.fontSize = '100px';
+  const total = kids.reduce((s, c) => s + c.getBoundingClientRect().width, 0);
+  el.style.fontSize = Math.min(max, 100 * el.clientWidth / total * 0.96) + 'px';
+}
+const fitAll = () => { fitWord(hw, 300); const fb = $('.foot__big'); if (fb) fitWord(fb, 320); };
+fitAll();
+addEventListener('resize', fitAll);
+if (document.fonts) { document.fonts.ready.then(fitAll); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fitAll); }
 
 /* =========================================================
    SMOOTH SCROLL
@@ -1523,125 +1647,216 @@ document.fonts && document.fonts.ready.then(movePill);
 slides.forEach(s => { const im = new Image(); im.src = s.style.backgroundImage.slice(5, -2); });
 
 /* =========================================================
-   CATALOG — 14 case, plan general, plan casă
+   PLAN GENERAL — loturi interactive, carduri, fișa casei
    ========================================================= */
 const CL = {
-  ro:{ av:'Disponibilă', rs:'Rezervată', sd:'Vândută', area:'Suprafață construită', lot:'Teren', lv:'Regim', bd:'Dormitoare', bt:'Băi', pr:'Preț', ask:'La cerere',
-       house:'Casa', plot:'teren', typo:'Tipologia', planEx:'Plan orientativ', planOwn:'Planul casei',
-       'P+1E':'Parter și etaj: zona de zi deschisă spre grădină la parter, dormitoarele la etaj. Garaj pentru două automobile și terasă.',
-       'D+P':'Demisol și parter, așezate pe panta terenului. Garaj pentru două automobile și terasă.' },
-  ru:{ av:'Свободен', rs:'Забронирован', sd:'Продан', area:'Площадь дома', lot:'Участок', lv:'Этажность', bd:'Спальни', bt:'Санузлы', pr:'Цена', ask:'По запросу',
-       house:'Дом', plot:'участок', typo:'Типология', planEx:'Ориентировочный план', planOwn:'План дома',
-       'P+1E':'Первый этаж и второй: дневная зона открыта в сад, спальни наверху. Гараж на два автомобиля и терраса.',
-       'D+P':'Цокольный и первый этаж, вписанные в рельеф участка. Гараж на два автомобиля и терраса.' },
-  en:{ av:'Available', rs:'Reserved', sd:'Sold', area:'Built area', lot:'Plot', lv:'Levels', bd:'Bedrooms', bt:'Bathrooms', pr:'Price', ask:'On request',
-       house:'House', plot:'plot', typo:'Typology', planEx:'Indicative plan', planOwn:'House plan',
-       'P+1E':'Ground floor and upper floor: living spaces open to the garden, bedrooms upstairs. Double garage and terrace.',
-       'D+P':'Lower ground and ground floor, set into the slope of the land. Double garage and terrace.' }
+  ro:{ av:'Disponibilă', rs:'Rezervată', sd:'Vândută', area:'Construit', lot:'Teren', lv:'Regim', bd:'Dormitoare', bt:'Băi', pr:'Preț', ask:'La cerere',
+       house:'Casa', plot:'teren', open:'Vezi detalii', plan:'Planul casei', planEx:'Plan orientativ (Casa {n})', same:'Imagini din aceeași tipologie (Casa {n})',
+       garage:'Garaj pentru 2 automobile', terrace:'Terasă', balc:'{n} balcoane', balc1:'1 balcon',
+       'P+1E':'Parter și etaj: zona de zi deschisă spre grădină la parter, dormitoarele la etaj.',
+       'D+P':'Demisol și parter, așezate pe panta terenului, cu viața de zi la nivelul grădinii.' },
+  ru:{ av:'Свободен', rs:'Забронирован', sd:'Продан', area:'Площадь', lot:'Участок', lv:'Этажность', bd:'Спальни', bt:'Санузлы', pr:'Цена', ask:'По запросу',
+       house:'Дом', plot:'участок', open:'Подробнее', plan:'План дома', planEx:'Ориентировочный план (Дом {n})', same:'Изображения той же типологии (Дом {n})',
+       garage:'Гараж на 2 автомобиля', terrace:'Терраса', balc:'Балконов: {n}', balc1:'1 балкон',
+       'P+1E':'Первый и второй этаж: дневная зона открыта в сад, спальни наверху.',
+       'D+P':'Цокольный и первый этаж, вписанные в рельеф, с дневной зоной на уровне сада.' },
+  en:{ av:'Available', rs:'Reserved', sd:'Sold', area:'Built', lot:'Plot', lv:'Levels', bd:'Bedrooms', bt:'Bathrooms', pr:'Price', ask:'On request',
+       house:'House', plot:'plot', open:'View details', plan:'House plan', planEx:'Indicative plan (House {n})', same:'Images of the same typology (House {n})',
+       garage:'Double garage', terrace:'Terrace', balc:'{n} balconies', balc1:'1 balcony',
+       'P+1E':'Ground and upper floor: living spaces open to the garden, bedrooms upstairs.',
+       'D+P':'Lower ground and ground floor set into the slope, with living spaces at garden level.' }
 };
-const A = n => `assets/${n}.webp`;
-const num = v => String(v).replace('.', ',');
+const fmtA = v => String(v).replace('.', ',');
 const eur = v => v.toLocaleString('de-DE') + ' €';
-const ghostOf = t => t === 'P+1E' ? 'casa-6' : 'casa-9';
-const planOf = h => h.plan || (h.t === 'P+1E' ? 'plan-p1e' : 'plan-dp');
-const planSrcHouse = p => ({ 'plan-p1e':7, 'plan-p1e-5':5, 'plan-dp':9 })[p];
+const tr = (s, n) => s.replace('{n}', n);
+/* loturi pe planul general (coordonate pe imaginea 1920×873) */
+const LOTS = {
+  1:'205,150 410,150 410,410 205,410', 2:'410,150 600,150 600,410 410,410', 3:'600,150 808,150 808,410 600,410',
+  4:'808,150 1010,150 1010,410 808,410', 5:'1010,150 1222,150 1222,410 1010,410', 6:'1222,150 1420,150 1420,410 1222,410',
+  7:'1420,150 1625,150 1700,410 1420,410',
+  8:'205,465 410,465 410,715 205,715', 9:'410,465 645,465 645,715 410,715', 10:'645,465 848,465 848,715 645,715',
+  11:'848,465 1080,465 1080,715 848,715', 12:'1080,465 1290,465 1290,715 1080,715', 13:'1290,465 1505,465 1505,715 1290,715',
+  14:'1505,465 1700,465 1785,715 1505,715'
+};
+const BADGE = {1:[320,52],2:[488,52],3:[709,52],4:[908,52],5:[1114,52],6:[1319,52],7:[1524,52],
+  8:[311,800],9:[532,800],10:[752,800],11:[975,800],12:[1193,800],13:[1402,800],14:[1645,800]};
+const BAL = {1:2,2:2,3:1,4:1,5:2,6:1,7:2,8:1,10:1,12:1,14:1};
+const imgHouse = n => n === 1 ? 2 : n === 3 ? 4 : n;          // casele 1 și 3 au doar randări marcate
+const planHouse = n => n === 1 ? 2 : n === 4 ? 3 : n;
+const gallery = h => [1, 2, 3].map(i => `assets/h/${imgHouse(h.n)}-${i}.webp`);
+const thumbOf = h => `assets/h/${imgHouse(h.n)}-t.webp`;
+const planOf = h => `assets/h/${planHouse(h.n)}-plan.webp`;
 
-const vList = $('#vList'), vImg = $('#vImg'), site = $('#site');
+const NS = 'http://www.w3.org/2000/svg';
+const sp = $('#sp'), lotsG = $('#spLots'), badgesG = $('#spBadges'), tip = $('#spTip'), hcRow = $('#hcRow');
 HOUSES.forEach(h => {
-  const li = document.createElement('li'); li.dataset.n = h.n;
-  li.innerHTML = `<button class="vrow${h.st === 'sd' ? ' is-sold' : ''}" data-n="${h.n}">
-    <span class="i">${String(h.n).padStart(2, '0')}</span>
-    <span class="nm"><span class="hl">Casa</span> ${h.n} <em>${h.t}</em><span class="st ${h.st}" data-st="${h.st}">${CL.ro[h.st]}</span></span>
-    <span class="ar">${num(h.a)} m² · <span class="pl">teren</span> ${h.lot} m²</span></button>`;
-  vList.appendChild(li);
-  const [x, y] = SITE_XY[h.n];
-  const mk = document.createElement('button'); mk.className = `mk ${h.st}`; mk.dataset.n = h.n; mk.textContent = h.n;
-  mk.style.left = (x / 1440 * 100) + '%'; mk.style.top = (y / 655 * 100) + '%';
-  mk.setAttribute('aria-label', `Casa ${h.n}`);
-  site.appendChild(mk);
+  const p = document.createElementNS(NS, 'polygon');
+  p.setAttribute('points', LOTS[h.n]); p.setAttribute('class', `lot ${h.st}`); p.dataset.n = h.n;
+  p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', `Casa ${h.n}`);
+  lotsG.appendChild(p);
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('class', `badge ${h.st}`); g.dataset.n = h.n;
+  const [x, y] = BADGE[h.n];
+  g.innerHTML = `<circle cx="${x}" cy="${y}" r="27"/><text x="${x}" y="${y + 1}">${h.n}</text>`;
+  badgesG.appendChild(g);
+  const c = document.createElement('button'); c.className = `hc ${h.st}`; c.dataset.n = h.n;
+  hcRow.appendChild(c);
 });
-
-let hCur = null;
-function showImg(src, ghost){
-  const old = $$('.im', vImg);
-  const im = document.createElement('div'); im.className = 'im' + (ghost ? ' is-ghost' : '');
-  im.style.backgroundImage = `url('${src}')`;
-  vImg.appendChild(im);
-  requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('is-on')));
-  old.forEach(o => { o.classList.add('is-out'); setTimeout(() => o.remove(), 1200); });
-}
-function renderHouse(h){
+function renderCards(){
   const L = CL[LANG];
-  $('#vTag').textContent = h.img ? `${L.house} ${h.n} · ${h.t}` : `${L.typo} ${h.t}`;
-  $('#vStamp').textContent = h.st === 'av' ? '' : L[h.st];
-  $('#vSpecs').innerHTML = [
-    [L.area, `${num(h.a)}<small>m²</small>`], [L.lot, `${h.lot}<small>m²</small>`], [L.lv, h.t],
-    [L.bd, h.bd], [L.bt, h.bt], h.st === 'sd' ? [L.pr, '—'] : [L.pr, h.pr ? eur(h.pr) : L.ask]
-  ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  $('#vDesc').textContent = L[h.t];
-  const p = planOf(h), own = planSrcHouse(p) === h.n;
-  $('#planThumb').src = A(p);
-  $('#planCap').textContent = own ? `${L.planOwn} ${h.n}` : `${L.planEx} ${h.t} · ${L.house} ${planSrcHouse(p)}`;
+  $$('.hc').forEach(c => {
+    const h = HOUSES.find(x => x.n === +c.dataset.n);
+    c.innerHTML = `<span class="ph" style="background-image:url('${thumbOf(h)}')"><span class="pill-st ${h.st}">${L[h.st]}</span></span>
+      <span class="bd"><h5>${L.house} ${h.n}<em>${h.t}</em></h5><p>${fmtA(h.a)} m² · ${L.plot} ${h.lot} m² · ${h.bd} ${L.bd.toLowerCase()}</p>
+      <span class="pr">${h.st === 'sd' ? L.sd : h.pr ? eur(h.pr) : L.ask}</span></span>`;
+  });
 }
-function selHouse(n, force){
-  const h = HOUSES.find(x => x.n === n);
-  if (!h || (hCur === n && !force)) return;
-  const prev = HOUSES.find(x => x.n === hCur);
-  const src = A(h.img || ghostOf(h.t)), ghost = !h.img;
-  const same = prev && (prev.img || ghostOf(prev.t)) === (h.img || ghostOf(h.t)) && !prev.img === ghost;
-  hCur = n;
-  if (!same || force) showImg(src, ghost);
-  $$('.vrow').forEach(b => b.classList.toggle('is-on', +b.dataset.n === n));
-  $$('.site .mk').forEach(m => m.classList.toggle('is-on', +m.dataset.n === n));
-  renderHouse(h);
-  if (hasG) gsap.fromTo('#vSpecs > div, #vDesc', { y:12, opacity:0 }, { y:0, opacity:1, duration:.7, stagger:.035, ease:'expo.out' });
+renderCards();
+$('#cntAv').textContent = HOUSES.filter(h => h.st === 'av').length;
+$('#cntRs').textContent = HOUSES.filter(h => h.st === 'rs').length;
+$('#cntSd').textContent = HOUSES.filter(h => h.st === 'sd').length;
+
+function hl(n){
+  sp.classList.toggle('is-hover', n != null);
+  $$('.lot').forEach(l => l.classList.toggle('is-on', +l.dataset.n === n));
+  $$('.badge').forEach(b => b.classList.toggle('is-on', +b.dataset.n === n));
+  $$('.hc').forEach(c => c.classList.toggle('is-on', +c.dataset.n === n));
 }
-let hovT;
-$$('.vrow').forEach(b => {
-  b.addEventListener('click', () => selHouse(+b.dataset.n));
-  if (fine) b.addEventListener('mouseenter', () => { clearTimeout(hovT); hovT = setTimeout(() => selHouse(+b.dataset.n), 90); });
+function showTip(h, e){
+  const L = CL[LANG];
+  $('.ph', tip).style.backgroundImage = `url('${thumbOf(h)}')`;
+  $('h5', tip).innerHTML = `${L.house} ${h.n}<em>${h.t}</em>`;
+  $('p', tip).textContent = `${fmtA(h.a)} m² · ${L.plot} ${h.lot} m² · ${h.bd} ${L.bd.toLowerCase()} · ${h.bt} ${L.bt.toLowerCase()}`;
+  $('.pr', tip).innerHTML = `<span class="pill-st ${h.st}">${L[h.st]}</span>${h.st !== 'sd' && h.pr ? `<b>${eur(h.pr)}</b>` : `<span class="cta">${L.open}</span>`}`;
+  tip.classList.add('is-on'); moveTip(e);
+}
+function moveTip(e){
+  const w = 260, hgt = tip.offsetHeight || 230;
+  let x = e.clientX + 22, y = e.clientY - hgt / 2;
+  if (x + w > innerWidth - 12) x = e.clientX - w - 22;
+  y = Math.max(12, Math.min(y, innerHeight - hgt - 12));
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+$$('.lot').forEach(l => {
+  const h = HOUSES.find(x => x.n === +l.dataset.n);
+  if (fine){
+    l.addEventListener('mouseenter', e => { hl(h.n); showTip(h, e); });
+    l.addEventListener('mousemove', moveTip);
+    l.addEventListener('mouseleave', () => { hl(null); tip.classList.remove('is-on'); });
+  }
+  l.addEventListener('click', () => { tip.classList.remove('is-on'); openHouse(h.n); });
+  l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openHouse(h.n); } });
 });
-$$('.site .mk').forEach(m => m.addEventListener('click', () => selHouse(+m.dataset.n)));
+$$('.hc').forEach(c => {
+  c.addEventListener('mouseenter', () => hl(+c.dataset.n));
+  c.addEventListener('mouseleave', () => hl(null));
+  c.addEventListener('click', () => openHouse(+c.dataset.n));
+});
 
 $$('#filt button').forEach(b => b.addEventListener('click', () => {
   const f = b.dataset.f;
   $$('#filt button').forEach(x => x.classList.toggle('is-on', x === b));
   const ok = h => f === 'all' || (f === 'av' ? h.st === 'av' : h.t === f);
   HOUSES.forEach(h => {
-    $(`#vList li[data-n="${h.n}"]`).hidden = !ok(h);
-    $(`.site .mk[data-n="${h.n}"]`).hidden = !ok(h);
+    $(`.lot[data-n="${h.n}"]`).classList.toggle('is-off', !ok(h));
+    $(`.badge[data-n="${h.n}"]`).classList.toggle('is-off', !ok(h));
+    $(`.hc[data-n="${h.n}"]`).hidden = !ok(h);
   });
-  const cur = HOUSES.find(h => h.n === hCur);
-  if (!ok(cur)) { const first = HOUSES.find(ok); if (first) selHouse(first.n); }
-  if (hasG) ScrollTrigger.refresh();
 }));
+
+/* ---------- drawer ---------- */
+const dw = $('#dw'), dwBack = $('#dwBack'), gal = $('#gal'), thumbs = $('#thumbs');
+let dwN = null, gi = 0, gItems = [];
+function setSlide(i){
+  gi = (i + gItems.length) % gItems.length;
+  $$('.g', gal).forEach((g, j) => g.classList.toggle('is-on', j === gi));
+  $$('button', thumbs).forEach((t, j) => t.classList.toggle('is-on', j === gi));
+  $('#galCt').textContent = `${gi + 1} / ${gItems.length}`;
+  const h = HOUSES.find(x => x.n === dwN), L = CL[LANG];
+  const isPlan = gItems[gi].plan, note = $('#galNote');
+  if (isPlan && planHouse(h.n) !== h.n){ note.hidden = false; note.textContent = tr(L.planEx, planHouse(h.n)); }
+  else if (!isPlan && imgHouse(h.n) !== h.n){ note.hidden = false; note.textContent = tr(L.same, imgHouse(h.n)); }
+  else note.hidden = true;
+}
+function renderHouse(h){
+  const L = CL[LANG];
+  gItems = [...gallery(h).map(src => ({ src })), { src: planOf(h), plan: true }];
+  $$('.g', gal).forEach(g => g.remove());
+  gItems.forEach(it => {
+    const d = document.createElement('div'); d.className = 'g' + (it.plan ? ' plan' : ''); d.style.backgroundImage = `url('${it.src}')`;
+    if (it.plan) { d.dataset.cursor = 'PLAN'; d.addEventListener('click', openLb); }
+    gal.insertBefore(d, $('#galSt'));
+  });
+  thumbs.innerHTML = gItems.map((it, j) => `<button class="${it.plan ? 'plan' : ''}" style="background-image:url('${it.src}')" aria-label="${it.plan ? L.plan : 'Imagine ' + (j + 1)}"></button>`).join('');
+  $$('button', thumbs).forEach((t, j) => t.addEventListener('click', () => setSlide(j)));
+  $('#galSt').innerHTML = `<span class="pill-st ${h.st}">${L[h.st]}</span>`;
+  $('#dwTitle').textContent = `${L.house} ${h.n}`;
+  $('#dwType').textContent = h.t;
+  $('#dwLead').textContent = L[h.t];
+  $('#dwSpecs').innerHTML = [
+    [L.area, `${fmtA(h.a)}<small>m²</small>`], [L.lot, `${h.lot}<small>m²</small>`], [L.lv, h.t],
+    [L.bd, h.bd], [L.bt, h.bt], [L.pr, h.st === 'sd' ? '—' : h.pr ? eur(h.pr) : L.ask]
+  ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const am = [L.garage, L.terrace]; if (BAL[h.n]) am.push(BAL[h.n] === 1 ? L.balc1 : tr(L.balc, BAL[h.n]));
+  $('#dwAmen').innerHTML = am.map(a => `<span>${a}</span>`).join('');
+  $('#dwCta').style.display = h.st === 'sd' ? 'none' : '';
+  setSlide(0);
+}
+function openHouse(n){
+  dwN = n; renderHouse(HOUSES.find(x => x.n === n)); hl(n);
+  dw.classList.add('is-on'); dwBack.classList.add('is-on'); dw.setAttribute('aria-hidden', 'false');
+  $('#dwBody').scrollTop = 0;
+  if (lenis) lenis.stop();
+  setTimeout(() => $('#dwX').focus({ preventScroll:true }), 400);
+}
+function closeHouse(){
+  if (!dw.classList.contains('is-on')) return;
+  dw.classList.remove('is-on'); dwBack.classList.remove('is-on'); dw.setAttribute('aria-hidden', 'true'); hl(null);
+  if (lenis) lenis.start();
+}
+function stepHouse(d){
+  const vis = HOUSES.filter(h => !$(`.hc[data-n="${h.n}"]`).hidden);
+  const i = vis.findIndex(h => h.n === dwN);
+  const nx = vis[(i + d + vis.length) % vis.length];
+  dwN = nx.n; renderHouse(nx); hl(nx.n);
+  if (hasG) gsap.fromTo('.dw__body > *', { y:16, opacity:0 }, { y:0, opacity:1, duration:.7, stagger:.04, ease:'expo.out' });
+}
+$('#dwX').addEventListener('click', closeHouse);
+dwBack.addEventListener('click', closeHouse);
+$('#dwPrev').addEventListener('click', () => stepHouse(-1));
+$('#dwNext').addEventListener('click', () => stepHouse(1));
+$('#galL').addEventListener('click', () => setSlide(gi - 1));
+$('#galR').addEventListener('click', () => setSlide(gi + 1));
+let tx = null;
+gal.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive:true });
+gal.addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) setSlide(gi + (d < 0 ? 1 : -1)); tx = null; });
+$('#dwCta').addEventListener('click', () => {
+  closeHouse();
+  $$('.chips input').forEach(c => c.checked = +c.value === dwN);
+});
 
 /* plan lightbox */
 const lb = $('#lb');
-$('#planOpen').addEventListener('click', () => {
-  $('#lbImg').src = $('#planThumb').src; $('#lbCap').textContent = $('#planCap').textContent;
-  lb.classList.add('is-on'); lb.setAttribute('aria-hidden', 'false'); if (lenis) lenis.stop();
-});
-const closeLb = () => { lb.classList.remove('is-on'); lb.setAttribute('aria-hidden', 'true'); if (lenis) lenis.start(); };
+function openLb(){
+  const h = HOUSES.find(x => x.n === dwN), L = CL[LANG];
+  $('#lbImg').src = planOf(h);
+  $('#lbCap').textContent = planHouse(h.n) === h.n ? `${L.plan} ${h.n}` : tr(L.planEx, planHouse(h.n));
+  lb.classList.add('is-on'); lb.setAttribute('aria-hidden', 'false');
+}
+const closeLb = () => { lb.classList.remove('is-on'); lb.setAttribute('aria-hidden', 'true'); };
 $('#lbX').addEventListener('click', closeLb);
 lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); closeHS(); } });
-
-/* CTA: bifează casa selectată în formular */
-$('#vCta').addEventListener('click', () => {
-  const c = $(`.chips input[value="${hCur}"]`);
-  if (c) c.checked = true;
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (lb.classList.contains('is-on')) closeLb(); else closeHouse(); closeHS(); }
+  if (dw.classList.contains('is-on') && !lb.classList.contains('is-on')) {
+    if (e.key === 'ArrowRight') setSlide(gi + 1);
+    if (e.key === 'ArrowLeft') setSlide(gi - 1);
+  }
 });
 
 function relabelCatalog(){
-  const L = CL[LANG];
-  $$('.vrow .st').forEach(s => s.textContent = L[s.dataset.st]);
-  $$('.vrow .hl').forEach(s => s.textContent = L.house);
-  $$('.vrow .pl').forEach(s => s.textContent = L.plot);
-  const h = HOUSES.find(x => x.n === hCur); if (h) renderHouse(h);
+  renderCards();
+  if (dwN && dw.classList.contains('is-on')) { const k = gi; renderHouse(HOUSES.find(x => x.n === dwN)); setSlide(k); }
 }
-selHouse(7, true);
-HOUSES.filter(h => h.img).forEach(h => { const im = new Image(); im.src = A(h.img); });
 
 /* =========================================================
    LOCATION MAP
