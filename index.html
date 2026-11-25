@@ -668,7 +668,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .lg .lg-a path{fill:none;stroke:currentColor;stroke-width:5.4;stroke-linecap:butt;stroke-linejoin:miter}
 .lg .lg-houses{font-family:'Jost','Plus Jakarta Sans',sans-serif;font-weight:400;font-size:17px;letter-spacing:10px;fill:currentColor;text-anchor:middle}
 .lg .lg-bird path{fill:currentColor}
-.lg .lg-bird .wing{transform-box:fill-box;transform-origin:85% 95%}
+.lg .lg-bird .wing{transform-box:fill-box;transform-origin:100% 100%}
 
 /* =========================================================
    PRELOADER v3
@@ -922,10 +922,261 @@ body.menu-open .hdr::before{opacity:0}
   .loader__meta{flex-direction:column;align-items:flex-start}
   .loader__note{text-align:left}
 }
+
+/* =========================================================
+   V4 — buttons, nav, cursor, H1, image reveals, new sections
+   ========================================================= */
+:root{--rad:14px}
+
+/* ---------- BUTTONS: border draw + rolling label ---------- */
+.rl{display:inline-block;overflow:hidden;height:1.5em;line-height:1.5em;vertical-align:middle}
+.roll{display:block;white-space:nowrap;text-shadow:0 1.5em 0 var(--gold-hi);transition:transform .7s cubic-bezier(.76,0,.24,1)}
+body.is-light .roll{text-shadow:0 1.5em 0 var(--gold-ink)}
+.btn:hover .roll,.pill--cta:hover .roll,.glass-btn:hover .roll,.menu-btn:hover .roll,.snd:hover .roll,a:hover>.rl>.roll{transform:translateY(-1.5em)}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:20px;height:58px;padding:0 9px 0 26px;border-radius:var(--rad);border:0;background:transparent;color:inherit;
+  font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;overflow:visible;isolation:isolate;transition:color .5s}
+.btn::before{content:"";position:absolute;inset:0;left:0;top:0;width:auto;aspect-ratio:auto;border-radius:var(--rad);border:1px solid currentColor;background:none;opacity:.26;z-index:-1;transform:none;transition:opacity .6s}
+.btn:hover::before{top:0;transform:none;opacity:.5}
+.btn:hover{color:inherit;border-color:transparent}
+.btn .arr{position:relative;width:40px;height:40px;border-radius:11px;background:transparent;border:1px solid currentColor;display:grid;place-items:center;overflow:hidden;transition:background .5s,color .5s,border-color .5s,transform .6s var(--ease)}
+.btn .arr svg{width:14px;height:14px;color:inherit;transition:transform .6s cubic-bezier(.76,0,.24,1)}
+.btn:hover .arr{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--ink);transform:none}
+body.is-light .btn:hover .arr{background:var(--gold-ink);border-color:var(--gold-ink);color:var(--stone)}
+.btn:hover .arr svg{color:inherit;transform:translateX(3px)}
+.bsv{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.bsv rect{fill:none;stroke:var(--gold-hi);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.05s cubic-bezier(.65,0,.15,1)}
+body.is-light .bsv rect{stroke:var(--gold-ink)}
+.btn:hover .bsv rect,.pill--cta:hover .bsv rect,.glass-btn:hover .bsv rect,.snd:hover .bsv rect,.menu-btn:hover .bsv rect,.hb-btn:hover .bsv rect{stroke-dashoffset:0}
+.dw .btn,.menu .btn,.loc .btn,.yt .btn,.contact .btn,.split .btn{--x:0}
+
+/* header: nav as underline-split links, CTA as bordered button */
+.pills{display:flex;gap:clamp(14px,2vw,30px)}
+.nl{position:relative;display:inline-flex;align-items:center;height:40px;font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:inherit}
+.nl::before,.nl::after{content:"";position:absolute;bottom:5px;height:1px;width:0;background:var(--gold-hi);transition:width .6s var(--ease)}
+.nl::before{right:50%}.nl::after{left:50%}
+.nl:hover::before,.nl:hover::after,.nl.is-active::before,.nl.is-active::after{width:50%}
+.nl.is-active{color:var(--gold-hi)}
+.nl .nd{position:absolute;left:50%;top:7px;width:4px;height:4px;margin-left:-2px;background:var(--gold-hi);transform:rotate(45deg) scale(0);transition:transform .5s var(--ease)}
+.nl.is-active .nd{transform:rotate(45deg) scale(1)}
+body.is-light .hdr .nl::before,body.is-light .hdr .nl::after,body.is-light .hdr .nl .nd{background:var(--gold-ink)}
+body.is-light .hdr .nl.is-active{color:var(--gold-ink)}
+.pill--cta{position:relative;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:12px;border:0;overflow:visible;isolation:isolate;background:transparent;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:inherit;backdrop-filter:none;-webkit-backdrop-filter:none}
+.pill--cta::before{content:"";position:absolute;inset:0;border-radius:12px;border:1px solid currentColor;opacity:.3;z-index:-1;transition:opacity .5s}
+.pill--cta::after{content:none}
+.pill--cta:hover{color:inherit!important;border-color:transparent!important}
+.pill--cta:hover::before{opacity:.6}
+body.is-light .hdr .pill--cta{color:var(--char)}
+.pill--cta .rl{height:1.5em}
+.snd,.menu-btn{height:42px;border-radius:12px;border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate;overflow:visible;position:relative;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.snd::before,.menu-btn::before{content:"";position:absolute;inset:0;border-radius:12px;border:1px solid currentColor;opacity:.3;z-index:-1;transition:opacity .5s}
+.snd:hover,.menu-btn:hover{background:transparent;color:inherit;border-color:transparent}
+.snd:hover::before,.menu-btn:hover::before{opacity:.6}
+body.is-light .hdr .snd,body.is-light .hdr .menu-btn{border-color:transparent}
+.burger-ic{border-radius:8px}
+.lang{height:auto;border:0;padding:0;margin-right:6px;gap:2px;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+.lang button{padding:0 7px;height:30px;border-radius:0;font-size:10.5px;letter-spacing:.16em;opacity:.45;position:relative;background:none!important;color:inherit!important}
+.lang button::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;background:var(--gold-hi);transform:rotate(45deg) scale(0);transition:transform .45s var(--ease)}
+body.is-light .hdr .lang button::after{background:var(--gold-ink)}
+.lang button.is-on{opacity:1}.lang button.is-on::after{transform:rotate(45deg) scale(1)}
+.lang button:hover{opacity:1}
+.glass-btn{position:relative;border-radius:12px;border:0;background:rgba(20,22,21,.28);isolation:isolate;overflow:visible;padding:0 18px 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.glass-btn::before{content:"";position:absolute;inset:0;border-radius:12px;border:1px solid rgba(255,255,255,.3);z-index:-1}
+.glass-btn:hover{background:rgba(20,22,21,.4);border-color:transparent}
+.glass-btn .ic{border-radius:9px}
+.filt button,.mapmode,.mapmode button{border-radius:12px}
+.filt button{letter-spacing:.04em}
+.mapv__ctrl button,.gal__arr,.dw__nav button,.dw__x,.yt__nav button,.mc__msg a,.lb__x{border-radius:13px}
+.social a{border-radius:12px}
+.hdr__right{gap:10px}
+
+/* ---------- CURSOR v4: rounded glass lens ---------- */
+.cur{display:none!important}
+.cu{position:fixed;left:0;top:0;z-index:300;pointer-events:none;opacity:0;transition:opacity .4s}
+.cu.is-live{opacity:1}
+.cu__box{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:13px;will-change:transform,width,height;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.02));backdrop-filter:blur(2px) saturate(1.5);-webkit-backdrop-filter:blur(2px) saturate(1.5);
+  box-shadow:inset 0 0 0 1px rgba(226,199,159,.85),inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px -8px rgba(0,0,0,.35);transition:background .5s,box-shadow .5s}
+body.is-light .cu__box{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.08));box-shadow:inset 0 0 0 1px rgba(139,106,62,.9),inset 0 1px 0 rgba(255,255,255,.7),0 10px 30px -8px rgba(24,24,24,.25)}
+.cu__k{position:absolute;width:9px;height:9px;border:solid #E2C79F;border-width:0;opacity:0;transition:opacity .4s,transform .6s var(--ease)}
+body.is-light .cu__k{border-color:#8B6A3E}
+.cu__k.a{left:-5px;top:-5px;border-width:1.5px 0 0 1.5px;border-top-left-radius:6px;transform:translate(4px,4px)}
+.cu__k.b{right:-5px;top:-5px;border-width:1.5px 1.5px 0 0;border-top-right-radius:6px;transform:translate(-4px,4px)}
+.cu__k.c{right:-5px;bottom:-5px;border-width:0 1.5px 1.5px 0;border-bottom-right-radius:6px;transform:translate(-4px,-4px)}
+.cu__k.d{left:-5px;bottom:-5px;border-width:0 0 1.5px 1.5px;border-bottom-left-radius:6px;transform:translate(4px,-4px)}
+.cu.is-frame .cu__k,.cu.is-view .cu__k{opacity:1;transform:none}
+.cu__ct{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;color:#F4F1EA;opacity:0;transition:opacity .4s}
+.cu.is-view .cu__ct{opacity:1}
+.cu__ic{width:26px;height:26px;border-radius:9px;background:#E2C79F;color:#141615;display:grid;place-items:center;font-size:13px;line-height:1;font-weight:700}
+.cu__lb{font-family:var(--f-sans);font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.cu__dot{position:absolute;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:2px;background:#E2C79F;transform:rotate(45deg);transition:opacity .3s,background .6s;box-shadow:0 0 0 1px rgba(20,22,21,.35)}
+body.is-light .cu__dot{background:#8B6A3E}
+.cu.is-view .cu__dot,.cu.is-frame .cu__dot{opacity:0}
+.cu.is-view .cu__box{background:rgba(20,22,21,.42);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(226,199,159,.9),inset 0 1px 0 rgba(255,255,255,.25),0 24px 50px -12px rgba(0,0,0,.5)}
+.cu.is-frame .cu__box{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(226,199,159,.06);box-shadow:inset 0 0 0 1px rgba(226,199,159,.4),0 0 0 0 transparent}
+body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
+.cu.is-text .cu__box{border-radius:3px;box-shadow:inset 0 0 0 0 transparent;background:#E2C79F}
+.cu.is-down .cu__box{filter:brightness(1.1)}
+@media (hover:hover) and (pointer:fine){input,textarea,select,label{cursor:none}}
+
+/* ---------- HERO H1 ---------- */
+.hero__word{position:relative;z-index:1;filter:drop-shadow(0 10px 36px rgba(0,0,0,.5))}
+.hero__word .ch{position:relative;background:linear-gradient(105deg,#F4F1EA 0 36%,#FFFFFF 45%,#F0D3A0 51%,#F4F1EA 60% 100%);background-size:280% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:sheen 8s cubic-bezier(.5,0,.2,1) infinite;animation-delay:calc(var(--i) * .16s + 3.4s);transition:filter .5s}
+@keyframes sheen{0%,58%{background-position:130% 0}100%{background-position:-70% 0}}
+.hero__word,.hero__word .chw,.hero__word .ch{text-shadow:none}
+.hero__word .chw{transition:transform .6s var(--ease)}
+.hero__echo{position:absolute;left:0;top:0;right:0;z-index:0;pointer-events:none;color:transparent;-webkit-text-stroke:1.2px rgba(226,199,159,.7);will-change:transform;opacity:0}
+.hero__echo.is-on{opacity:1;transition:opacity 1.6s}
+.hero__echo span{display:inline-block;flex-shrink:0;padding:.04em .015em 0}
+.hero__title{isolation:isolate}
+.hero__spot{position:absolute;inset:-20% -4%;z-index:2;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle 240px at var(--sx,50%) var(--sy,50%),rgba(255,236,200,.9),transparent 70%);opacity:0;transition:opacity .6s}
+.hero:hover .hero__spot{opacity:.7}
+
+/* ---------- SKETCH → COLOUR REVEAL ---------- */
+.frame img.sk{filter:contrast(1.05)}
+.frame img.col{-webkit-mask-image:linear-gradient(112deg,#000 calc(var(--p,118) * 1% - 24%),transparent calc(var(--p,118) * 1%));mask-image:linear-gradient(112deg,#000 calc(var(--p,118) * 1% - 24%),transparent calc(var(--p,118) * 1%));filter:blur(var(--b,0px))}
+.frame{transition:box-shadow .6s}
+.liqf{filter:url(#liq)}
+
+/* ---------- LENS: sketch with a magnetic colour lens ---------- */
+.lens{--bronze:var(--gold-ink);--bronze-2:var(--gold-ink)}
+.lens .sec-head .h-display{grid-column:4/12}
+.lens .sec-head p{grid-column:11/13;font-size:13.5px;opacity:.72}
+.lens__stage{position:relative;aspect-ratio:16/8.4;border-radius:22px;overflow:hidden;background:#EDE8DE;box-shadow:0 50px 90px -50px rgba(24,24,24,.5),0 0 0 1px var(--line-light);touch-action:pan-y}
+.lens__stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lens__col{position:absolute;inset:0;background:center/cover no-repeat;filter:brightness(1.55) saturate(1.25) contrast(1.05);clip-path:circle(var(--lr,0px) at var(--lx,50%) var(--ly,50%));will-change:clip-path}
+.lens__ring{position:absolute;left:0;top:0;width:0;height:0;border-radius:50%;border:1.5px solid #E2C79F;box-shadow:0 0 0 1px rgba(24,24,24,.18),0 20px 60px rgba(0,0,0,.35),inset 0 0 40px rgba(255,255,255,.2);pointer-events:none;transform:translate(-50%,-50%)}
+.lens__ring::after{content:"";position:absolute;left:12%;top:10%;width:30%;height:16%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.6),transparent);transform:rotate(-30deg)}
+.lens__hint{position:absolute;left:18px;bottom:16px;z-index:3;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border-radius:12px;background:rgba(244,241,234,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--char)}
+.lens__tag{position:absolute;right:18px;top:16px;z-index:3;font-family:var(--f-serif);font-style:italic;font-size:24px;color:var(--char);mix-blend-mode:multiply}
+
+/* ---------- PARK: clip-path takeover ---------- */
+.park{background:var(--ink);color:var(--cream)}
+.park__pin{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.park__img{position:absolute;inset:0;background:center/cover no-repeat;clip-path:inset(24% 36% 24% 36% round 30px);transform:scale(1.35);will-change:clip-path,transform}
+.park__veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,22,21,.82),rgba(20,22,21,.1) 55%,rgba(20,22,21,.45));opacity:0}
+.park__t{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;padding:0 var(--gutter)}
+.park__t h2{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,10.5vw,190px);line-height:.86;letter-spacing:-.02em;text-transform:uppercase;color:#F4F1EA;text-shadow:0 6px 50px rgba(0,0,0,.55)}
+.park__t h2 em{display:block;font-family:var(--f-serif);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.52em;color:#fff}
+.park__info{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(24px,5vh,60px);display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,.55fr));gap:clamp(16px,3vw,48px);align-items:end;opacity:0}
+.park__info p{font-size:clamp(13px,1.1vw,15.5px);line-height:1.6;max-width:480px;opacity:.88}
+.park__st{border-top:1px solid rgba(244,241,234,.35);padding-top:12px}
+.park__st b{display:block;font-family:var(--f-display);font-weight:600;font-size:clamp(28px,3.6vw,56px);letter-spacing:-.04em;line-height:1}
+.park__st b small{font-family:var(--f-serif);font-style:italic;font-weight:300;font-size:.42em;letter-spacing:0;color:#E2C79F;margin-left:3px}
+.park__st span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.park__ph{position:absolute;right:var(--gutter);top:calc(var(--hdr) + 14px);font-size:10.5px;letter-spacing:.12em;opacity:0;text-transform:uppercase}
+
+/* ---------- SCROLL IMAGE SEQUENCE ---------- */
+.seq{background:#0c0e0d;color:var(--cream)}
+.seq__pin{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.seq__pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.seq__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,13,.72),rgba(12,14,13,0) 55%),linear-gradient(0deg,rgba(12,14,13,.65),rgba(12,14,13,0) 35%)}
+.seq__cap{position:absolute;left:var(--gutter);top:50%;width:min(520px,82vw);height:0}
+.seq__c{position:absolute;left:0;top:0;transform:translateY(-50%);opacity:0;width:100%}
+.seq__c .eyebrow{color:#E2C79F}
+.seq__c h3{font-family:var(--f-display);font-weight:600;font-size:clamp(34px,5.4vw,84px);line-height:.95;letter-spacing:-.03em;margin:12px 0}
+.seq__c h3 em{font-family:var(--f-serif);font-style:italic;font-weight:300;color:#E2C79F;letter-spacing:-.01em}
+.seq__c p{font-size:14px;opacity:.78;max-width:380px}
+.seq__bar{position:absolute;right:var(--gutter);top:20%;bottom:20%;width:2px;background:rgba(244,241,234,.18)}
+.seq__bar i{position:absolute;left:0;top:0;width:100%;height:100%;background:#E2C79F;transform-origin:top;transform:scaleY(0)}
+.seq__ld{position:absolute;right:calc(var(--gutter) + 18px);bottom:28px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.seq__scale{position:absolute;right:calc(var(--gutter) + 18px);top:20%;font-family:var(--f-serif);font-style:italic;font-size:22px;color:#E2C79F;text-align:right}
+
+/* ---------- WHEEL (half-circle house carousel) ---------- */
+.wheel{isolation:isolate;--R:560px;--cw:210px;--ch:150px;position:relative;height:calc(var(--R) * 2 + 40px);margin:clamp(50px,7vw,110px) calc(-1 * var(--gutter)) 0;overflow:hidden;touch-action:pan-x}
+.wheel::before{content:"";position:absolute;top:50%;right:calc(-1 * var(--R));width:calc(var(--R) * 2);height:calc(var(--R) * 2);margin-top:calc(var(--R) * -1);border-radius:50%;border:1px solid var(--line-light);pointer-events:none}
+.wheel::after{content:"";position:absolute;top:50%;right:calc(-1 * var(--R) * .72);width:calc(var(--R) * 1.44);height:calc(var(--R) * 1.44);margin-top:calc(var(--R) * -.72);border-radius:50%;border:1px dashed var(--line-light);pointer-events:none;animation:spin 90s linear infinite}
+.wheel__ring{position:absolute;right:0;top:50%;width:0;height:0}
+.wheel .hc{position:absolute;left:0;top:0;width:var(--cw);margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);background:rgba(246,244,240,.92);box-shadow:0 30px 60px -34px rgba(24,24,24,.5);border-radius:18px;will-change:transform,opacity;transition:box-shadow .5s,border-color .4s}
+.wheel .hc:hover,.wheel .hc.is-on{transform:none;box-shadow:0 40px 80px -30px rgba(24,24,24,.6)}
+.wheel .hc .ph{border-radius:0;aspect-ratio:16/10.5;overflow:hidden}
+.wheel .hc .ph::before{content:"";position:absolute;inset:0;background:inherit;background-size:cover;transition:transform 1.2s var(--ease)}
+.wheel .hc:hover .ph::before{transform:scale(1.08)}
+.wheel .hc .bd{padding:10px 14px 12px}
+.wheel .hc h5{font-size:17px}
+.wheel .hc p{font-size:11.5px}
+.wheel .hc .pr{margin-top:3px;font-size:12.5px}
+.wheel .hc.is-front{border-color:var(--gold-ink)}
+.wheel__info{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(44%,520px);z-index:3;pointer-events:none}
+.wheel__info>*{pointer-events:auto}
+.wi__n{font-family:var(--f-display);font-weight:700;font-size:clamp(70px,12vw,200px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.3px var(--char);margin:14px 0 18px;display:flex;align-items:baseline;gap:14px}
+.wi__n em{font-family:var(--f-serif);font-style:italic;font-weight:300;font-size:.2em;color:var(--gold-ink);-webkit-text-stroke:0;letter-spacing:0}
+.wi__s{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;opacity:.8;margin-bottom:22px}
+.wi__s b{font-family:var(--f-display);font-weight:600;font-size:15px}
+.wi__pr{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.02em;margin-bottom:24px}
+.wheel__hint{position:absolute;left:var(--gutter);bottom:20px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+
+/* ---------- HORIZONTAL GALLERY ---------- */
+.hg{background:var(--ink);color:var(--cream);overflow:hidden}
+.hg__pin{position:relative;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px)}
+.hg__head{padding:calc(var(--hdr) + 6px) var(--gutter) 0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hg__head h2{font-family:var(--f-display);font-weight:600;font-size:clamp(34px,5.4vw,84px);line-height:.95;letter-spacing:-.035em}
+.hg__head h2 em{font-family:var(--f-serif);font-style:italic;font-weight:300;color:#E2C79F}
+.hg__head p{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.hg__track{display:flex;gap:clamp(14px,2vw,32px);padding:0 var(--gutter);width:max-content;will-change:transform}
+.gs{position:relative;flex:0 0 auto;width:clamp(290px,56vw,860px);height:clamp(260px,56vh,620px);border-radius:22px}
+.gs .frame{position:absolute;inset:0;border-radius:22px}
+.gs .frame img{height:112%;top:-6%}
+.gs__c{position:absolute;left:20px;bottom:18px;z-index:3;display:flex;align-items:center;gap:12px;color:var(--cream);text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.gs__c b{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,3.4vw,52px);letter-spacing:-.04em}
+.gs__c span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+.gs::after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(0deg,rgba(20,22,21,.55),transparent 40%);pointer-events:none;z-index:2}
+.hg__bar{margin:0 var(--gutter);height:2px;background:rgba(244,241,234,.18)}
+.hg__bar i{display:block;height:100%;background:#E2C79F;transform-origin:left;transform:scaleX(0)}
+
+/* ---------- ROOF TRANSITION ---------- */
+.curtain{position:fixed;inset:0;z-index:180;pointer-events:none;visibility:hidden}
+.curtain.is-busy{pointer-events:auto}
+.cv{position:absolute;inset:0;clip-path:polygon(0 120%,50% 120%,100% 120%,100% 140%,0 140%);will-change:clip-path}
+.cv--g{background:linear-gradient(90deg,#8B6A3E,#E2C79F 50%,#8B6A3E)}
+.cv--d{background:radial-gradient(120% 90% at 50% 40%,#1b201d,#101211)}
+.curtain__mid{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:22px;color:#E2C79F;visibility:hidden}
+.curtain__mid .lg{width:min(260px,56vw)}
+.curtain__lbl{text-align:center;color:#F4F1EA;font-family:var(--f-serif);font-style:italic;font-weight:300;font-size:clamp(40px,9vw,150px);line-height:.9;letter-spacing:-.02em;overflow:hidden;padding:0 .1em .1em}
+.curtain__lbl span{display:inline-block}
+.curtain__no{font-size:11px;letter-spacing:.3em;color:#E2C79F;text-transform:uppercase}
+
+/* ---------- menu items count ---------- */
+.mi__w{font-size:clamp(24px,3.3vw,50px)}
+.mi{padding:3px 0}
+
+@media (max-width:1100px){
+  .lens .sec-head p{grid-column:1/-1}
+  .park__info{grid-template-columns:1fr 1fr}
+  .park__info p{grid-column:1/-1}
+  .wheel{--R:380px;--cw:170px;--ch:124px}
+}
+@media (max-width:760px){
+  .lens__stage{aspect-ratio:4/3.6}
+  .lens__tag{display:none}
+  .wheel{--R:270px;--cw:142px;--ch:104px}
+  .wheel__info{width:60%;top:12%;transform:none}
+  .wi__n{font-size:64px}
+  .wheel .hc h5{font-size:14px}.wheel .hc p{display:none}.wheel .hc .bd{padding:8px 10px}
+  .park__t h2{font-size:15vw}
+  .park__info{grid-template-columns:1fr 1fr;gap:14px}
+  .seq__bar{display:none}
+  .gs{border-radius:16px}
+}
+@media (max-width:760px){
+  .hdr .pill--cta{display:none}
+  .snd{padding:0 12px}.snd__l{display:none}
+  .hdr__right{gap:8px}
+  .wheel{height:calc(var(--R) * 2 + 330px)}
+  .wheel::before,.wheel::after{top:calc(300px + var(--R))}
+  .wheel__ring{top:calc(300px + var(--R))}
+  .wheel__info{position:absolute;left:var(--gutter);right:var(--gutter);top:0;width:auto;transform:none}
+  .wi__n{font-size:58px;margin:8px 0 10px}
+  .wi__s{margin-bottom:12px}.wi__pr{margin-bottom:14px;font-size:20px}
+  .wheel__hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hero__word .ch{animation:none}}
 </style>
 </head>
 
 <body class="is-loading">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="liq" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence id="liqT" type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="liqD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 
 <!-- ================= PRELOADER (logo animation) ================= -->
 <div class="loader" id="loader" aria-hidden="true">
@@ -938,29 +1189,25 @@ body.menu-open .hdr::before{opacity:0}
 </div>
 
 <!-- ================= CURSOR ================= -->
-<div class="cur" id="cur" aria-hidden="true">
-  <div class="cur__ring" id="curRing">
-    <span class="cur__skew" id="curSkew"></span>
-    <svg class="cur__comp" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49"/><path class="tk" d="M50 -6V8M50 92v14M-6 50H8M92 50h14"/></svg>
-    <svg class="cur__txt" viewBox="0 0 128 128"><defs><path id="curPath" d="M64 64m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text><textPath href="#curPath" id="curTxt">EXPLOREAZĂ · EXPLOREAZĂ · EXPLOREAZĂ ·</textPath></text></svg>
-    <span class="cur__ic" id="curIc">↗</span>
-  </div>
-  <div class="cur__dot" id="curDot"></div>
+<div class="cu" id="cu" aria-hidden="true">
+  <div class="cu__box" id="cuBox"><i class="cu__k a"></i><i class="cu__k b"></i><i class="cu__k c"></i><i class="cu__k d"></i>
+    <div class="cu__ct"><span class="cu__ic" id="cuIc">↗</span><span class="cu__lb" id="cuLb">EXPLOREAZĂ</span></div></div>
+  <div class="cu__dot" id="cuDot"></div>
 </div>
 
-<!-- ================= PAGE TRANSITION CURTAIN ================= -->
+<!-- ================= ROOF TRANSITION ================= -->
 <div class="curtain" id="curtain" aria-hidden="true">
-  <i class="curtain__p"></i><i class="curtain__p"></i><i class="curtain__p"></i><i class="curtain__p"></i><i class="curtain__p"></i><i class="curtain__p"></i>
-  <div class="curtain__mid" id="curtainMid"><div data-logo="curtain"></div><div class="curtain__lbl" id="curtainLbl"></div></div>
+  <div class="cv cv--g" id="cvG"></div><div class="cv cv--d" id="cvD"></div>
+  <div class="curtain__mid" id="curtainMid"><div class="curtain__no" id="curtainNo"></div><div data-logo="curtain"></div><div class="curtain__lbl" id="curtainLbl"></div></div>
 </div>
 
 <!-- ================= HEADER ================= -->
 <header class="hdr" id="hdr">
   <nav class="pills" aria-label="Navigare principală">
-    <a class="pill is-active" href="#top" data-nav="top" data-i18n="nav.home">Acasă</a>
-    <a class="pill" href="#arhitectura" data-nav="arhitectura" data-i18n="nav.arch">Arhitectură</a>
-    <a class="pill" href="#proprietati" data-nav="proprietati" data-i18n="nav.props">Proprietăți</a>
-    <a class="pill" href="#locatie" data-nav="locatie" data-i18n="nav.loc">Locație</a>
+    <a class="nl is-active" href="#top" data-nav="top"><span data-i18n="nav.home">Acasă</span><i class="nd"></i></a>
+    <a class="nl" href="#arhitectura" data-nav="arhitectura"><span data-i18n="nav.arch">Arhitectură</span><i class="nd"></i></a>
+    <a class="nl" href="#proprietati" data-nav="proprietati"><span data-i18n="nav.props">Proprietăți</span><i class="nd"></i></a>
+    <a class="nl" href="#locatie" data-nav="locatie"><span data-i18n="nav.loc">Locație</span><i class="nd"></i></a>
   </nav>
   <a href="#top" class="logo" id="hdrLogo" aria-label="Ciocârliei Houses — acasă" data-logo="header"></a>
   <div class="hdr__right">
@@ -980,7 +1227,9 @@ body.menu-open .hdr::before{opacity:0}
     <div class="mb" style="background-image:url('assets/arch-1.webp')"></div>
     <div class="mb" style="background-image:url('assets/facade-7.webp')"></div>
     <div class="mb" style="background-image:url('assets/detail-curte.webp')"></div>
+    <div class="mb" style="background-image:url('assets/park-aerial.webp')"></div>
     <div class="mb" style="background-image:url('assets/plan-general.webp')"></div>
+    <div class="mb" style="background-image:url('assets/h/14-2.webp')"></div>
     <div class="mb" style="background-image:url('assets/yt/dnBtJi8v3o8.webp')"></div>
     <div class="mb" style="background-image:url('assets/map-sat.webp')"></div>
     <div class="mb" style="background-image:url('assets/contact.webp')"></div>
@@ -991,10 +1240,12 @@ body.menu-open .hdr::before{opacity:0}
       <a class="mi" href="#arhitectura" data-b="1"><span class="mi__n">01</span><span class="mi__t"><span class="mi__w" data-i18n="nav.arch">Arhitectură</span></span></a>
       <a class="mi" href="#detalii" data-b="2"><span class="mi__n">02</span><span class="mi__t"><span class="mi__w" data-i18n="nav.det">Detalii</span></span></a>
       <a class="mi" href="#viata" data-b="3"><span class="mi__n">03</span><span class="mi__t"><span class="mi__w" data-i18n="nav.life">Stil de viață</span></span></a>
-      <a class="mi" href="#proprietati" data-b="4"><span class="mi__n">04</span><span class="mi__t"><span class="mi__w" data-i18n="nav.plan">Plan general</span></span></a>
-      <a class="mi" href="#santier" data-b="5"><span class="mi__n">05</span><span class="mi__t"><span class="mi__w" data-i18n="nav.site">Jurnal de șantier</span></span></a>
-      <a class="mi" href="#locatie" data-b="6"><span class="mi__n">06</span><span class="mi__t"><span class="mi__w" data-i18n="nav.loc">Locație</span></span></a>
-      <a class="mi" href="#contact" data-b="7"><span class="mi__n">07</span><span class="mi__t"><span class="mi__w" data-i18n="nav.contact">Contacte</span></span></a>
+      <a class="mi" href="#parc" data-b="4"><span class="mi__n">04</span><span class="mi__t"><span class="mi__w" data-i18n="nav.park">Parcul</span></span></a>
+      <a class="mi" href="#proprietati" data-b="5"><span class="mi__n">05</span><span class="mi__t"><span class="mi__w" data-i18n="nav.plan">Plan general</span></span></a>
+      <a class="mi" href="#galerie" data-b="6"><span class="mi__n">06</span><span class="mi__t"><span class="mi__w" data-i18n="nav.gal">Galerie</span></span></a>
+      <a class="mi" href="#santier" data-b="7"><span class="mi__n">07</span><span class="mi__t"><span class="mi__w" data-i18n="nav.site">Jurnal de șantier</span></span></a>
+      <a class="mi" href="#locatie" data-b="8"><span class="mi__n">08</span><span class="mi__t"><span class="mi__w" data-i18n="nav.loc">Locație</span></span></a>
+      <a class="mi" href="#contact" data-b="9"><span class="mi__n">09</span><span class="mi__t"><span class="mi__w" data-i18n="nav.contact">Contacte</span></span></a>
     </nav>
     <div class="menu__side">
       <div class="mh" id="mh">
@@ -1031,7 +1282,7 @@ body.menu-open .hdr::before{opacity:0}
 
   <div class="hero__inner">
     <div class="hero__top">
-      <p class="hero__kicker"><b data-i18n="hero.k1">Chișinău · Valea Morilor</b><span data-i18n="hero.k2">Paisprezece case de autor, unde lumina, piatra și liniștea parcului devin parte din viața de zi cu zi.</span></p>
+      <p class="hero__kicker"><b data-i18n="hero.k1">Chișinău · Valea Morilor</b><span data-i18n="hero.k2">Un ansamblu rezidențial cu 14 case individuale, în care intimitatea, liniștea și confortul se îmbină cu proximitatea orașului.</span></p>
       <div class="hero__btns">
         <a class="glass-btn" id="filmBtn" href="https://www.youtube.com/watch?v=2cWFqEOo3c4" target="_blank" rel="noopener">
           <span class="ic"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg></span><span data-i18n="hero.film">Vezi filmul complet</span>
@@ -1050,7 +1301,7 @@ body.menu-open .hdr::before{opacity:0}
     <div class="hero__bottom">
       <p><span class="num" data-i18n="hero.n1">Iunie 2027</span><span data-i18n="hero.b1">Darea în exploatare. Un ansamblu privat de 14 case, gândit pentru familiile care aleg liniștea fără a renunța la oraș.</span></p>
       <p class="hide-m"><span class="num">265–305 m²</span><span data-i18n="hero.b2">Case pe două niveluri, cu terasă, garaj pentru două mașini și curte privată de 415–533 m².</span></p>
-      <p class="hide-m"><span class="num">2 min</span><span data-i18n="hero.b3">cu mașina până la Parcul Valea Morilor, aflat la aproximativ 500 m. Centrul orașului e la 3 km.</span></p>
+      <p class="hide-m"><span class="num">2 min</span><span data-i18n="hero.b3">cu mașina până la Parcul Valea Morilor (aprox. 1,1 km). Pădurea-parc Schinoasa începe chiar lângă proiect.</span></p>
       <div class="social">
         <a href="https://www.facebook.com/ciocarliei.md/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
         <a href="https://www.youtube.com/@ciocarliei" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
@@ -1073,7 +1324,7 @@ body.menu-open .hdr::before{opacity:0}
     <div class="philo__grid">
       <p class="philo__lead reveal-words" data-i18n-html="philo.lead">Am pornit de la o întrebare simplă: cum arată o casă care nu concurează cu natura, ci o <em>continuă</em>? Răspunsul l-am găsit în linii orizontale calme, materiale oneste și ferestre care transformă fiecare anotimp într-un tablou.</p>
 
-      <div class="frame clip philo__img1" data-cursor="EXPLOREAZĂ"><img src="assets/arch-1.webp" alt="Fațada Casei 9, din piatră deschisă la culoare și sticlă" loading="lazy"></div>
+      <div class="frame clip philo__img1" data-cursor="EXPLOREAZĂ" data-sk="assets/sk/arch-1.webp"><img src="assets/arch-1.webp" alt="Fațada Casei 9, din piatră deschisă la culoare și sticlă" loading="lazy"></div>
 
       <div class="philo__txt">
         <p class="reveal" data-i18n="philo.p1">Fiecare dintre cele paisprezece case este gândită ca un obiect de arhitectură de sine stătător: volume pure, proporții calme și o legătură directă între living, terasă și grădină.</p>
@@ -1086,15 +1337,15 @@ body.menu-open .hdr::before{opacity:0}
         </ul>
       </div>
 
-      <div class="frame philo__img2" data-cursor="EXPLOREAZĂ"><img src="assets/arch-2.webp" alt="Curtea interioară a Casei 8, cu vitraje mari și scară exterioară" loading="lazy"></div>
-      <div class="frame clip philo__img3" data-cursor="EXPLOREAZĂ"><img src="assets/arch-3.webp" alt="Casa 14, intrare cu trepte și grădină" loading="lazy"></div>
+      <div class="frame philo__img2" data-cursor="EXPLOREAZĂ" data-sk="assets/sk/arch-2.webp"><img src="assets/arch-2.webp" alt="Curtea interioară a Casei 8, cu vitraje mari și scară exterioară" loading="lazy"></div>
+      <div class="frame clip philo__img3" data-cursor="EXPLOREAZĂ" data-sk="assets/sk/arch-3.webp"><img src="assets/arch-3.webp" alt="Casa 14, intrare cu trepte și grădină" loading="lazy"></div>
     </div>
 
     <div class="stats">
       <div class="stat"><div class="v"><span class="cnt" data-to="14">0</span></div><div class="c" data-i18n="st.1">Case individuale</div></div>
       <div class="stat"><div class="v"><span class="cnt" data-to="265">0</span>–<span class="cnt" data-to="305">0</span><small>m²</small></div><div class="c" data-i18n="st.2">Suprafață construită</div></div>
       <div class="stat"><div class="v"><span class="cnt" data-to="415">0</span>–<span class="cnt" data-to="533">0</span><small>m²</small></div><div class="c" data-i18n="st.4">Teren privat</div></div>
-      <div class="stat"><div class="v"><span class="cnt" data-to="2">0</span><small>min</small></div><div class="c" data-i18n="st.3">Până la parc</div></div>
+      <div class="stat"><div class="v"><span class="cnt" data-to="2">0</span><small>min</small></div><div class="c" data-i18n="st.3">Cu mașina până la parc</div></div>
     </div>
   </div>
 
@@ -1105,6 +1356,24 @@ body.menu-open .hdr::before{opacity:0}
     </div>
   </div>
   <div class="sec-gap"></div>
+</section>
+
+<!-- ================= LENS: sketch -> house ================= -->
+<section class="lens" id="schita" data-theme="light">
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-idx"><span class="l"></span><span class="eyebrow" data-i18n="lens.idx">Din schiță în realitate</span></div>
+      <h2 class="h-display reveal-lines" data-i18n-html="lens.h">De la schiță<br><em>la casă.</em></h2>
+      <p class="reveal" data-i18n="lens.p">Ideal pentru familii care caută un stil de viață rafinat, modern și sigur.</p>
+    </div>
+    <div class="lens__stage" id="lensStage">
+      <img src="assets/sk/header.webp" alt="Schița fațadei unei case Ciocârliei Houses">
+      <div class="lens__col" id="lensCol" style="background-image:url('assets/header.webp')"></div>
+      <div class="lens__ring" id="lensRing"></div>
+      <span class="lens__hint" data-i18n="lens.hint">Mută cursorul peste schiță · clic pentru a colora tot desenul</span>
+      <span class="lens__tag" data-i18n="lens.tag">Casa, așa cum a fost gândită</span>
+    </div>
+  </div>
 </section>
 
 <!-- ================= 02 HOTSPOTS (DARK) ================= -->
@@ -1149,7 +1418,7 @@ body.menu-open .hdr::before{opacity:0}
 <!-- ================= 03 SPLIT SCREEN (DARK) ================= -->
 <section class="split" id="viata" data-theme="dark">
   <div class="split__bg" id="splitBg" data-cursor="EXPLOREAZĂ">
-    <div class="sl is-on" style="background-image:url('assets/park.webp')"></div>
+    <div class="sl is-on" style="background-image:url('assets/park-aerial.webp')"></div>
     <div class="sl" style="background-image:url('assets/detail-terasa.webp')"></div>
     <div class="sl" style="background-image:url('assets/detail-curte.webp')"></div>
     <div class="sl" style="background-image:url('assets/detail-living.webp')"></div>
@@ -1177,6 +1446,39 @@ body.menu-open .hdr::before{opacity:0}
 
   <div class="split__count"><b id="splitN">01</b> / 05</div>
   <div class="split__cap"><span class="eyebrow" id="splitEy">Parcul Valea Morilor</span><p id="splitCap">Aleile umbrite ale parcului încep chiar la capătul străzii.</p></div>
+</section>
+
+<!-- ================= PARK: full-screen takeover ================= -->
+<section class="park" id="parc" data-theme="dark">
+  <div class="park__pin" id="parkPin">
+    <div class="park__img" id="parkImg" style="background-image:url('assets/park-aerial.webp')"></div>
+    <div class="park__veil" id="parkVeil"></div>
+    <div class="park__t"><h2 id="parkT"><span data-i18n="park.t1">Parcul</span><em data-i18n="park.t2">Valea Morilor</em></h2></div>
+    <div class="park__info" id="parkInfo">
+      <p data-i18n="park.p">Înființat în 1950 pe malul lacului, parcul e monument de arhitectură peisagistică de importanță națională. Proiectul a fost elaborat sub conducerea arhitectului Robert Kurz. Pădurea-parc Schinoasa începe chiar lângă Ciocârliei Houses.</p>
+      <div class="park__st"><b>1950</b><span data-i18n="park.s1">anul înființării</span></div>
+      <div class="park__st"><b>4</b><span data-i18n="park.s2">intrări în parc</span></div>
+      <div class="park__st"><b>1,1<small>km</small></b><span data-i18n="park.s3">de Ciocârliei Houses</span></div>
+    </div>
+    <div class="park__ph" data-i18n="park.ph">Imagine din satelit © Esri · Date: Wikipedia</div>
+  </div>
+</section>
+
+<!-- ================= SCROLL SEQUENCE ================= -->
+<section class="seq" id="drum" data-theme="dark">
+  <div class="seq__pin" id="seqPin">
+    <canvas id="seqCv" aria-label="Coborâre din satelit până la fațada casei"></canvas>
+    <div class="seq__shade"></div>
+    <div class="seq__cap">
+      <div class="seq__c"><span class="eyebrow" data-i18n="seq.1e">Chișinău · vedere de sus</span><h3 data-i18n-html="seq.1h">Orașul,<br><em>din înălțime.</em></h3><p data-i18n="seq.1p">Telecentru, la aproximativ 3 km de centrul orașului.</p></div>
+      <div class="seq__c"><span class="eyebrow" data-i18n="seq.2e">Valea Morilor</span><h3 data-i18n-html="seq.2h">Între lac<br><em>și pădure.</em></h3><p data-i18n="seq.2p">Parcul și lacul sunt la 1,1 km. Pădurea-parc Schinoasa începe lângă proiect.</p></div>
+      <div class="seq__c"><span class="eyebrow" data-i18n="seq.3e">Strada Ciocârliei 27/3</span><h3 data-i18n-html="seq.3h">Paisprezece<br><em>loturi.</em></h3><p data-i18n="seq.3p">Două rânduri de case, de o parte și de alta a străzii interioare.</p></div>
+      <div class="seq__c"><span class="eyebrow" data-i18n="seq.4e">Casa 7 · P+1E</span><h3 data-i18n-html="seq.4h">Și ajungi<br><em>acasă.</em></h3><p data-i18n="seq.4p">273 m² construiți, 503 m² de teren, garaj pentru două mașini.</p></div>
+    </div>
+    <div class="seq__scale" id="seqScale">3,5 km</div>
+    <div class="seq__bar"><i id="seqBar"></i></div>
+    <div class="seq__ld" id="seqLd"></div>
+  </div>
 </section>
 
 <!-- ================= 04 PLAN GENERAL (LIGHT) ================= -->
@@ -1214,7 +1516,11 @@ body.menu-open .hdr::before{opacity:0}
     </div>
     <p class="sp-hint" data-i18n="cat.hint">← glisează planul →</p>
 
-    <div class="hc-row" id="hcRow" aria-label="Lista caselor"></div>
+    <div class="wheel" id="wheel" aria-label="Cele 14 case, într-un cerc">
+      <div class="wheel__info" id="wInfo"></div>
+      <div class="wheel__ring" id="hcRow"></div>
+      <span class="wheel__hint" data-i18n="wheel.hint">Stai cu mouse-ul pe cerc ca să se rotească · trage ca să alegi</span>
+    </div>
   </div>
 
   <div class="lb" id="lb" aria-hidden="true">
@@ -1254,6 +1560,18 @@ body.menu-open .hdr::before{opacity:0}
     </div>
   </div>
 </aside>
+
+<!-- ================= HORIZONTAL GALLERY ================= -->
+<section class="hg" id="galerie" data-theme="dark">
+  <div class="hg__pin" id="hgPin">
+    <div class="hg__head">
+      <h2 data-i18n-html="gal.h">Fiecare casă,<br><em>din apropiere.</em></h2>
+      <p data-i18n="gal.p">Randări oficiale · derulează</p>
+    </div>
+    <div class="hg__track" id="hgTrack"></div>
+    <div class="hg__bar"><i id="hgBar"></i></div>
+  </div>
+</section>
 
 <!-- ================= 05 JURNAL DE ȘANTIER (DARK) ================= -->
 <section class="yt" id="santier" data-theme="dark">
@@ -1320,7 +1638,7 @@ body.menu-open .hdr::before{opacity:0}
     <div class="contact__grid">
       <div class="contact__aside">
         <div class="sec-idx" style="margin-bottom:28px"><span class="n">06</span><span class="l"></span><span class="eyebrow" data-i18n="ct.idx">Vizionare privată</span></div>
-        <h2 class="h-2 reveal-lines" data-i18n-html="ct.h">Te așteptăm<br><em>acasă.</em></h2>
+        <h2 class="h-2 reveal-lines" data-i18n-html="ct.h">Hai la<br><em>casă nouă.</em></h2>
         <p class="reveal" data-i18n="ct.p">Programează o vizită personală. Un consultant îți va prezenta casele, materialele și terenul — în ritmul tău, fără grabă.</p>
         <dl>
           <div><dt data-i18n="ct.tel">Telefon</dt><dd><a href="tel:+37360898808">+373 60 89 88 08</a></dd></div>
@@ -1474,6 +1792,16 @@ const I18N = {
     'f.name':'Full name','f.phone':'Phone','f.email':'Email (optional)','f.date':'Preferred date','f.interest':'I am interested in','f.msg':'Message','f.note':'Your data stays confidential and is used only to contact you.','f.send':'Send request','f.ok':'Thank you.','f.okp':'Your request has been received. We will contact you within 24 hours.','ft.nav':'Navigate','loader':'Contemporary architecture in rhythm with nature. Valea Morilor, Chișinău.' }
 };
 Object.assign(I18N.ru, {
+  'nav.park':'Парк','nav.gal':'Галерея',
+  'hero.k2':'Жилой ансамбль из 14 индивидуальных домов, где уединение, тишина и комфорт сочетаются с близостью города.',
+  'hero.b3':'на машине до парка Валя Морилор (около 1,1 км). Лесопарк Schinoasa начинается у самого проекта.','st.3':'На машине до парка',
+  'lens.idx':'От эскиза к реальности','lens.h':'От эскиза<br><em>к дому.</em>','lens.p':'Идеально для семей, ищущих изысканный, современный и безопасный образ жизни.','lens.hint':'Ведите курсор по эскизу · клик, чтобы раскрасить всё','lens.tag':'Дом, каким он задуман',
+  'park.t1':'Парк','park.t2':'Валя Морилор','park.p':'Основан в 1950 году на берегу озера, парк — памятник ландшафтной архитектуры национального значения. Проект разработан под руководством архитектора Роберта Курца. Лесопарк Schinoasa начинается рядом с Ciocârliei Houses.','park.s1':'год основания','park.s2':'входа в парк','park.s3':'от Ciocârliei Houses','park.ph':'Спутниковое изображение © Esri · Данные: Wikipedia',
+  'seq.1e':'Кишинёв · вид сверху','seq.1h':'Город<br><em>с высоты.</em>','seq.1p':'Телецентр, примерно в 3 км от центра города.',
+  'seq.2e':'Валя Морилор','seq.2h':'Между озером<br><em>и лесом.</em>','seq.2p':'Парк и озеро в 1,1 км. Лесопарк Schinoasa начинается рядом с проектом.',
+  'seq.3e':'ул. Чокырлией 27/3','seq.3h':'Четырнадцать<br><em>участков.</em>','seq.3p':'Два ряда домов по обе стороны внутренней улицы.',
+  'seq.4e':'Дом 7 · P+1E','seq.4h':'И вы<br><em>дома.</em>','seq.4p':'273 м² застройки, 503 м² участка, гараж на две машины.',
+  'wheel.hint':'Наведите курсор на круг, чтобы он вращался · потяните, чтобы выбрать','gal.h':'Каждый дом<br><em>вблизи.</em>','gal.p':'Официальные визуализации · листайте','ct.h':'Добро пожаловать<br><em>в новый дом.</em>',
   'nav.sound':'Звук','nav.menu':'Меню','nav.det':'Детали','nav.life':'Образ жизни','nav.plan':'Генплан','nav.site':'Дневник стройки','menu.houses':'14 домов · выберите свой',
   'yt.idx':'Дневник стройки','yt.h':'Строим<br><em>у вас на глазах.</em>','yt.p':'Презентационный фильм и съёмки с дрона со стройки, опубликованные на канале Ciocârliei Houses.','yt.f':'Презентационный <em>фильм</em>','yt.all':'Все видео на YouTube',
   'map.sat':'Спутник','map.osm':'Карта','map.gm':'Открыть в Google Maps','map.hint':'Перетащите, чтобы исследовать',
@@ -1490,6 +1818,16 @@ Object.assign(I18N.ru, {
   'cat.plan':'Смотреть план дома','cat.btn':'Записаться на просмотр','cat.note':'Цены указаны по данным ciocarliei.md','f.interest':'Меня интересует'
 });
 Object.assign(I18N.en, {
+  'nav.park':'The park','nav.gal':'Gallery',
+  'hero.k2':'A residential ensemble of 14 individual houses, where privacy, calm and comfort meet the closeness of the city.',
+  'hero.b3':'by car to Valea Morilor Park (about 1.1 km). The Schinoasa forest park begins right next to the site.','st.3':'By car to the park',
+  'lens.idx':'From sketch to reality','lens.h':'From sketch<br><em>to house.</em>','lens.p':'Ideal for families who seek a refined, modern and safe way of living.','lens.hint':'Move the cursor over the sketch · click to colour it all','lens.tag':'The house, as it was imagined',
+  'park.t1':'The park','park.t2':'Valea Morilor','park.p':'Founded in 1950 on the lakeshore, the park is a national-importance landscape architecture monument. Its design was led by architect Robert Kurz. The Schinoasa forest park begins right next to Ciocârliei Houses.','park.s1':'year founded','park.s2':'park entrances','park.s3':'from Ciocârliei Houses','park.ph':'Satellite imagery © Esri · Data: Wikipedia',
+  'seq.1e':'Chișinău · aerial view','seq.1h':'The city,<br><em>from above.</em>','seq.1p':'Telecentru, about 3 km from the city centre.',
+  'seq.2e':'Valea Morilor','seq.2h':'Between lake<br><em>and forest.</em>','seq.2p':'The park and lake are 1.1 km away. The Schinoasa forest park begins next to the site.',
+  'seq.3e':'27/3 Ciocârliei St.','seq.3h':'Fourteen<br><em>plots.</em>','seq.3p':'Two rows of houses on either side of the inner street.',
+  'seq.4e':'House 7 · P+1E','seq.4h':'And you are<br><em>home.</em>','seq.4p':'273 m² built, 503 m² plot, a garage for two cars.',
+  'wheel.hint':'Hover the circle to make it spin · drag to choose','gal.h':'Every house,<br><em>up close.</em>','gal.p':'Official renders · scroll','ct.h':'Come home<br><em>to a new house.</em>',
   'nav.sound':'Sound','nav.menu':'Menu','nav.det':'Details','nav.life':'Lifestyle','nav.plan':'Site plan','nav.site':'Site journal','menu.houses':'14 houses · pick yours',
   'yt.idx':'Site journal','yt.h':'Built<br><em>in plain sight.</em>','yt.p':'The presentation film and drone footage from the building site, published on the Ciocârliei Houses channel.','yt.f':'The presentation <em>film</em>','yt.all':'All films on YouTube',
   'map.sat':'Satellite','map.osm':'Map','map.gm':'Open in Google Maps','map.hint':'Drag to explore',
@@ -1520,7 +1858,7 @@ function setLang(l){
   const on = $('.fac button.is-on'); if (on) setSplitCap(on);
   movePill();
   pauseLabel();
-  relabelCatalog(); relabelV3();
+  relabelCatalog(); relabelV3(); relabelV4();
   if (hsOn > -1) openHS(hsOn);
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -1631,10 +1969,8 @@ function scrollAnims(){
 
   // image frames: clip reveal + parallax
   $$('.frame').forEach(f => {
-    const img = $('img', f);
     if (f.classList.contains('clip'))
       gsap.to(f, { clipPath:'inset(0% 0% 0% 0%)', duration:1.6, ease:'expo.inOut', scrollTrigger:{ trigger:f, start:'top 85%' } });
-    gsap.fromTo(img, { yPercent:-7 }, { yPercent:7, ease:'none', scrollTrigger:{ trigger:f, start:'top bottom', end:'bottom top', scrub:true } });
   });
 
   // counters
@@ -1672,12 +2008,12 @@ function scrollAnims(){
   // nav active pill
   [['top','#hero'],['arhitectura','#arhitectura'],['proprietati','#proprietati'],['locatie','#locatie']].forEach(([k, s]) => {
     ScrollTrigger.create({ trigger:s, start:'top 50%', end:'bottom 50%', onToggle:self => {
-      if (self.isActive) $$('.pills .pill').forEach(p => p.classList.toggle('is-active', p.dataset.nav === k));
+      if (self.isActive) $$('.pills .nl').forEach(p => p.classList.toggle('is-active', p.dataset.nav === k));
     }});
   });
   // extend "arhitectura" over detalii+viata
   ScrollTrigger.create({ trigger:'#detalii', start:'top 50%', endTrigger:'#viata', end:'bottom 50%', onToggle:self => {
-    if (self.isActive) $$('.pills .pill').forEach(p => p.classList.toggle('is-active', p.dataset.nav === 'arhitectura'));
+    if (self.isActive) $$('.pills .nl').forEach(p => p.classList.toggle('is-active', p.dataset.nav === 'arhitectura'));
   }});
 
   ScrollTrigger.refresh();
@@ -2040,6 +2376,7 @@ $$('#filt button').forEach(b => b.addEventListener('click', () => {
     $(`.badge[data-n="${h.n}"]`).classList.toggle('is-off', !ok(h));
     $(`.hc[data-n="${h.n}"]`).hidden = !ok(h);
   });
+  document.dispatchEvent(new Event('housesfilter'));
 }));
 
 /* ---------- drawer ---------- */
@@ -2198,10 +2535,9 @@ $$('[data-social="all"]').forEach(el => {
 const LG_X = [70, 139, 208, 277, 346, 415, 484, 553, 622, 691];
 const LG_C = ['C', 'I', 'O', 'C', '', 'R', 'L', 'I', 'E', 'I'];
 const BIRD = `<g class="lg-bird"><g class="lg-bird-in">
-  <path class="wing w2" opacity=".55" d="M2-3C0-13-4-21-12-27C-10-17-8-9-5 0Z"/>
-  <path d="M-17 1L-34-4L-31 2L-34 8Z"/>
-  <path d="M-18 2C-12-4 2-7 12-4C16-3 18-6 22-6C26-6 28-3 29 0L35 1L29 3C27 7 21 9 14 9C3 11-9 9-18 2Z"/>
-  <path class="wing w1" d="M-2-2C-6-14-14-24-28-28C-20-18-14-10-9 1Z"/></g></g>`;
+  <path class="wing w2" opacity=".5" d="M9-4C5-14-3-26-20-35L-16.5-29.5L-22-29.5L-16-24L-20-22.5L-13-17.5L-16-14.5L-8-10C-4-7.5 0-5.5 3-4Z"/>
+  <path fill-rule="evenodd" d="M32-2.6L25.5-4.8L21.5-6.2L19-8.4L14-12L14.6-6.4C6-5.4-8-3.2-24 1.6L-38 0L-34.5 3.8L-39.5 7L-24 7.2C-12 10 2 10 10 7.6C17 6.6 23 4.6 25.5-.4Z M23.4-3.7a1 1 0 1 0 .01 0Z"/>
+  <path class="wing w1" d="M9-4C5-14-3-26-20-35L-16.5-29.5L-22-29.5L-16-24L-20-22.5L-13-17.5L-16-14.5L-8-10C-4-7.5 0-5.5 3-4Z"/></g></g>`;
 function logoSVG(){
   return `<svg class="lg" viewBox="0 0 760 150" role="img" aria-label="Ciocârliei Houses">
     <path class="lg-frame" d="M262 133H6V6H754V133H498" pathLength="1"/>
@@ -2213,13 +2549,13 @@ const LAND = { x:346, y:85, scale:.46 };
 $$('[data-logo]').forEach(el => {
   el.innerHTML = logoSVG();
   const b = $('.lg-bird', el);
-  if (hasG) { gsap.set(b, { transformOrigin:'50% 60%', x:LAND.x, y:LAND.y, scale:LAND.scale }); gsap.set($$('.wing', el), { scaleY:.3, transformOrigin:'85% 95%' }); }
+  if (hasG) { gsap.set(b, { transformOrigin:'50% 60%', x:LAND.x, y:LAND.y, scale:LAND.scale }); gsap.set($$('.wing', el), { scaleY:.3, transformOrigin:'100% 100%' }); }
   else b.setAttribute('transform', `translate(${LAND.x} ${LAND.y}) scale(${LAND.scale})`);
 });
 fitAll && setTimeout(fitAll, 0);
 
-function flapOn(root){ return gsap.fromTo($$('.wing', root), { scaleY:1 }, { scaleY:-.75, duration:.12, repeat:-1, yoyo:true, ease:'sine.inOut', transformOrigin:'85% 95%' }); }
-function fold(root){ gsap.to($$('.wing', root), { scaleY:.3, duration:.3, transformOrigin:'85% 95%' }); }
+function flapOn(root){ return gsap.fromTo($$('.wing', root), { scaleY:1 }, { scaleY:-.75, duration:.12, repeat:-1, yoyo:true, ease:'sine.inOut', transformOrigin:'100% 100%' }); }
+function fold(root){ gsap.to($$('.wing', root), { scaleY:.3, duration:.3, transformOrigin:'100% 100%' }); }
 
 /* full intro: frame draws, the lark flies across while the word forms, then lands in the Â */
 function logoIntro(root){
@@ -2286,36 +2622,13 @@ function runLoader(done){
     .to('.loader__meta', { opacity:0, y:20, duration:.5, ease:'power2.in' }, '+=.35')
     .to(lr, { scale:.94, opacity:0, duration:.6, ease:'power2.in' }, '<')
     .add(() => {
-      L.style.background = 'transparent';
-      const P = $$('.curtain__p'); const C = $('#curtain');
-      gsap.set(C, { visibility:'visible' }); gsap.set(P, { yPercent:0 });
-      L.remove(); document.body.classList.remove('is-loading'); done();
-      gsap.to(P, { yPercent:101, duration:.75, stagger:.05, ease:'power3.inOut', onComplete:() => { gsap.set(P, { yPercent:-101 }); gsap.set(C, { visibility:'hidden' }); } });
+      L.style.background = 'transparent'; roofHold();
+      L.remove(); document.body.classList.remove('is-loading'); done(); roofLift();
     });
 }
 
 /* ---------- curtain page transitions (fgc-style) ---------- */
-const curtain = $('#curtain'), cPanels = $$('.curtain__p'), cMid = $('#curtainMid');
-cPanels.forEach((el, i) => { el.style.left = (i * 100 / cPanels.length) + '%'; });
 let tBusy = false;
-function curtainSwap(label, mid){
-  return new Promise(res => {
-    if (!hasG || reduced) { mid && mid(); res(); return; }
-    tBusy = true; curtain.classList.add('is-busy');
-    $('#curtainLbl').textContent = label || '';
-    const lg = $('[data-logo="curtain"]', cMid);
-    gsap.set(curtain, { visibility:'visible' }); gsap.set(cMid, { autoAlpha:0, y:16 });
-    let flap;
-    gsap.timeline({ onComplete:() => { tBusy = false; curtain.classList.remove('is-busy'); gsap.set(curtain, { visibility:'hidden' }); gsap.set(cPanels, { yPercent:-101 }); res(); } })
-      .fromTo(cPanels, { yPercent:-101 }, { yPercent:0, duration:.55, stagger:.045, ease:'power3.inOut' })
-      .to(cMid, { autoAlpha:1, y:0, duration:.45, ease:'power2.out' }, '-=.2')
-      .add(() => { flap = flapOn(lg); mid && mid(); })
-      .to({}, { duration:.45 })
-      .add(() => { flap && flap.kill(); fold(lg); })
-      .to(cMid, { autoAlpha:0, y:-16, duration:.3, ease:'power2.in' })
-      .to(cPanels, { yPercent:101, duration:.6, stagger:.045, ease:'power3.inOut' }, '-=.1');
-  });
-}
 function jump(target){
   const el = target === '#top' ? 0 : (typeof target === 'string' ? $(target) : target);
   if (el === null) return;
@@ -2373,7 +2686,7 @@ function showMenu(){
   menu.hidden = false; menuOpen = true; document.body.classList.add('menu-open');
   menuBtn.setAttribute('aria-expanded', 'true'); $('#menuLbl').textContent = t3().close;
   if (lenis) lenis.stop();
-  const cur = $$('.pills .pill').find(p => p.classList.contains('is-active'));
+  const cur = $$('.pills .nl').find(p => p.classList.contains('is-active'));
   $$('.mi').forEach(m => m.classList.toggle('is-cur', cur && m.getAttribute('href') === cur.getAttribute('href')));
   const ci = $$('.mi').findIndex(m => m.classList.contains('is-cur'));
   mbs.forEach((b, i) => b.classList.toggle('is-on', i === Math.max(0, ci)));
@@ -2399,37 +2712,6 @@ function closeMenu(){
 }
 menuBtn.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
 addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) closeMenu(); });
-
-/* ---------- cursor v3 ---------- */
-if (fine){
-  const c = $('#cur'), ring = $('#curRing'), dot = $('#curDot'), txt = $('#curTxt'), ic = $('#curIc');
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate3d(${mx}px,${my}px,0) rotate(45deg)`; if (!c.classList.contains('is-live')) { rx = mx; ry = my; c.classList.add('is-live'); } }, { passive:true });
-  const loop = () => {
-    rx += (mx - rx) * .17; ry += (my - ry) * .17;
-    const dx = mx - rx, dy = my - ry, v = Math.min(Math.hypot(dx, dy), 80), k = c.classList.contains('is-view') ? .25 : 1;
-    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
-    ring.style.transform = `translate3d(${rx}px,${ry}px,0) rotate(${ang}deg) scale(${1 + v / 260 * k},${1 - v / 520 * k}) rotate(${-ang}deg)`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-  const setLabel = lab => {
-    const T = t3(), key = { 'EXPLOREAZĂ':'explore', 'PLAY':'play', 'PLAN':'plan' }[lab] || 'explore';
-    const w = T[key]; txt.textContent = `${w} · ${w} · ${w} · `;
-    ic.textContent = key === 'play' ? '▶' : key === 'plan' ? '⌖' : '↗';
-  };
-  document.addEventListener('mouseover', e => {
-    const v = e.target.closest('[data-cursor]');
-    const l = e.target.closest('a,button,input,textarea,label,select,.lot,.hc');
-    if (v && (!l || l === v || v.contains(l) === false)) { setLabel(v.dataset.cursor); c.classList.add('is-view'); c.classList.remove('is-link'); }
-    else if (l) { c.classList.add('is-link'); c.classList.remove('is-view'); }
-    else c.classList.remove('is-view', 'is-link');
-  });
-  addEventListener('mousedown', () => c.classList.add('is-down'));
-  addEventListener('mouseup', () => c.classList.remove('is-down'));
-  document.addEventListener('mouseleave', () => c.classList.remove('is-live'));
-  document.addEventListener('mouseenter', () => c.classList.add('is-live'));
-}
 
 /* ---------- ambient sound (generated live with Web Audio: warm pads, soft bells, a distant lark) ---------- */
 const Amb = (() => {
@@ -2521,7 +2803,8 @@ $('#ytL').addEventListener('click', () => ytStep(-1)); $('#ytR').addEventListene
 const MB = { N:47.0285, S:46.996, W:28.788, E:28.837, w:2284, h:2221 };
 const HOME = [47.0071294, 28.8004043];
 const PLACES = [
-  { t:'Parcul Valea Morilor', s:{ ro:'Parc · intrarea dinspre Telecentru', ru:'Парк · вход со стороны Телецентра', en:'Park · Telecentru entrance' }, ll:[47.0077, 28.8068] },
+  { t:'Pădurea-parc Schinoasa', s:{ ro:'Zonă verde, la limita proiectului', ru:'Зелёная зона на границе проекта', en:'Green belt next to the site' }, ll:[47.0070, 28.7993] },
+  { t:'Parcul Valea Morilor', s:{ ro:'Parc · malul lacului', ru:'Парк · берег озера', en:'Park · lakeside' }, ll:[47.0140737, 28.8107114] },
   { t:'Oficiul Poștal MD-2021', s:{ ro:'Poștă · str. Pietrarilor', ru:'Почта · ул. Пietrarilor', en:'Post office · Pietrarilor St.' }, ll:[47.0041907, 28.8045965] },
   { t:'Fidesco', s:{ ro:'Supermarket · str. Ciocârliei 15/1', ru:'Супермаркет · ул. Чокырлией 15/1', en:'Supermarket · 15/1 Ciocârliei St.' }, ll:[47.0051128, 28.8058716] },
   { t:'Bestseller', s:{ ro:'Magazin · str. Drumul Viilor 36/1', ru:'Магазин · ул. Друмул Виилор 36/1', en:'Store · 36/1 Drumul Viilor St.' }, ll:[47.0027682, 28.8073528] },
@@ -2651,11 +2934,315 @@ function relabelV3(){
 }
 
 /* =========================================================
+   V4 — buttons, cursor, hero H1, sketch reveals, lens, wheel,
+        park takeover, scroll sequence, h-gallery, roof transition
+   ========================================================= */
+Object.assign(T3.ro.labels, { '#parc':'Parcul', '#galerie':'Galerie', '#schita':'Din schiță în casă', '#drum':'Drumul spre casă' });
+Object.assign(T3.ru.labels, { '#parc':'Парк', '#galerie':'Галерея', '#schita':'От эскиза к дому', '#drum':'Путь к дому' });
+Object.assign(T3.en.labels, { '#parc':'The park', '#galerie':'Gallery', '#schita':'Sketch to house', '#drum':'The way home' });
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const sstep = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+/* ---------- buttons: rolling label + border draw ---------- */
+const BTN_SEL = '.btn,.pill--cta,.glass-btn,.snd,.menu-btn';
+function rollify(btn){
+  if (btn._rolled) return; btn._rolled = true;
+  [...btn.children].filter(c => c.tagName === 'SPAN' && !/\b(arr|ic|eq|burger-ic|rl)\b/.test(c.className) && c.textContent.trim()).forEach(k => {
+    const w = document.createElement('span'); w.className = 'rl'; k.replaceWith(w); k.classList.add('roll'); w.appendChild(k);
+  });
+}
+function borderize(btn){
+  if (btn._bord) return; btn._bord = true;
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), r = document.createElementNS(ns, 'rect');
+  s.setAttribute('class', 'bsv'); r.setAttribute('pathLength', '1'); s.appendChild(r); btn.appendChild(s);
+  const fit = () => {
+    const w = btn.offsetWidth, h = btn.offsetHeight; if (!w) return;
+    const rad = parseFloat(getComputedStyle(btn, '::before').borderTopLeftRadius) || 12;
+    s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    r.setAttribute('x', .75); r.setAttribute('y', .75); r.setAttribute('width', w - 1.5); r.setAttribute('height', h - 1.5); r.setAttribute('rx', rad);
+  };
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(btn);
+}
+function initButtons(root = document){ $$(BTN_SEL, root).forEach(b => { rollify(b); borderize(b); }); }
+
+/* ---------- liquid ripple on hover ---------- */
+const liqD = $('#liqD'), liqT = $('#liqT'); let liqBusy = false;
+function liquid(el){
+  if (!hasG || liqBusy || reduced || !liqD) return; liqBusy = true; el.classList.add('liqf');
+  gsap.timeline({ onComplete:() => { el.classList.remove('liqf'); liqBusy = false; } })
+    .fromTo(liqD, { attr:{ scale:0 } }, { attr:{ scale:48 }, duration:.45, ease:'power2.out' })
+    .to(liqD, { attr:{ scale:0 }, duration:1.15, ease:'elastic.out(1,.42)' });
+  gsap.fromTo(liqT, { attr:{ baseFrequency:'0.004 0.006' } }, { attr:{ baseFrequency:'0.012 0.018' }, duration:1.7, ease:'sine.out' });
+}
+
+/* ---------- sketch -> colour reveal (scroll-driven) ---------- */
+function skReveal(f, stCfg){
+  const col = $('img.col', f); if (!col || !f.dataset.sk || !hasG) return;
+  const o = { p:0, b:12 }; col.style.setProperty('--p', 0); col.style.setProperty('--b', '12px');
+  gsap.to(o, { p:118, b:0, ease:'none', onUpdate:() => { col.style.setProperty('--p', o.p.toFixed(1)); col.style.setProperty('--b', o.b.toFixed(1) + 'px'); },
+    scrollTrigger:Object.assign({ trigger:f, start:'top 82%', end:'top 22%', scrub:.8 }, stCfg || {}) });
+}
+function frameFX(f, opts = {}){
+  if (f._fx) return; f._fx = true;
+  const col = $('img', f); if (!col) return; col.classList.add('col');
+  if (f.dataset.sk) { const sk = new Image(); sk.src = f.dataset.sk; sk.alt = ''; sk.className = 'sk'; f.insertBefore(sk, col); }
+  if (!hasG) return;
+  if (!opts.noParallax) gsap.fromTo($$('img', f), { yPercent:-7 }, { yPercent:7, ease:'none', scrollTrigger:{ trigger:f, start:'top bottom', end:'bottom top', scrub:true } });
+  if (!opts.manual) skReveal(f);
+  if (fine) f.addEventListener('mouseenter', () => liquid(f));
+}
+
+/* ---------- hero H1: sheen + echo outline + proximity lift ---------- */
+function initHero(){
+  const hw = $('#heroWord'), title = hw.parentElement, hero = $('#hero');
+  const chw = $$('.chw', hw), chs = $$('.ch', hw);
+  chs.forEach((c, i) => c.style.setProperty('--i', i));
+  const echo = document.createElement('div'); echo.className = 'hero__word hero__echo'; echo.setAttribute('aria-hidden', 'true');
+  echo.innerHTML = chs.map(c => `<span>${c.textContent}</span>`).join('');
+  title.insertBefore(echo, hw);
+  const sync = () => { echo.style.fontSize = hw.style.fontSize; };
+  sync(); new MutationObserver(sync).observe(hw, { attributes:true, attributeFilter:['style'] });
+  setTimeout(() => echo.classList.add('is-on'), 2400);
+  if (!hasG || !fine) return;
+  const qy = chw.map(c => gsap.quickTo(c, 'y', { duration:.7, ease:'power3.out' }));
+  const qs = chw.map(c => gsap.quickTo(c, 'scaleY', { duration:.7, ease:'power3.out' }));
+  const ex = gsap.quickTo(echo, 'x', { duration:1.1, ease:'power3.out' }), ey = gsap.quickTo(echo, 'y', { duration:1.1, ease:'power3.out' });
+  hero.addEventListener('pointermove', e => {
+    const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+    ex(-nx * 34); ey(-ny * 20);
+    chw.forEach((c, i) => {
+      const r = c.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)), v = Math.abs(e.clientY - (r.top + r.height / 2));
+      const k = clamp01(1 - d / (r.width * 2.2)) * clamp01(1 - v / (innerHeight * .6));
+      qy[i](-k * r.height * .09); qs[i](1 + k * .05);
+    });
+  });
+  hero.addEventListener('pointerleave', () => { ex(0); ey(0); qy.forEach(f => f(0)); qs.forEach(f => f(1)); });
+}
+
+/* ---------- cursor v4: rounded glass lens that morphs into frames ---------- */
+if (fine){
+  const cu = $('#cu'), box = $('#cuBox'), dot = $('#cuDot'), lb = $('#cuLb'), ic = $('#cuIc');
+  const P = { x:innerWidth / 2, y:innerHeight / 2 }, C = { x:P.x, y:P.y, w:36, h:36, r:13, s:1, rot:0 };
+  let mode = 'idle', hov = null, label = '', T = { w:36, h:36, r:13 };
+  addEventListener('mousemove', e => {
+    P.x = e.clientX; P.y = e.clientY; dot.style.transform = `translate3d(${P.x}px,${P.y}px,0) rotate(45deg)`;
+    if (!cu.classList.contains('is-live')) { C.x = P.x; C.y = P.y; cu.classList.add('is-live'); }
+  }, { passive:true });
+  const setMode = (m, el, lab) => {
+    mode = m; hov = el; ['is-view', 'is-frame', 'is-text'].forEach(c => cu.classList.remove(c));
+    if (m === 'view') { cu.classList.add('is-view'); const w = t3()[{ 'EXPLOREAZĂ':'explore', 'PLAY':'play', 'PLAN':'plan' }[lab] || 'explore']; lb.textContent = w; ic.textContent = lab === 'PLAY' ? '▶' : lab === 'PLAN' ? '⌖' : '↗'; T = { w:150, h:100, r:28 }; }
+    else if (m === 'frame') cu.classList.add('is-frame');
+    else if (m === 'link') { cu.classList.add('is-frame'); T = { w:54, h:54, r:18 }; }
+    else if (m === 'text') { cu.classList.add('is-text'); T = { w:3, h:26, r:2 }; }
+    else T = { w:36, h:36, r:13 };
+  };
+  document.addEventListener('mouseover', e => {
+    const t = e.target, v = t.closest('[data-cursor]'), l = t.closest('a,button,[role=button],.lot,.hc,.vrow,.mk,summary,.chips label');
+    if (t.closest('input,textarea')) return setMode('text');
+    if (v && (!l || l === v)) return setMode('view', v, v.dataset.cursor);
+    if (l) { const r = l.getBoundingClientRect(); return r.width <= 480 && r.height <= 140 ? setMode('frame', l) : setMode('link', l); }
+    setMode('idle');
+  });
+  addEventListener('mousedown', () => cu.classList.add('is-down')); addEventListener('mouseup', () => cu.classList.remove('is-down'));
+  document.addEventListener('mouseleave', () => cu.classList.remove('is-live')); document.addEventListener('mouseenter', () => cu.classList.add('is-live'));
+  const loop = () => {
+    let tx = P.x, ty = P.y, tw = T.w, th = T.h, tr = T.r;
+    if (mode === 'frame' && hov && hov.isConnected) {
+      const r = hov.getBoundingClientRect(); tw = r.width + 14; th = r.height + 14; tx = r.left + r.width / 2 + (P.x - (r.left + r.width / 2)) * .1; ty = r.top + r.height / 2 + (P.y - (r.top + r.height / 2)) * .14;
+      tr = (parseFloat(getComputedStyle(hov).borderTopLeftRadius) || 10) + 7; tr = Math.min(tr, Math.min(tw, th) / 2);
+    }
+    const k = mode === 'frame' ? .24 : .2;
+    C.x += (tx - C.x) * k; C.y += (ty - C.y) * k; C.w += (tw - C.w) * .22; C.h += (th - C.h) * .22; C.r += (tr - C.r) * .22;
+    C.s += ((cu.classList.contains('is-down') ? .9 : 1) - C.s) * .3;
+    const vx = P.x - C.x; C.rot += ((mode === 'idle' ? Math.max(-14, Math.min(14, vx * .35)) : 0) - C.rot) * .2;
+    box.style.width = C.w + 'px'; box.style.height = C.h + 'px'; box.style.borderRadius = C.r + 'px';
+    box.style.transform = `translate3d(${C.x - C.w / 2}px,${C.y - C.h / 2}px,0) rotate(${C.rot}deg) scale(${C.s})`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+}
+
+/* ---------- roof transition (replaces the panel curtain) ---------- */
+const cvEl = $('#curtain'), cvG = $('#cvG'), cvD = $('#cvD'), cMid4 = $('#curtainMid'), cLbl4 = $('#curtainLbl'), cNo4 = $('#curtainNo');
+const RF = { top:120, bot:150 }, SLOPE = 18;
+const roofPoly = (t, b) => `polygon(0% ${t + SLOPE}%,50% ${t}%,100% ${t + SLOPE}%,100% ${b + SLOPE}%,50% ${b}%,0% ${b + SLOPE}%)`;
+function paintRoof(){ cvD.style.clipPath = roofPoly(RF.top, RF.bot); cvG.style.clipPath = roofPoly(RF.top - 3.4, RF.bot + 3.4); }
+paintRoof();
+function roofHold(){ RF.top = -26; RF.bot = 150; paintRoof(); gsap.set(cvEl, { visibility:'visible' }); }
+function roofLift(){
+  gsap.to(RF, { bot:-26, duration:1.1, ease:'power3.inOut', onUpdate:paintRoof, onComplete:() => { gsap.set(cvEl, { visibility:'hidden' }); RF.top = 120; RF.bot = 150; paintRoof(); } });
+}
+function curtainSwap(label, mid, no){
+  return new Promise(res => {
+    if (!hasG || reduced) { mid && mid(); res(); return; }
+    tBusy = true; cvEl.classList.add('is-busy');
+    cLbl4.innerHTML = label ? `<span>${label}</span>` : ''; cNo4.textContent = no || '';
+    const lg = $('[data-logo="curtain"]', cMid4), lbl = $('span', cLbl4); let flap;
+    RF.top = 120; RF.bot = 150; paintRoof(); gsap.set(cvEl, { visibility:'visible' }); gsap.set(cMid4, { autoAlpha:0 });
+    gsap.timeline({ onComplete:() => { tBusy = false; cvEl.classList.remove('is-busy'); gsap.set(cvEl, { visibility:'hidden' }); RF.top = 120; RF.bot = 150; paintRoof(); res(); } })
+      .to(RF, { top:-26, duration:.9, ease:'power3.inOut', onUpdate:paintRoof })
+      .add(() => {
+        gsap.set(cMid4, { autoAlpha:1 }); flap = flapOn(lg);
+        if (lbl) gsap.fromTo(lbl, { yPercent:115 }, { yPercent:0, duration:.9, ease:'expo.out' });
+        gsap.fromTo([lg, cNo4], { y:22, opacity:0 }, { y:0, opacity:1, duration:.7, stagger:.08, ease:'power3.out' });
+        mid && mid();
+      })
+      .to({}, { duration:.8 })
+      .add(() => { flap && flap.kill(); fold(lg); if (lbl) gsap.to(lbl, { yPercent:-115, duration:.5, ease:'power3.in' }); gsap.to([lg, cNo4], { y:-16, opacity:0, duration:.4 }); })
+      .to(RF, { bot:-26, duration:.95, ease:'power3.inOut', onUpdate:paintRoof }, '+=.12');
+  });
+}
+
+/* ---------- lens (sketch + magnetic colour lens) ---------- */
+function initLens(){
+  const st = $('#lensStage'); if (!st) return;
+  const col = $('#lensCol'), ring = $('#lensRing');
+  const S = { x:.5, y:.5, tx:.5, ty:.5, r:0, tr:90, full:false, hover:false, vis:false };
+  const pt = e => { const b = st.getBoundingClientRect(); S.tx = (e.clientX - b.left) / b.width; S.ty = (e.clientY - b.top) / b.height; };
+  st.addEventListener('pointerenter', e => { S.hover = true; pt(e); }); st.addEventListener('pointermove', pt);
+  st.addEventListener('pointerleave', () => S.hover = false);
+  st.addEventListener('click', () => { S.full = !S.full; });
+  new IntersectionObserver(([e]) => S.vis = e.isIntersecting, { threshold:.1 }).observe(st);
+  let t0 = performance.now();
+  const loop = now => {
+    requestAnimationFrame(loop); if (!S.vis) return;
+    const b = { w:st.clientWidth, h:st.clientHeight }, t = (now - t0) / 1000;
+    if (!S.hover) { S.tx = .5 + .3 * Math.sin(t * .55); S.ty = .5 + .22 * Math.sin(t * .8 + 1); }
+    S.tr = S.full ? Math.hypot(b.w, b.h) : S.hover ? Math.min(b.w, b.h) * .3 : Math.min(b.w, b.h) * .13;
+    S.x += (S.tx - S.x) * (S.hover ? .14 : .05); S.y += (S.ty - S.y) * (S.hover ? .14 : .05); S.r += (S.tr - S.r) * (S.full ? .06 : .1);
+    const lx = S.x * b.w, ly = S.y * b.h;
+    col.style.setProperty('--lr', S.r.toFixed(1) + 'px'); col.style.setProperty('--lx', lx.toFixed(1) + 'px'); col.style.setProperty('--ly', ly.toFixed(1) + 'px');
+    ring.style.width = ring.style.height = (S.r * 2) + 'px'; ring.style.left = lx + 'px'; ring.style.top = ly + 'px'; ring.style.opacity = S.full ? 0 : 1;
+  };
+  requestAnimationFrame(loop);
+}
+
+/* ---------- house wheel ---------- */
+let wheelAPI = null;
+function initWheel(){
+  const wheel = $('#wheel'), ring = $('#hcRow'), info = $('#wInfo'); if (!wheel) return;
+  let rot = 0, vel = 0, hoverW = false, drag = null, moved = false, frontN = -1, inView = false, R = 560, step = 25.7, cards = [];
+  const norm = a => { a = ((a + 180) % 360 + 360) % 360 - 180; return a; };
+  const visible = () => $$('.hc', ring).filter(c => !c.hidden);
+  function measure(){ R = parseFloat(getComputedStyle(wheel).getPropertyValue('--R')) || 560; cards = visible(); step = Math.min(40, 360 / Math.max(cards.length, 1)); }
+  function setFront(n){
+    if (n === frontN) return; frontN = n; const h = HOUSES.find(x => x.n === n), L = CL[LANG]; if (!h) return;
+    info.innerHTML = `<span class="eyebrow" style="color:var(--gold-ink)">${L[h.st]} · ${h.t}</span>
+      <div class="wi__n">${String(n).padStart(2, '0')}<em>${L.house}</em></div>
+      <div class="wi__s"><span><b>${fmtA(h.a)}</b> m²</span><span>${L.lot.toLowerCase()} <b>${h.lot}</b> m²</span><span><b>${h.bd}</b> ${L.bd.toLowerCase()}</span><span><b>${h.bt}</b> ${L.bt.toLowerCase()}</span></div>
+      <div class="wi__pr">${h.st === 'sd' ? L.sd : h.pr ? eur(h.pr) : L.ask}</div>
+      <button class="btn" id="wiBtn"><span>${L.open}</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></button>`;
+    initButtons(info); $('#wiBtn').addEventListener('click', () => openHouse(n));
+    if (hasG) gsap.fromTo(info.children, { y:18, opacity:0 }, { y:0, opacity:1, duration:.7, stagger:.05, ease:'expo.out' });
+    if (typeof hl === 'function') { hl(null); }
+  }
+  function layout(){
+    let best = null, bestA = 999;
+    cards.forEach((c, k) => {
+      const a = norm(k * step + rot), rad = a * Math.PI / 180, cs = Math.cos(rad), x = -R * cs, y = R * Math.sin(rad);
+      const vis = Math.abs(a) <= 100, s = .64 + .54 * Math.pow(Math.max(0, cs), 3);
+      c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(3)})`;
+      c.style.opacity = vis ? clamp01(1.18 - Math.abs(a) / 92).toFixed(2) : 0; c.style.zIndex = Math.round(cs * 100) + 100; c.style.pointerEvents = Math.abs(a) < 80 ? 'auto' : 'none';
+      c.classList.toggle('is-front', Math.abs(a) < step / 2);
+      if (Math.abs(a) < bestA) { bestA = Math.abs(a); best = c; }
+    });
+    if (best && bestA < step * .6) setFront(+best.dataset.n);
+  }
+  function snapToFirst(){ const i = cards.findIndex(c => (HOUSES.find(h => h.n === +c.dataset.n) || {}).st === 'av'); rot = -(i < 0 ? 0 : i) * step; }
+  measure(); snapToFirst(); layout();
+  new ResizeObserver(() => { const f = frontN; measure(); layout(); }).observe(wheel);
+  new IntersectionObserver(([e]) => inView = e.isIntersecting, { rootMargin:'100px' }).observe(wheel);
+  wheel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hoverW = true; });
+  wheel.addEventListener('pointerleave', () => hoverW = false);
+  wheel.addEventListener('pointerdown', e => { if (e.target.closest('.wheel__info')) return; drag = { y:e.clientY, x:e.clientX, t:performance.now(), type:e.pointerType }; moved = false; });
+  addEventListener('pointermove', e => {
+    if (!drag) return; const dy = e.clientY - drag.y, dx = e.clientX - drag.x, d = drag.type === 'touch' ? -dx * .32 : dy / R * 57.3; const dt = Math.max(16, performance.now() - drag.t) / 1000;
+    if (Math.hypot(dx, dy) > 6) moved = true; if (!moved) return;
+    rot += d; vel = d / dt; drag.y = e.clientY; drag.x = e.clientX; drag.t = performance.now();
+  });
+  addEventListener('pointerup', () => { drag = null; });
+  ring.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  if (hasG) gsap.ticker.add((t, dt) => {
+    if (!inView) return; const s = Math.min(.05, dt / 1000);
+    const target = drag ? 0 : hoverW ? 9 : (!fine ? 3.5 : 0);
+    vel += (target - vel) * Math.min(1, s * (hoverW ? 2.2 : 4)); vel = Math.max(-240, Math.min(240, vel));
+    if (!drag) rot += vel * s;
+    if (!hoverW && !drag && fine && Math.abs(vel) < 2) { const nr = Math.round(rot / step) * step; rot += (nr - rot) * Math.min(1, s * 6); }
+    layout();
+  });
+  wheelAPI = { relayout(){ measure(); frontN = -1; layout(); }, relabel(){ const n = frontN; frontN = -1; if (n > -1) { setFront(n); } } };
+  document.addEventListener('housesfilter', () => { measure(); snapToFirst(); frontN = -1; layout(); });
+}
+
+/* ---------- scroll-driven sections ---------- */
+function scrollAnims4(){
+  initButtons(); initHero(); initLens(); initWheel(); buildGallery();
+  $$('.frame').filter(f => !f.closest('.gs')).forEach(f => frameFX(f));
+  if (!hasG) return;
+
+  // park: clip-path takeover
+  const pimg = $('#parkImg'), pveil = $('#parkVeil'), pinfo = $('#parkInfo'), pt = $('#parkT'), pph = $('.park__ph');
+  if (pimg) gsap.timeline({ defaults:{ ease:'none' }, scrollTrigger:{ trigger:'#parkPin', start:'top top', end:'+=230%', pin:true, scrub:.7, anticipatePin:1, refreshPriority:3 } })
+    .fromTo(pimg, { clipPath:'inset(24% 36% 24% 36% round 30px)', scale:1.35 }, { clipPath:'inset(0% 0% 0% 0% round 0px)', scale:1, duration:1 }, 0)
+    .fromTo(pt, { scale:1.18 }, { scale:1, duration:1 }, 0)
+    .to(pveil, { opacity:1, duration:.4 }, .6)
+    .fromTo(pinfo, { opacity:0, y:40 }, { opacity:1, y:0, duration:.4 }, .72)
+    .to(pph, { opacity:.6, duration:.3 }, .8)
+    .to({}, { duration:.35 });
+
+  // scroll image sequence
+  const cv = $('#seqCv');
+  if (cv) {
+    const ctx = cv.getContext('2d'), N = 84, frames = new Array(N); let loaded = 0, cur = -1, want = 0, started = false;
+    const draw = force => {
+      let i = want; while (i >= 0 && !frames[i]) i--; if (i < 0) { i = want; while (i < N && !frames[i]) i++; if (i >= N) return; }
+      if (i === cur && !force) return; cur = i; const im = frames[i], cw = cv.width, ch = cv.height, s = Math.max(cw / im.width, ch / im.height), w = im.width * s, h = im.height * s;
+      ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+    };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; draw(true); };
+    const load = () => { if (started) return; started = true;
+      for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.onload = () => { frames[i] = im; loaded++; $('#seqLd').textContent = loaded < N ? `${Math.round(loaded / N * 100)}%` : ''; if (i === 0 || i === want) draw(true); }; im.src = `assets/seq/${String(i).padStart(3, '0')}.webp`; } };
+    size(); addEventListener('resize', size);
+    ScrollTrigger.create({ trigger:'#drum', start:'top bottom+=2200', once:true, onEnter:load });
+    const caps = $$('.seq__c'), win = [[.0, .27], [.3, .54], [.58, .75], [.79, 1.01]];
+    ScrollTrigger.create({ trigger:'#seqPin', start:'top top', end:'+=520%', pin:true, scrub:true, anticipatePin:1, refreshPriority:2,
+      onUpdate:s => {
+        const p = s.progress; want = Math.round(p * (N - 1)); draw(); $('#seqBar').style.transform = `scaleY(${p})`;
+        caps.forEach((c, i) => { const [a, b] = win[i], o = Math.min(sstep(a, a + .04, p), 1 - sstep(b - .04, b, p)); c.style.opacity = o.toFixed(2); c.style.transform = `translateY(calc(-50% + ${((1 - o) * 26).toFixed(1)}px))`; });
+        const sc = $('#seqScale'); if (sc) sc.textContent = p < .3 ? '3,5 km' : p < .56 ? '1,1 km' : p < .78 ? '300 m' : '40 m';
+      } });
+    caps[0].style.opacity = 1;
+  }
+
+  // horizontal gallery
+  const track = $('#hgTrack');
+  if (track && track.children.length) {
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    const tw = gsap.to(track, { x:() => -dist(), ease:'none', scrollTrigger:{ trigger:'#hgPin', start:'top top', end:() => '+=' + (dist() + innerHeight * .25), pin:true, scrub:.8, invalidateOnRefresh:true, anticipatePin:1, refreshPriority:1,
+      onUpdate:s => $('#hgBar').style.transform = `scaleX(${s.progress})` } });
+    $$('.gs').forEach(g => { const f = $('.frame', g); frameFX(f, { noParallax:true, manual:true });
+      skReveal(f, { trigger:g, containerAnimation:tw, start:'left 94%', end:'left 36%', scrub:true });
+      gsap.fromTo($$('img', f), { xPercent:-5 }, { xPercent:5, ease:'none', scrollTrigger:{ trigger:g, containerAnimation:tw, start:'left right', end:'right left', scrub:true } }); });
+  }
+  ScrollTrigger.refresh();
+}
+
+function buildGallery(){
+  const T = $('#hgTrack'); if (!T) return;
+  const items = [[5,'P+1E'],[6,'P+1E'],[7,'P+1E'],[8,'D+P'],[9,'D+P'],[10,'D+P'],[11,'D+P'],[12,'D+P'],[13,'D+P'],[14,'D+P']];
+  const pick = { 5:'5-1', 6:'6-3', 7:'7-3', 8:'8-2', 9:'9-3', 10:'10-3', 11:'11-3', 12:'12-3', 13:'13-2', 14:'14-2' };
+  T.innerHTML = items.map(([n, t]) => `<figure class="gs"><div class="frame" data-sk="assets/sk/${pick[n]}.webp" data-cursor="EXPLOREAZĂ"><img src="assets/h/${pick[n]}.webp" alt="Casa ${n}, randare oficială" loading="lazy" draggable="false"></div>
+    <figcaption class="gs__c"><b>${String(n).padStart(2, '0')}</b><span>Casa ${n} · ${t}</span></figcaption></figure>`).join('');
+}
+
+function relabelV4(){ wheelAPI && wheelAPI.relabel(); }
+
+/* =========================================================
    BOOT
    ========================================================= */
 if (hasG) gsap.set('.reveal-lines .mask>span', { yPercent:110 });
 window.scrollTo(0, 0);
-runLoader(() => { intro(); scrollAnims(); });
+runLoader(() => { intro(); scrollAnims(); scrollAnims4(); });
 initGL();
 
 })();
