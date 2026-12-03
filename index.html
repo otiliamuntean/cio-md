@@ -1163,15 +1163,43 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
   .hdr .pill--cta{display:none}
   .snd{padding:0 12px}.snd__l{display:none}
   .hdr__right{gap:8px}
-  .wheel{height:calc(var(--R) * 2 + 330px)}
-  .wheel::before,.wheel::after{top:calc(300px + var(--R))}
-  .wheel__ring{top:calc(300px + var(--R))}
+  .wheel{height:calc(var(--R) * 2 + 440px)}
+  .wheel::before,.wheel::after{top:calc(410px + var(--R))}
+  .wheel__ring{top:calc(410px + var(--R))}
   .wheel__info{position:absolute;left:var(--gutter);right:var(--gutter);top:0;width:auto;transform:none}
   .wi__n{font-size:58px;margin:8px 0 10px}
   .wi__s{margin-bottom:12px}.wi__pr{margin-bottom:14px;font-size:20px}
   .wheel__hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){.hero__word .ch{animation:none}}
+
+#sndToast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:250;max-width:min(92vw,520px);transform:translate(-50%,24px);padding:14px 20px;border-radius:14px;font-size:13px;line-height:1.4;color:#F4F1EA;
+  background:rgba(20,22,21,.82);border:1px solid rgba(226,199,159,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .4s,transform .6s cubic-bezier(.22,1,.36,1)}
+#sndToast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- WHEEL v2: real 3D, bigger cards, rotating dial ---------- */
+.wheel{--R:clamp(400px,44vw,660px);--cw:clamp(210px,18.5vw,272px);--ch:calc(var(--cw) * .96);height:min(calc(var(--R) * 2 + 80px),116vh);perspective:2000px;perspective-origin:12% 50%;isolation:isolate}
+.wheel::before,.wheel::after{display:none}
+.wheel__ring{position:absolute;right:0;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.wheel__track{position:absolute;left:0;top:0;width:calc(var(--R) * 2);height:calc(var(--R) * 2);margin:calc(var(--R) * -1) 0 0 calc(var(--R) * -1);border-radius:50%;pointer-events:none;
+  border:1px solid rgba(139,106,62,.55);box-shadow:0 0 0 14px rgba(139,106,62,.06),0 0 0 15px rgba(139,106,62,.2),0 0 70px rgba(181,154,109,.28),inset 0 0 90px rgba(181,154,109,.14);transform:translateZ(-60px)}
+.wheel__dial{position:absolute;left:0;top:0;width:calc(var(--R) * 2.56);height:calc(var(--R) * 2.56);margin:calc(var(--R) * -1.28) 0 0 calc(var(--R) * -1.28);border-radius:50%;pointer-events:none;will-change:transform;
+  background:repeating-conic-gradient(from 0deg,rgba(139,106,62,.8) 0 .4deg,transparent .4deg 3.6deg);
+  -webkit-mask-image:radial-gradient(circle closest-side,transparent 0 93%,#000 93.4% 98%,transparent 98.4%);mask-image:radial-gradient(circle closest-side,transparent 0 93%,#000 93.4% 98%,transparent 98.4%)}
+.wheel__dial::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(139,106,62,.95) 0 .7deg,transparent .7deg 25.714deg);
+  -webkit-mask-image:radial-gradient(circle closest-side,transparent 0 90%,#000 90.4% 98%,transparent 98.4%);mask-image:radial-gradient(circle closest-side,transparent 0 90%,#000 90.4% 98%,transparent 98.4%)}
+.wheel .hc{width:var(--cw);margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.7);background:#F6F4F0;backface-visibility:hidden;
+  box-shadow:0 2px 0 rgba(255,255,255,.7) inset,0 50px 80px -34px rgba(24,24,24,.55),0 18px 30px -18px rgba(24,24,24,.4);transition:box-shadow .5s,border-color .4s}
+.wheel .hc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.4),rgba(255,255,255,0) 38%,rgba(20,22,21,.12));pointer-events:none}
+.wheel .hc .ph{aspect-ratio:16/11.2}
+.wheel .hc .bd{padding:14px 18px 16px;gap:5px}
+.wheel .hc h5{font-size:clamp(18px,1.7vw,24px)}
+.wheel .hc p{font-size:12.5px}
+.wheel .hc .pr{font-size:14px}
+.wheel .hc.is-front{border-color:#B8884A;box-shadow:0 2px 0 rgba(255,255,255,.7) inset,0 70px 110px -36px rgba(24,24,24,.65),0 0 0 2px rgba(184,136,74,.9),0 0 60px rgba(184,136,74,.3)}
+.wheel .hc.sd .ph{filter:grayscale(.85) brightness(1.04)}
+@media (max-width:1100px){.wheel{--R:clamp(330px,46vw,430px);--cw:clamp(190px,24vw,240px)}}
+@media (max-width:760px){.wheel{--R:270px;--cw:158px;height:calc(var(--R) * 2 + 440px)}.wheel .hc{border-radius:16px}.wheel .hc .bd{padding:9px 11px 11px}.wheel .hc h5{font-size:15px}}
 </style>
 </head>
 
@@ -1704,6 +1732,7 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
 <script>
 (() => {
 'use strict';
+document.body.classList.add('is-loading');
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const hasG = typeof window.gsap !== 'undefined';
@@ -2534,10 +2563,7 @@ $$('[data-social="all"]').forEach(el => {
 /* ---------- logo (recreated from the official mark: Â as a house, lark inside) ---------- */
 const LG_X = [70, 139, 208, 277, 346, 415, 484, 553, 622, 691];
 const LG_C = ['C', 'I', 'O', 'C', '', 'R', 'L', 'I', 'E', 'I'];
-const BIRD = `<g class="lg-bird"><g class="lg-bird-in">
-  <path class="wing w2" opacity=".5" d="M9-4C5-14-3-26-20-35L-16.5-29.5L-22-29.5L-16-24L-20-22.5L-13-17.5L-16-14.5L-8-10C-4-7.5 0-5.5 3-4Z"/>
-  <path fill-rule="evenodd" d="M32-2.6L25.5-4.8L21.5-6.2L19-8.4L14-12L14.6-6.4C6-5.4-8-3.2-24 1.6L-38 0L-34.5 3.8L-39.5 7L-24 7.2C-12 10 2 10 10 7.6C17 6.6 23 4.6 25.5-.4Z M23.4-3.7a1 1 0 1 0 .01 0Z"/>
-  <path class="wing w1" d="M9-4C5-14-3-26-20-35L-16.5-29.5L-22-29.5L-16-24L-20-22.5L-13-17.5L-16-14.5L-8-10C-4-7.5 0-5.5 3-4Z"/></g></g>`;
+const BIRD = `<g class="lg-bird"><g class="lg-bird-in"><g transform="translate(-3 3)" opacity=".45"><path class="wing w2" d="M9-6C8.5-15 4.5-23-2-29L-3.2-43L-6.6-34L-9-42.5L-11.6-33L-14.6-39.5L-16.2-30L-20.5-35.5L-21-26.5L-26.5-29.5L-24-21C-22-17-19-13-13-8.5C-8-6-2-5 3-5Z"/></g><path fill-rule="evenodd" d="M33.5-1L26.8-4.4C26-7.8 23.4-10.4 19.6-10.8L16.4-15L14.6-9.9C10-9 3-7.6-6-5C-16-2.6-24-.4-33 1.6L-41.5-1.2L-38.8 3.3L-42.4 6.8L-31 6.9C-22 8.6-12 11.8-2 11.8C8 11.8 17 9.2 22.6 4.6C25 2.6 26.4 1.2 26.8.8Z M22.7-5.5a1.25 1.25 0 1 0 .01 0Z M5 4.6l3.6-2.4.9 1.2-3.6 2.4Z M10.4 6.6l3.6-2.4.9 1.2-3.6 2.4Z M15.6 6.2l3-2 .8 1.1-3 2Z M-.4 6.4l3.6-2.4.9 1.2-3.6 2.4Z"/><path class="wing w1" d="M9-6C8.5-15 4.5-23-2-29L-3.2-43L-6.6-34L-9-42.5L-11.6-33L-14.6-39.5L-16.2-30L-20.5-35.5L-21-26.5L-26.5-29.5L-24-21C-22-17-19-13-13-8.5C-8-6-2-5 3-5Z"/></g></g>`;
 function logoSVG(){
   return `<svg class="lg" viewBox="0 0 760 150" role="img" aria-label="Ciocârliei Houses">
     <path class="lg-frame" d="M262 133H6V6H754V133H498" pathLength="1"/>
@@ -2545,7 +2571,7 @@ function logoSVG(){
     <g class="lg-a" transform="translate(346 0)"><path class="lg-ab" d="M-24 98L0 50L24 98" pathLength="1"/><path class="lg-roof" d="M-13 41L0 29L13 41"/></g>
     <text class="lg-houses" x="385" y="139">HOUSES</text>${BIRD}</svg>`;
 }
-const LAND = { x:346, y:85, scale:.46 };
+const LAND = { x:346, y:86, scale:.4 };
 $$('[data-logo]').forEach(el => {
   el.innerHTML = logoSVG();
   const b = $('.lg-bird', el);
@@ -2554,51 +2580,56 @@ $$('[data-logo]').forEach(el => {
 });
 fitAll && setTimeout(fitAll, 0);
 
-function flapOn(root){ return gsap.fromTo($$('.wing', root), { scaleY:1 }, { scaleY:-.75, duration:.12, repeat:-1, yoyo:true, ease:'sine.inOut', transformOrigin:'100% 100%' }); }
-function fold(root){ gsap.to($$('.wing', root), { scaleY:.3, duration:.3, transformOrigin:'100% 100%' }); }
-
-/* full intro: frame draws, the lark flies across while the word forms, then lands in the Â */
+function flapOn(root, speed = .1){ return gsap.fromTo($$('.wing', root), { scaleY:1 }, { scaleY:-.55, duration:speed, repeat:-1, yoyo:true, ease:'sine.inOut', transformOrigin:'100% 100%' }); }
+function fold(root){ gsap.to($$('.wing', root), { scaleY:.25, duration:.3, transformOrigin:'100% 100%' }); }
+/* the lark comes in from the left, glides, flares with a few quick wing beats and settles inside the Â */
+function glideIn(tl, root, t0, dur){
+  const bird = $('.lg-bird', root), wings = $$('.wing', root);
+  tl.add(() => { root._f && root._f.kill(); gsap.set(bird, { x:-130, y:-26, scale:1, rotation:0, opacity:1 }); root._f = flapOn(root, .11); }, t0);
+  if (hasMP) tl.to(bird, { duration:dur, ease:'power1.inOut', motionPath:{ path:[{x:-130,y:-26},{x:50,y:-34},{x:180,y:0},{x:285,y:52},{x:LAND.x - 14,y:LAND.y - 14},{x:LAND.x,y:LAND.y}], curviness:1.2, autoRotate:true } }, t0);
+  else tl.to(bird, { x:LAND.x, y:LAND.y, duration:dur, ease:'power2.inOut' }, t0);
+  tl.to(bird, { scale:LAND.scale, duration:.8, ease:'power2.in' }, t0 + dur - .8)
+    .add(() => { root._f && root._f.kill(); gsap.to(wings, { scaleY:.72, duration:.35, transformOrigin:'100% 100%' }); }, t0 + .55)
+    .add(() => { root._f = flapOn(root, .07); }, t0 + dur - .45)
+    .to(bird, { rotation:0, duration:.3, ease:'power2.out' }, t0 + dur - .1)
+    .add(() => { root._f && root._f.kill(); fold(root); }, t0 + dur + .1);
+}
+/* full intro: the frame draws, the lark climbs across the word in song-flight while the letters appear,
+   leaves, then glides back in and lands inside the Â, which is the house */
 function logoIntro(root){
   const tl = gsap.timeline();
-  const bird = $('.lg-bird', root), letters = $$('.lg-l', root), FL = 2.6, S0 = .15;
+  const bird = $('.lg-bird', root), letters = $$('.lg-l', root), P1 = 2.1, G = .35, P2 = 1.4, S0 = .15;
   gsap.set($('.lg-frame', root), { strokeDasharray:1, strokeDashoffset:1 });
   gsap.set($('.lg-ab', root), { strokeDasharray:1, strokeDashoffset:1 });
   gsap.set(letters, { opacity:0, y:24 });
   gsap.set($('.lg-roof', root), { opacity:0, y:-34 });
   gsap.set($('.lg-houses', root), { opacity:0, letterSpacing:'34px' });
-  gsap.set(bird, { x:-110, y:70, scale:.95, rotation:0 });
-  const flap = flapOn(root);
+  gsap.set(bird, { x:-110, y:78, scale:1, rotation:0 });
+  root._f = flapOn(root, .085);
   tl.to($('.lg-frame', root), { strokeDashoffset:0, duration:2.3, ease:'power2.inOut' }, 0);
-  if (hasMP) {
-    tl.to(bird, { duration:FL, ease:'power1.inOut', motionPath:{ path:[{x:-110,y:70},{x:90,y:122},{x:240,y:24},{x:420,y:120},{x:600,y:20},{x:735,y:92},{x:610,y:150},{x:470,y:-24},{x:LAND.x,y:LAND.y}], curviness:1.3, autoRotate:true } }, S0);
-  } else {
-    tl.to(bird, { x:LAND.x, y:LAND.y, duration:FL, ease:'power2.inOut' }, S0);
-  }
-  tl.to(bird, { scale:LAND.scale, duration:.8, ease:'power2.in' }, S0 + FL - .8)
-    .to(bird, { rotation:0, duration:.35, ease:'power2.out' }, S0 + FL);
-  letters.forEach(l => {
-    const x = +l.getAttribute('x');
-    tl.to(l, { opacity:1, y:0, duration:.9, ease:'expo.out' }, S0 + FL * .7 * ((x + 110) / 850));
-  });
-  tl.to($('.lg-ab', root), { strokeDashoffset:0, duration:.8, ease:'power2.inOut' }, S0 + FL * .7 * (456 / 850))
-    .to($('.lg-roof', root), { opacity:1, y:0, duration:.7, ease:'back.out(3)' }, S0 + FL - .05)
-    .add(() => { flap.kill(); fold(root); }, S0 + FL)
-    .to($('.lg-houses', root), { opacity:1, letterSpacing:'10px', duration:1.2, ease:'expo.out' }, S0 + FL - .2);
+  const path1 = [{x:-110,y:78},{x:40,y:98},{x:160,y:50},{x:285,y:10},{x:400,y:44},{x:520,y:4},{x:640,y:-26},{x:790,y:-56}];
+  if (hasMP) tl.to(bird, { duration:P1, ease:'none', motionPath:{ path:path1, curviness:1.2, autoRotate:true } }, S0);
+  else tl.to(bird, { x:790, y:-56, duration:P1, ease:'none' }, S0);
+  letters.forEach(l => { const x = +l.getAttribute('x'); tl.to(l, { opacity:1, y:0, duration:.9, ease:'expo.out' }, S0 + P1 * ((x + 110) / 900)); });
+  tl.to($('.lg-ab', root), { strokeDashoffset:0, duration:.8, ease:'power2.inOut' }, S0 + P1 * (456 / 900))
+    .to($('.lg-houses', root), { opacity:1, letterSpacing:'10px', duration:1.2, ease:'expo.out' }, S0 + P1 - .2)
+    .add(() => { root._f && root._f.kill(); gsap.set(bird, { opacity:0 }); }, S0 + P1);
+  glideIn(tl, root, S0 + P1 + G, P2);
+  tl.to($('.lg-roof', root), { opacity:1, y:0, duration:.7, ease:'back.out(3)' }, S0 + P1 + G + P2 - .1);
   return tl;
 }
-/* hover replay: the lark takes off, loops over the word and lands back home */
+/* hover replay: the lark takes off from the Â, climbs away to the right, and glides back in to land again */
 function logoHover(root){
   if (!hasG || root._busy) return; root._busy = true;
-  const bird = $('.lg-bird', root), flap = flapOn(root);
-  const tl = gsap.timeline({ onComplete:() => { root._busy = false; } });
-  if (hasMP) tl.to(bird, { duration:1.7, ease:'power1.inOut', motionPath:{ path:[{x:LAND.x,y:LAND.y},{x:300,y:8},{x:150,y:40},{x:230,y:122},{x:500,y:30},{x:430,y:-26},{x:LAND.x,y:LAND.y}], curviness:1.4, autoRotate:true } }, 0);
-  else tl.to(bird, { y:LAND.y - 40, duration:.85, yoyo:true, repeat:1, ease:'sine.inOut' }, 0);
-  tl.to(bird, { scale:.62, duration:.5, ease:'power2.out' }, 0)
-    .to(bird, { scale:LAND.scale, duration:.5, ease:'power2.in' }, 1.2)
-    .to(bird, { rotation:0, duration:.3 }, 1.7)
-    .add(() => { flap.kill(); fold(root); }, 1.7)
-    .to($$('.lg-l', root), { y:-9, duration:.28, stagger:.045, yoyo:true, repeat:1, ease:'sine.inOut' }, .15)
-    .to($('.lg-roof', root), { y:-14, duration:.25, yoyo:true, repeat:1, ease:'power2.out' }, 1.55);
+  const bird = $('.lg-bird', root), tl = gsap.timeline({ onComplete:() => { root._busy = false; } });
+  tl.add(() => { root._f && root._f.kill(); root._f = flapOn(root, .08); }, 0);
+  if (hasMP) tl.to(bird, { duration:1.3, ease:'power1.in', motionPath:{ path:[{x:LAND.x,y:LAND.y},{x:LAND.x + 24,y:50},{x:LAND.x + 120,y:6},{x:LAND.x + 280,y:-30},{x:LAND.x + 520,y:-62}], curviness:1.2, autoRotate:true } }, 0);
+  else tl.to(bird, { x:LAND.x + 520, y:-62, duration:1.3 }, 0);
+  tl.to(bird, { scale:1, duration:.5, ease:'power2.out' }, 0)
+    .to($$('.lg-l', root), { y:-8, duration:.26, stagger:.04, yoyo:true, repeat:1, ease:'sine.inOut' }, .2)
+    .add(() => { root._f && root._f.kill(); gsap.set(bird, { opacity:0 }); }, 1.3);
+  glideIn(tl, root, 1.55, 1.3);
+  tl.to($('.lg-roof', root), { y:-12, duration:.22, yoyo:true, repeat:1, ease:'power2.out' }, 1.55 + 1.3 - .1);
 }
 const hdrLogo = $('#hdrLogo');
 hdrLogo.addEventListener('mouseenter', () => logoHover(hdrLogo));
@@ -2615,7 +2646,7 @@ function runLoader(done){
   const intro = logoIntro(lr);
   const o = { v:0 }, upd = () => { num.textContent = Math.round(o.v); bar.style.transform = `scaleX(${o.v / 100})`; };
   const tl = gsap.timeline();
-  tl.to(o, { v:88, duration:3.1, ease:'power2.inOut', onUpdate:upd })
+  tl.to(o, { v:88, duration:3.9, ease:'power2.inOut', onUpdate:upd })
     .add(() => { tl.pause(); const w = () => ready ? tl.resume() : setTimeout(w, 60); w(); })
     .to(o, { v:100, duration:.45, ease:'power1.out', onUpdate:upd })
     .add(() => { lr._intro = false; }, '+=.2')
@@ -2713,74 +2744,104 @@ function closeMenu(){
 menuBtn.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
 addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) closeMenu(); });
 
-/* ---------- ambient sound (generated live with Web Audio: warm pads, soft bells, a distant lark) ---------- */
+/* ---------- ambient sound (generated live with Web Audio: warm pads, soft plucks, bells, a distant lark) ---------- */
 const Amb = (() => {
-  let ctx, master, bus, on = false, timers = [];
-  const rnd = (a, b) => a + Math.random() * (b - a), N = n => 440 * Math.pow(2, (n - 69) / 12);
+  let ctx, master, bus, send, on = false, timers = [], dly;
+  const rnd = (a, b) => a + Math.random() * (b - a), N = n => 440 * Math.pow(2, (n - 69) / 12), pick = a => a[Math.floor(Math.random() * a.length)];
   function impulse(sec, decay){
-    const len = ctx.sampleRate * sec, b = ctx.createBuffer(2, len, ctx.sampleRate);
+    const len = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
     return b;
   }
-  function pan(node){ if (!ctx.createStereoPanner) return node; const p = ctx.createStereoPanner(); p.pan.value = rnd(-.7, .7); node.connect(p); return p; }
+  function pan(node, amt = .7){ if (!ctx.createStereoPanner) return node; const p = ctx.createStereoPanner(); p.pan.value = rnd(-amt, amt); node.connect(p); return p; }
   function init(){
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-    const comp = ctx.createDynamicsCompressor(); comp.connect(master);
-    const verb = ctx.createConvolver(); verb.buffer = impulse(5, 2.4);
-    const wet = ctx.createGain(); wet.gain.value = .7; verb.connect(wet); wet.connect(comp);
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
-    bus = ctx.createGain(); bus.connect(lp); lp.connect(comp); lp.connect(verb);
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) throw new Error('no-audio');
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3.5; comp.attack.value = .02; comp.release.value = .4;
+    const make = ctx.createGain(); make.gain.value = .72;                     // make-up gain: the sources below are gentle, this brings them to a clearly audible level
+    comp.connect(make); make.connect(master); master.connect(ctx.destination);
+    const verb = ctx.createConvolver(); verb.buffer = impulse(4.5, 2.4);
+    const wet = ctx.createGain(); wet.gain.value = .85; verb.connect(wet); wet.connect(comp);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+    bus = ctx.createGain(); bus.connect(lp); lp.connect(comp);
+    send = ctx.createGain(); send.gain.value = .55; lp.connect(send); send.connect(verb);
+    // echo
+    dly = ctx.createDelay(1.2); dly.delayTime.value = .42; const fb = ctx.createGain(); fb.gain.value = .38;
+    const dlp = ctx.createBiquadFilter(); dlp.type = 'lowpass'; dlp.frequency.value = 1800;
+    const dsend = ctx.createGain(); dsend.gain.value = .42; lp.connect(dsend); dsend.connect(dly); dly.connect(dlp); dlp.connect(fb); fb.connect(dly); dlp.connect(comp); dlp.connect(verb);
+    // warm drone
+    [38, 45].forEach((n, i) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = N(n); const g = ctx.createGain(); g.gain.value = i ? .05 : .1;
+      const l = ctx.createOscillator(); l.frequency.value = .05 + i * .03; const lg = ctx.createGain(); lg.gain.value = .035; l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(comp); o.start(); l.start(); });
     // soft wind (brown noise through a breathing band-pass)
     const nb = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate), nd = nb.getChannelData(0); let last = 0;
     for (let i = 0; i < nd.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; nd[i] = last * 3.5; }
     const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
-    const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 520; nf.Q.value = .6;
-    const ng = ctx.createGain(); ng.gain.value = .045;
-    const lfo = ctx.createOscillator(); lfo.frequency.value = .06; const lg = ctx.createGain(); lg.gain.value = .03; lfo.connect(lg); lg.connect(ng.gain);
+    const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 560; nf.Q.value = .6;
+    const ng = ctx.createGain(); ng.gain.value = .12;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = .07; const lg2 = ctx.createGain(); lg2.gain.value = .07; lfo.connect(lg2); lg2.connect(ng.gain);
     ns.connect(nf); nf.connect(ng); ng.connect(comp); ns.start(); lfo.start();
   }
-  const CH = [[50, 57, 62, 66, 69, 76], [47, 54, 59, 62, 66, 73], [43, 50, 55, 59, 62, 69], [45, 52, 57, 61, 64, 71]];
+  // D major, a slow bright progression (D – Bm – G – A)
+  const CH = [[50, 57, 62, 66, 69, 74], [47, 54, 59, 62, 66, 71], [43, 50, 55, 59, 62, 67], [45, 52, 57, 61, 64, 69]];
+  const PENT = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83];
   let ci = 0;
   function pad(){
-    const t = ctx.currentTime, dur = 9.5;
+    const t = ctx.currentTime, dur = 9;
     CH[ci++ % CH.length].forEach((n, k) => [0, 1].forEach(dt => {
       const o = ctx.createOscillator(); o.type = dt ? 'triangle' : 'sine'; o.frequency.value = N(n); o.detune.value = dt ? rnd(-9, 9) : 0;
-      const g = ctx.createGain(), a = .02 / (1 + k * .18);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 3.4); g.gain.setValueAtTime(a, t + dur - 3); g.gain.linearRampToValueAtTime(0, t + dur + 2.5);
-      o.connect(g); pan(g).connect(bus); o.start(t); o.stop(t + dur + 3);
+      const g = ctx.createGain(), a = .075 / (1 + k * .15);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 3.2); g.gain.setValueAtTime(a, t + dur - 3); g.gain.linearRampToValueAtTime(0, t + dur + 2.5);
+      o.connect(g); pan(g, .5).connect(bus); o.start(t); o.stop(t + dur + 3);
     }));
   }
+  function pluck(){
+    const t = ctx.currentTime, n = pick(PENT), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = N(n); o2.type = 'sine'; o2.frequency.value = N(n) * 2; g2.gain.value = .35;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + 2.2);
+    o.connect(g); o2.connect(g2); g2.connect(g); pan(g, .8).connect(bus); o.start(t); o2.start(t); o.stop(t + 2.3); o2.stop(t + 2.3);
+  }
   function bell(){
-    const sc = [74, 76, 78, 81, 83, 86, 88], n = sc[Math.floor(Math.random() * sc.length)], t = ctx.currentTime;
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
-    o.frequency.value = N(n); o2.frequency.value = N(n) * 2.01; g2.gain.value = .22;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.03, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 4.5);
-    o.connect(g); o2.connect(g2); g2.connect(g); pan(g).connect(bus); o.start(t); o2.start(t); o.stop(t + 4.6); o2.stop(t + 4.6);
+    const n = pick([86, 88, 90, 93]), t = ctx.currentTime, o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+    o.frequency.value = N(n); o2.frequency.value = N(n) * 2.76; g2.gain.value = .12;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .01); g.gain.exponentialRampToValueAtTime(.0005, t + 4.8);
+    o.connect(g); o2.connect(g2); g2.connect(g); pan(g).connect(bus); o.start(t); o2.start(t); o.stop(t + 4.9); o2.stop(t + 4.9);
   }
   function lark(){
-    const out = ctx.createGain(); out.gain.value = .014; pan(out).connect(bus);
-    let t = ctx.currentTime; const n = Math.floor(rnd(4, 9));
+    const out = ctx.createGain(); out.gain.value = .11; pan(out, .6).connect(bus);
+    let t = ctx.currentTime; const n = Math.floor(rnd(9, 20));
     for (let i = 0; i < n; i++) {
-      const o = ctx.createOscillator(), g = ctx.createGain(), f = rnd(2600, 4200), d = rnd(.05, .11);
-      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * rnd(1.15, 1.5), t + d * .6); o.frequency.exponentialRampToValueAtTime(f * rnd(.8, 1), t + d);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + d);
-      o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02); t += d + rnd(.02, .07);
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = rnd(2400, 4300), d = rnd(.045, .11);
+      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * rnd(1.2, 1.7), t + d * .55); o.frequency.exponentialRampToValueAtTime(f * rnd(.75, 1.05), t + d);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + d);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02); t += d + rnd(.015, .06);
     }
   }
-  function loop(fn, a, b){ const r = () => { if (!on) return; fn(); timers.push(setTimeout(r, rnd(a, b))); }; timers.push(setTimeout(r, rnd(a, b) * .4)); }
+  function loop(fn, a, b, first){ const r = () => { if (!on) return; fn(); timers.push(setTimeout(r, rnd(a, b))); }; timers.push(setTimeout(r, first == null ? rnd(a, b) * .4 : first)); }
   function start(){
     if (!ctx) init(); ctx.resume(); on = true;
-    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.6, ctx.currentTime, .9);
-    pad(); timers.push(setInterval(() => on && pad(), 8000)); loop(bell, 2400, 5600); loop(lark, 7000, 15000);
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(.95, ctx.currentTime + 1.6);
+    pad(); timers.push(setInterval(() => on && pad(), 8000));
+    loop(pluck, 520, 1250, 700); loop(bell, 3600, 7500, 2500); loop(lark, 6500, 13000, 4200);
   }
-  function stop(){ on = false; timers.forEach(x => { clearTimeout(x); clearInterval(x); }); timers = []; if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .35); }
+  function stop(){ on = false; timers.forEach(x => { clearTimeout(x); clearInterval(x); }); timers = []; if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, .3); } }
   document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
-  return { toggle(){ on ? stop() : start(); return on; } };
+  return { toggle(){ on ? stop() : start(); return on; }, state:() => ctx ? ctx.state : 'none', get on(){ return on; } };
 })();
+let sndToastT;
+function sndToast(msg){
+  let t = $('#sndToast');
+  if (!t) { t = document.createElement('div'); t.id = 'sndToast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('is-on'); clearTimeout(sndToastT); sndToastT = setTimeout(() => t.classList.remove('is-on'), 3200);
+}
+const SND_MSG = { ro:['Muzică ambientală pornită. Dacă nu auzi, crește volumul.', 'Muzica a fost oprită.', 'Browserul tău nu permite sunetul.', 'Apasă încă o dată ca să pornești sunetul.'],
+  ru:['Фоновая музыка включена. Если не слышно, прибавьте громкость.', 'Музыка выключена.', 'Ваш браузер не поддерживает звук.', 'Нажмите ещё раз, чтобы включить звук.'],
+  en:['Ambient music on. If you hear nothing, turn the volume up.', 'Music is off.', 'Your browser does not allow sound.', 'Tap once more to start the sound.'] };
 $('#snd').addEventListener('click', e => {
-  let on = false; try { on = Amb.toggle(); } catch (err) { on = false; }
-  e.currentTarget.classList.toggle('is-on', on); e.currentTarget.setAttribute('aria-pressed', String(on));
+  const btn = e.currentTarget, M = SND_MSG[LANG] || SND_MSG.ro; let on = false;
+  try { on = Amb.toggle(); } catch (err) { btn.classList.remove('is-on'); btn.setAttribute('aria-pressed', 'false'); sndToast(M[2]); return; }
+  btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); sndToast(on ? M[0] : M[1]);
+  if (on) setTimeout(() => { if (Amb.on && Amb.state() === 'suspended') { btn.classList.remove('is-on'); sndToast(M[3]); Amb.toggle(); } }, 700);
 });
 
 /* ---------- jurnal de șantier (official YouTube films) ---------- */
@@ -3121,10 +3182,13 @@ function initLens(){
 let wheelAPI = null;
 function initWheel(){
   const wheel = $('#wheel'), ring = $('#hcRow'), info = $('#wInfo'); if (!wheel) return;
+  ring.insertAdjacentHTML('afterbegin', '<div class="wheel__track"></div><div class="wheel__dial" id="wDial"></div>');
+  const track = $('.wheel__track', ring), dial = $('#wDial');
   let rot = 0, vel = 0, hoverW = false, drag = null, moved = false, frontN = -1, inView = false, R = 560, step = 25.7, cards = [];
-  const norm = a => { a = ((a + 180) % 360 + 360) % 360 - 180; return a; };
+  const tilt = { rx:0, ry:13, trx:0, tryy:13 };
+  const norm = a => ((a + 180) % 360 + 360) % 360 - 180;
   const visible = () => $$('.hc', ring).filter(c => !c.hidden);
-  function measure(){ R = parseFloat(getComputedStyle(wheel).getPropertyValue('--R')) || 560; cards = visible(); step = Math.min(40, 360 / Math.max(cards.length, 1)); }
+  function measure(){ R = (track.offsetWidth / 2) || 560; cards = visible(); step = Math.min(40, 360 / Math.max(cards.length, 1)); }
   function setFront(n){
     if (n === frontN) return; frontN = n; const h = HOUSES.find(x => x.n === n), L = CL[LANG]; if (!h) return;
     info.innerHTML = `<span class="eyebrow" style="color:var(--gold-ink)">${L[h.st]} · ${h.t}</span>
@@ -3134,15 +3198,17 @@ function initWheel(){
       <button class="btn" id="wiBtn"><span>${L.open}</span><span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></button>`;
     initButtons(info); $('#wiBtn').addEventListener('click', () => openHouse(n));
     if (hasG) gsap.fromTo(info.children, { y:18, opacity:0 }, { y:0, opacity:1, duration:.7, stagger:.05, ease:'expo.out' });
-    if (typeof hl === 'function') { hl(null); }
   }
   function layout(){
     let best = null, bestA = 999;
+    ring.style.transform = `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`;
+    dial.style.transform = `translateZ(-130px) rotate(${(-rot).toFixed(2)}deg)`;
     cards.forEach((c, k) => {
       const a = norm(k * step + rot), rad = a * Math.PI / 180, cs = Math.cos(rad), x = -R * cs, y = R * Math.sin(rad);
-      const vis = Math.abs(a) <= 100, s = .64 + .54 * Math.pow(Math.max(0, cs), 3);
-      c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(3)})`;
-      c.style.opacity = vis ? clamp01(1.18 - Math.abs(a) / 92).toFixed(2) : 0; c.style.zIndex = Math.round(cs * 100) + 100; c.style.pointerEvents = Math.abs(a) < 80 ? 'auto' : 'none';
+      const vis = Math.abs(a) <= 104, cp = Math.max(0, cs), s = .58 + .52 * Math.pow(cp, 3), z = 190 * Math.pow(cp, 2) - 70;
+      c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${(-tilt.rx).toFixed(2)}deg) rotateY(${(-tilt.ry).toFixed(2)}deg) rotateZ(${(a * -.045).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+      c.style.opacity = vis ? clamp01(1.22 - Math.abs(a) / 88).toFixed(2) : 0; c.style.zIndex = Math.round(cs * 100) + 100; c.style.pointerEvents = Math.abs(a) < 80 ? 'auto' : 'none';
+      c.style.filter = `brightness(${(.7 + .3 * cp).toFixed(2)}) saturate(${(.8 + .2 * cp).toFixed(2)})`;
       c.classList.toggle('is-front', Math.abs(a) < step / 2);
       if (Math.abs(a) < bestA) { bestA = Math.abs(a); best = c; }
     });
@@ -3150,10 +3216,11 @@ function initWheel(){
   }
   function snapToFirst(){ const i = cards.findIndex(c => (HOUSES.find(h => h.n === +c.dataset.n) || {}).st === 'av'); rot = -(i < 0 ? 0 : i) * step; }
   measure(); snapToFirst(); layout();
-  new ResizeObserver(() => { const f = frontN; measure(); layout(); }).observe(wheel);
+  new ResizeObserver(() => { measure(); layout(); }).observe(wheel);
   new IntersectionObserver(([e]) => inView = e.isIntersecting, { rootMargin:'100px' }).observe(wheel);
   wheel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hoverW = true; });
-  wheel.addEventListener('pointerleave', () => hoverW = false);
+  wheel.addEventListener('pointerleave', () => { hoverW = false; tilt.trx = 0; tilt.tryy = 13; });
+  wheel.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = wheel.getBoundingClientRect(); const nx = (e.clientX - b.left) / b.width - .5, ny = (e.clientY - b.top) / b.height - .5; tilt.tryy = 13 + nx * -12; tilt.trx = ny * -9; });
   wheel.addEventListener('pointerdown', e => { if (e.target.closest('.wheel__info')) return; drag = { y:e.clientY, x:e.clientX, t:performance.now(), type:e.pointerType }; moved = false; });
   addEventListener('pointermove', e => {
     if (!drag) return; const dy = e.clientY - drag.y, dx = e.clientX - drag.x, d = drag.type === 'touch' ? -dx * .32 : dy / R * 57.3; const dt = Math.max(16, performance.now() - drag.t) / 1000;
@@ -3168,6 +3235,7 @@ function initWheel(){
     vel += (target - vel) * Math.min(1, s * (hoverW ? 2.2 : 4)); vel = Math.max(-240, Math.min(240, vel));
     if (!drag) rot += vel * s;
     if (!hoverW && !drag && fine && Math.abs(vel) < 2) { const nr = Math.round(rot / step) * step; rot += (nr - rot) * Math.min(1, s * 6); }
+    tilt.rx += (tilt.trx - tilt.rx) * Math.min(1, s * 5); tilt.ry += (tilt.tryy - tilt.ry) * Math.min(1, s * 5);
     layout();
   });
   wheelAPI = { relayout(){ measure(); frontN = -1; layout(); }, relabel(){ const n = frontN; frontN = -1; if (n > -1) { setFront(n); } } };
