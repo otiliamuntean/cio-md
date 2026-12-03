@@ -197,7 +197,7 @@ body.menu-open .mmenu{clip-path:inset(0 0 0 0);pointer-events:auto}
 .hero__word .chw{overflow:hidden;display:inline-block;flex-shrink:0;padding:.04em .015em 0}
 .foot__big>span{flex-shrink:0}
 .hero__script{position:absolute;right:2%;bottom:-.32em;font-family:var(--f-serif);font-style:italic;font-weight:300;
-  font-size:clamp(40px,8.6vw,160px);line-height:1;color:var(--gold-hi);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35);pointer-events:none}
+  font-size:clamp(40px,8.6vw,160px);line-height:1;color:var(--gold-hi);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35);pointer-events:none;z-index:4}
 .hero__script .mask{padding:0 .08em .15em}
 
 .hero__bottom{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:24px;align-items:end;border-top:1px solid var(--line-dark);padding-top:20px;font-size:12.5px}
@@ -405,6 +405,7 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .pill-st.av{background:rgba(94,140,108,.18);color:#9fd0ad}
 .pill-st.rs{background:rgba(217,184,142,.16);color:#E5C49A}
 .pill-st.sd{background:rgba(255,255,255,.1);color:rgba(244,241,234,.7)}
+.seq__ld{display:none!important}
 .sp-hint{display:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-top:12px;text-align:center}
 
 /* house cards strip */
@@ -668,7 +669,6 @@ body:not(.is-light) .btn .arr svg{color:var(--ink)}
 .lg .lg-a path{fill:none;stroke:currentColor;stroke-width:5.4;stroke-linecap:butt;stroke-linejoin:miter}
 .lg .lg-houses{font-family:'Jost','Plus Jakarta Sans',sans-serif;font-weight:400;font-size:17px;letter-spacing:10px;fill:currentColor;text-anchor:middle}
 .lg .lg-bird path{fill:currentColor}
-.lg .lg-bird .wing{transform-box:fill-box;transform-origin:100% 100%}
 
 /* =========================================================
    PRELOADER v3
@@ -1277,7 +1277,7 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
     </nav>
     <div class="menu__side">
       <div class="mh" id="mh">
-        <div class="mh__top"><span class="eyebrow" data-i18n="menu.houses">Cele 14 case · alege una</span>
+        <div class="mh__top"><span class="eyebrow" data-i18n="menu.houses">Cele 14 case</span>
           <span class="mh__leg"><span><i class="dot-av"></i><span data-i18n="st.av">Disponibilă</span></span><span><i class="dot-rs"></i><span data-i18n="st.rs">Rezervată</span></span><span><i class="dot-sd"></i><span data-i18n="st.sd">Vândută</span></span></span></div>
         <div class="mh__row" id="mhTop"></div>
         <div class="mh__street"><span>str. Ciocârliei 27/3</span></div>
@@ -1338,7 +1338,7 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
       </div>
     </div>
   </div>
-  <div class="scrollcue"><span data-i18n="hero.scroll">Derulează</span><i></i></div>
+  <div class="scrollcue"><i></i></div>
 </section>
 
 <!-- ================= 01 PHILOSOPHY (LIGHT) ================= -->
@@ -1398,8 +1398,6 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
       <img src="assets/sk/header.webp" alt="Schița fațadei unei case Ciocârliei Houses">
       <div class="lens__col" id="lensCol" style="background-image:url('assets/header.webp')"></div>
       <div class="lens__ring" id="lensRing"></div>
-      <span class="lens__hint" data-i18n="lens.hint">Mută cursorul peste schiță · clic pentru a colora tot desenul</span>
-      <span class="lens__tag" data-i18n="lens.tag">Casa, așa cum a fost gândită</span>
     </div>
   </div>
 </section>
@@ -1412,7 +1410,6 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
         <div class="sec-idx" style="margin-bottom:22px"><span class="n">02</span><span class="l"></span><span class="eyebrow" data-i18n="sp.idx">Fișa proiectului</span></div>
         <h2 class="h-2 reveal-lines" data-i18n-html="sp.h">Detaliile care<br><em>fac diferența.</em></h2>
       </div>
-      <p class="reveal" data-i18n="sp.p">Atinge punctele luminoase de pe fațada Casei 7 pentru a vedea fișa fiecărui element.</p>
     </div>
     <div class="spots__imgwrap">
       <div class="spots__img" id="spotImg" style="background-image:url('assets/facade-7.webp')">
@@ -1515,7 +1512,6 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
     <div class="sec-head">
       <div class="sec-idx"><span class="n">03</span><span class="l"></span><span class="eyebrow" data-i18n="cat.idx">Plan general</span></div>
       <h2 class="h-display reveal-lines" data-i18n-html="cat.h">Alege-ți locul.<br><em>Paisprezece</em> case.</h2>
-      <p class="reveal" data-i18n="cat.p">Treci cu mouse-ul peste plan și apasă pe un lot pentru galerie, planul casei și preț. Darea în exploatare: iunie 2027.</p>
     </div>
 
     <div class="sp-bar">
@@ -1542,12 +1538,10 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
         </svg>
       </div>
     </div>
-    <p class="sp-hint" data-i18n="cat.hint">← glisează planul →</p>
 
     <div class="wheel" id="wheel" aria-label="Cele 14 case, într-un cerc">
       <div class="wheel__info" id="wInfo"></div>
       <div class="wheel__ring" id="hcRow"></div>
-      <span class="wheel__hint" data-i18n="wheel.hint">Stai cu mouse-ul pe cerc ca să se rotească · trage ca să alegi</span>
     </div>
   </div>
 
@@ -1594,7 +1588,6 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
   <div class="hg__pin" id="hgPin">
     <div class="hg__head">
       <h2 data-i18n-html="gal.h">Fiecare casă,<br><em>din apropiere.</em></h2>
-      <p data-i18n="gal.p">Randări oficiale · derulează</p>
     </div>
     <div class="hg__track" id="hgTrack"></div>
     <div class="hg__bar"><i id="hgBar"></i></div>
@@ -1646,7 +1639,6 @@ body.is-light .cu.is-frame .cu__box{background:rgba(139,106,62,.07)}
           <img class="mapv__img osm" src="assets/map-osm.webp" alt="Harta străzilor din zona Telecentru – Valea Morilor, Chișinău" draggable="false">
           <svg class="mapv__svg" id="mapSvg" viewBox="0 0 2284 2221" preserveAspectRatio="none"><circle id="mapRadius" r="0"/><line id="mapRoute" x1="0" y1="0" x2="0" y2="0"/></svg>
         </div>
-        <span class="mapv__hint" data-i18n="map.hint">Trage pentru a explora</span>
         <div class="mapv__ctrl"><button id="mzIn" aria-label="Mărește">+</button><button id="mzOut" aria-label="Micșorează">−</button><button id="mzHome" aria-label="Centrează pe proiect"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5"/><path d="M8 0v4M8 12v4M0 8h4M12 8h4"/></svg></button></div>
         <div class="mapv__card" id="mapCard" aria-live="polite"></div>
         <div class="mapv__attr">© OpenStreetMap contributors · Imagini satelit © Esri</div>
@@ -1795,27 +1787,27 @@ const POIS = [
 const I18N = {
   ru:{ 'nav.home':'Главная','nav.arch':'Архитектура','nav.props':'Дома','nav.loc':'Локация','nav.contact':'Контакты','nav.cta':'Записаться <span class="long">на просмотр</span>',
     'hero.k1':'Кишинёв · Валя Морилор','hero.k2':'Четырнадцать авторских домов, где свет, камень и тишина парка становятся частью каждого дня.','hero.sound':'Звук OFF','hero.film':'Смотреть фильм',
-    'hero.b1':'Архитектура со смыслом рядом с парком. Закрытый квартал из 14 вилл для тех, кто выбирает тишину, не отказываясь от города.','hero.b2':'Двухуровневые дома с панорамными террасами, частным двором и садом.','hero.b3':'на машине до парка Валя Морилор, он примерно в 500 м. До центра города 3 км.','hero.scroll':'Листайте',
+    'hero.b1':'Архитектура со смыслом рядом с парком. Закрытый квартал из 14 вилл для тех, кто выбирает тишину, не отказываясь от города.','hero.b2':'Двухуровневые дома с панорамными террасами, частным двором и садом.','hero.b3':'на машине до парка Валя Морилор, он примерно в 500 м. До центра города 3 км.',
     'philo.idx':'Философия и архитектура','philo.h':'Дома, которые дышат<br><em>вместе с</em> парком.','philo.lead':'Мы начали с простого вопроса: каким должен быть дом, который не спорит с природой, а <em>продолжает</em> её? Ответ — в спокойных горизонталях, честных материалах и окнах, превращающих каждое время года в картину.',
     'philo.p1':'Каждый из четырнадцати домов задуман как самостоятельный архитектурный объект: чистый объём, выверенные пропорции и прямая связь интерьера, террасы и сада.','philo.p2':'Ничего декоративного. Всё выбрано так, чтобы красиво стареть.',
     'mat.1':'Натуральный камень','mat.1d':'Вентфасад','mat.2':'Термодерево','mat.2d':'Ламели и потолки','mat.3':'Панорамные окна','mat.3d':'Алюминий, трёхкамерный стеклопакет','mat.4':'Просторные террасы','mat.4d':'До 48 м² снаружи',
     'st.1':'Индивидуальных домов','st.2':'Полезная площадь','st.3':'До парка','st.4':'Средний участок',
-    'sp.idx':'Паспорт проекта','sp.h':'Детали, которые<br><em>решают всё.</em>','sp.p':'Нажмите на светящиеся точки, чтобы узнать о конструктивных решениях Виллы Panorama.','hs.0':'Вентфасад','hs.1':'Панорамная терраса','hs.2':'Тройной стеклопакет','hs.3':'Частный сад',
+    'sp.idx':'Паспорт проекта','sp.h':'Детали, которые<br><em>решают всё.</em>','hs.0':'Вентфасад','hs.1':'Панорамная терраса','hs.2':'Тройной стеклопакет','hs.3':'Частный сад',
     'split.h':'Оазис<br>тишины','split.p':'Закрытый квартал с пешеходными аллеями, мягкой подсветкой и зрелой зеленью.','fac.0':'Парк Валя Морилор','fac.1':'Панорамные террасы','fac.2':'Частный двор','fac.3':'Лаунж-зона','fac.4':'Охрана 24/7','split.btn':'Смотреть планировки',
-    'cat.idx':'Дома','cat.h':'Четыре типологии.<br><em>Один</em> стандарт.','cat.p':'Выберите виллу, чтобы увидеть планировку обоих этажей.','plan.0':'Первый этаж','plan.1':'Второй этаж','cat.btn':'Запросить техпаспорт','cat.note':'Цены по запросу',
+    'cat.idx':'Дома','cat.h':'Четыре типологии.<br><em>Один</em> стандарт.','plan.0':'Первый этаж','plan.1':'Второй этаж','cat.btn':'Запросить техпаспорт','cat.note':'Цены по запросу',
     'loc.idx':'Локация и стиль жизни','loc.h':'Близко ко всему.<br><em>Далеко от</em> шума.','loc.leg':'Схема · время на машине / пешком','loc.q':'Утро начинается с пробежки у озера, вечер заканчивается на террасе с огнями города на горизонте. <em>Между ними — именно та жизнь, о которой вы мечтаете.</em>',
     'ct.idx':'Частный просмотр','ct.h':'Ждём вас<br><em>дома.</em>','ct.p':'Запишитесь на персональный визит. Консультант покажет дома, материалы и участок — в вашем ритме.','ct.tel':'Телефон','ct.adr':'Адрес','ct.adrv':'ул. Чокырлией 27/3, Кишинёв','ct.hrs':'Сдача в эксплуатацию','ct.hrsv':'Июнь 2027',
     'f.name':'Имя и фамилия','f.phone':'Телефон','f.email':'Email (необязательно)','f.date':'Удобная дата','f.interest':'Меня интересует','f.msg':'Сообщение','f.note':'Ваши данные конфиденциальны и используются только для связи с вами.','f.send':'Отправить заявку','f.ok':'Спасибо.','f.okp':'Заявка принята. Мы свяжемся с вами в течение 24 часов.','ft.nav':'Навигация','loader':'Современная архитектура в ритме природы. Валя Морилор, Кишинёв.' },
   en:{ 'nav.home':'Home','nav.arch':'Architecture','nav.props':'Residences','nav.loc':'Location','nav.contact':'Contact','nav.cta':'Book a <span class="long">private viewing</span>',
     'hero.k1':'Chișinău · Valea Morilor','hero.k2':'Fourteen signature houses where light, stone and the calm of the park become part of everyday life.','hero.sound':'Sound OFF','hero.film':'Watch the full film',
-    'hero.b1':'Meaningful architecture by the park. A private enclave of 14 villas for those who choose quiet without giving up the city.','hero.b2':'Two-level houses with panoramic terraces, a private courtyard and garden.','hero.b3':'by car to Valea Morilor Park, about 500 m away. The city centre is 3 km away.','hero.scroll':'Scroll',
+    'hero.b1':'Meaningful architecture by the park. A private enclave of 14 villas for those who choose quiet without giving up the city.','hero.b2':'Two-level houses with panoramic terraces, a private courtyard and garden.','hero.b3':'by car to Valea Morilor Park, about 500 m away. The city centre is 3 km away.',
     'philo.idx':'Philosophy & Architecture','philo.h':'Houses that breathe<br><em>with</em> the park.','philo.lead':'We began with a simple question: what does a house look like when it does not compete with nature, but <em>continues</em> it? The answer lies in calm horizontals, honest materials and windows that turn every season into a painting.',
     'philo.p1':'Each of the fourteen houses is conceived as a standalone piece of architecture: pure volume, calibrated proportions and a direct relationship between interior, terrace and garden.','philo.p2':'Nothing is decorative. Everything is chosen to age beautifully.',
     'mat.1':'Natural stone','mat.1d':'Ventilated façade','mat.2':'Thermo-treated wood','mat.2d':'Louvres & ceilings','mat.3':'Panoramic windows','mat.3d':'Aluminium, triple glazing','mat.4':'Generous terraces','mat.4d':'Up to 48 m² outdoor',
     'st.1':'Individual houses','st.2':'Living area','st.3':'To the park','st.4':'Average plot',
-    'sp.idx':'Project sheet','sp.h':'The details that<br><em>make the difference.</em>','sp.p':'Tap the glowing points to discover the building solutions of Villa Panorama.','hs.0':'Ventilated façade','hs.1':'Panoramic terrace','hs.2':'Triple glazing','hs.3':'Private garden',
+    'sp.idx':'Project sheet','sp.h':'The details that<br><em>make the difference.</em>','hs.0':'Ventilated façade','hs.1':'Panoramic terrace','hs.2':'Triple glazing','hs.3':'Private garden',
     'split.h':'An oasis<br>of calm','split.p':'A gated enclave with pedestrian alleys, ambient lighting and mature greenery.','fac.0':'Valea Morilor Park','fac.1':'Panoramic terraces','fac.2':'Private courtyard','fac.3':'Lounge area','fac.4':'24/7 Security','split.btn':'Explore the plans',
-    'cat.idx':'Residences','cat.h':'Four typologies.<br><em>One</em> standard.','cat.p':'Select a villa to see the layout of both levels.','plan.0':'Ground floor','plan.1':'Upper floor','cat.btn':'Request the spec sheet','cat.note':'Prices on request',
+    'cat.idx':'Residences','cat.h':'Four typologies.<br><em>One</em> standard.','plan.0':'Ground floor','plan.1':'Upper floor','cat.btn':'Request the spec sheet','cat.note':'Prices on request',
     'loc.idx':'Location & lifestyle','loc.h':'Close to everything.<br><em>Far from</em> the noise.','loc.leg':'Indicative map · drive / walk times','loc.q':'Mornings begin with a run by the lake, evenings end on the terrace with the city glowing on the horizon. <em>In between — exactly the life you want.</em>',
     'ct.idx':'Private viewing','ct.h':'Welcome<br><em>home.</em>','ct.p':'Book a personal visit. A consultant will walk you through the houses, materials and land — at your own pace.','ct.tel':'Phone','ct.adr':'Address','ct.adrv':'27/3 Ciocârliei St., Chișinău','ct.hrs':'Completion','ct.hrsv':'June 2027',
     'f.name':'Full name','f.phone':'Phone','f.email':'Email (optional)','f.date':'Preferred date','f.interest':'I am interested in','f.msg':'Message','f.note':'Your data stays confidential and is used only to contact you.','f.send':'Send request','f.ok':'Thank you.','f.okp':'Your request has been received. We will contact you within 24 hours.','ft.nav':'Navigate','loader':'Contemporary architecture in rhythm with nature. Valea Morilor, Chișinău.' }
@@ -1824,25 +1816,25 @@ Object.assign(I18N.ru, {
   'nav.park':'Парк','nav.gal':'Галерея',
   'hero.k2':'Жилой ансамбль из 14 индивидуальных домов, где уединение, тишина и комфорт сочетаются с близостью города.',
   'hero.b3':'на машине до парка Валя Морилор (около 1,1 км). Лесопарк Schinoasa начинается у самого проекта.','st.3':'На машине до парка',
-  'lens.idx':'От эскиза к реальности','lens.h':'От эскиза<br><em>к дому.</em>','lens.p':'Идеально для семей, ищущих изысканный, современный и безопасный образ жизни.','lens.hint':'Ведите курсор по эскизу · клик, чтобы раскрасить всё','lens.tag':'Дом, каким он задуман',
+  'lens.idx':'От эскиза к реальности','lens.h':'От эскиза<br><em>к дому.</em>','lens.p':'Идеально для семей, ищущих изысканный, современный и безопасный образ жизни.',
   'park.t1':'Парк','park.t2':'Валя Морилор','park.p':'Основан в 1950 году на берегу озера, парк — памятник ландшафтной архитектуры национального значения. Проект разработан под руководством архитектора Роберта Курца. Лесопарк Schinoasa начинается рядом с Ciocârliei Houses.','park.s1':'год основания','park.s2':'входа в парк','park.s3':'от Ciocârliei Houses','park.ph':'Спутниковое изображение © Esri · Данные: Wikipedia',
   'seq.1e':'Кишинёв · вид сверху','seq.1h':'Город<br><em>с высоты.</em>','seq.1p':'Телецентр, примерно в 3 км от центра города.',
   'seq.2e':'Валя Морилор','seq.2h':'Между озером<br><em>и лесом.</em>','seq.2p':'Парк и озеро в 1,1 км. Лесопарк Schinoasa начинается рядом с проектом.',
   'seq.3e':'ул. Чокырлией 27/3','seq.3h':'Четырнадцать<br><em>участков.</em>','seq.3p':'Два ряда домов по обе стороны внутренней улицы.',
   'seq.4e':'Дом 7 · P+1E','seq.4h':'И вы<br><em>дома.</em>','seq.4p':'273 м² застройки, 503 м² участка, гараж на две машины.',
-  'wheel.hint':'Наведите курсор на круг, чтобы он вращался · потяните, чтобы выбрать','gal.h':'Каждый дом<br><em>вблизи.</em>','gal.p':'Официальные визуализации · листайте','ct.h':'Добро пожаловать<br><em>в новый дом.</em>',
-  'nav.sound':'Звук','nav.menu':'Меню','nav.det':'Детали','nav.life':'Образ жизни','nav.plan':'Генплан','nav.site':'Дневник стройки','menu.houses':'14 домов · выберите свой',
+  'gal.h':'Каждый дом<br><em>вблизи.</em>','ct.h':'Добро пожаловать<br><em>в новый дом.</em>',
+  'nav.sound':'Звук','nav.menu':'Меню','nav.det':'Детали','nav.life':'Образ жизни','nav.plan':'Генплан','nav.site':'Дневник стройки','menu.houses':'14 домов',
   'yt.idx':'Дневник стройки','yt.h':'Строим<br><em>у вас на глазах.</em>','yt.p':'Презентационный фильм и съёмки с дрона со стройки, опубликованные на канале Ciocârliei Houses.','yt.f':'Презентационный <em>фильм</em>','yt.all':'Все видео на YouTube',
-  'map.sat':'Спутник','map.osm':'Карта','map.gm':'Открыть в Google Maps','map.hint':'Перетащите, чтобы исследовать',
+  'map.sat':'Спутник','map.osm':'Карта','map.gm':'Открыть в Google Maps',
   'loc.q':'Утро начинается с прогулки по Валя Морилор, вечер заканчивается на террасе с огнями города на горизонте. <em>Между ними — именно та жизнь, о которой вы мечтаете.</em>',
   'hero.n1':'Июнь 2027','hero.b1':'Сдача в эксплуатацию. Закрытый ансамбль из 14 домов для семей, которые выбирают тишину, не отказываясь от города.',
   'hero.b2':'Двухуровневые дома с террасой, гаражом на две машины и частным двором 415–533 м².','hero.pause':'Пауза',
   'philo.p1':'Каждый из четырнадцати домов задуман как самостоятельный архитектурный объект: чистые объёмы, спокойные пропорции и прямая связь гостиной, террасы и сада.',
   'philo.p2':'Две типологии: семь домов с первым и вторым этажом (P+1E) и семь домов с цокольным и первым этажом (D+P), вписанных в рельеф.',
   'mat.1':'Натуральный камень','mat.1d':'Облицовка фасада в тонах травертина','mat.2':'Антрацит и дерево','mat.2d':'Тёмные объёмы, тёплые акценты','mat.3':'Панорамные окна','mat.3d':'Остекление от пола до потолка','mat.4':'Терраса и двойной гараж','mat.4d':'В каждом доме',
-  'st.2':'Площадь дома','st.4':'Частный участок','sp.p':'Нажмите на светящиеся точки на фасаде Дома 7, чтобы открыть карточку каждого элемента.',
+  'st.2':'Площадь дома','st.4':'Частный участок',
   'hs.0':'Каменный фасад','hs.1':'Балкон на втором этаже','hs.2':'Панорамное остекление','hs.3':'Частный двор','fac.4':'Частный въезд',
-  'cat.idx':'Генплан','cat.h':'Выберите своё место.<br><em>Четырнадцать</em> домов.','cat.p':'Наведите на план и нажмите на участок, чтобы открыть галерею, план дома и цену. Сдача: июнь 2027.','cat.hint':'← листайте план →',
+  'cat.idx':'Генплан','cat.h':'Выберите своё место.<br><em>Четырнадцать</em> домов.',
   'cat.f0':'Все','cat.f1':'1-й + 2-й этаж','cat.f2':'цоколь + 1-й этаж','cat.f3':'Свободные','cat.site':'Генплан','st.av':'Свободен','st.rs':'Забронирован','st.sd':'Продан',
   'cat.plan':'Смотреть план дома','cat.btn':'Записаться на просмотр','cat.note':'Цены указаны по данным ciocarliei.md','f.interest':'Меня интересует'
 });
@@ -1850,25 +1842,25 @@ Object.assign(I18N.en, {
   'nav.park':'The park','nav.gal':'Gallery',
   'hero.k2':'A residential ensemble of 14 individual houses, where privacy, calm and comfort meet the closeness of the city.',
   'hero.b3':'by car to Valea Morilor Park (about 1.1 km). The Schinoasa forest park begins right next to the site.','st.3':'By car to the park',
-  'lens.idx':'From sketch to reality','lens.h':'From sketch<br><em>to house.</em>','lens.p':'Ideal for families who seek a refined, modern and safe way of living.','lens.hint':'Move the cursor over the sketch · click to colour it all','lens.tag':'The house, as it was imagined',
+  'lens.idx':'From sketch to reality','lens.h':'From sketch<br><em>to house.</em>','lens.p':'Ideal for families who seek a refined, modern and safe way of living.',
   'park.t1':'The park','park.t2':'Valea Morilor','park.p':'Founded in 1950 on the lakeshore, the park is a national-importance landscape architecture monument. Its design was led by architect Robert Kurz. The Schinoasa forest park begins right next to Ciocârliei Houses.','park.s1':'year founded','park.s2':'park entrances','park.s3':'from Ciocârliei Houses','park.ph':'Satellite imagery © Esri · Data: Wikipedia',
   'seq.1e':'Chișinău · aerial view','seq.1h':'The city,<br><em>from above.</em>','seq.1p':'Telecentru, about 3 km from the city centre.',
   'seq.2e':'Valea Morilor','seq.2h':'Between lake<br><em>and forest.</em>','seq.2p':'The park and lake are 1.1 km away. The Schinoasa forest park begins next to the site.',
   'seq.3e':'27/3 Ciocârliei St.','seq.3h':'Fourteen<br><em>plots.</em>','seq.3p':'Two rows of houses on either side of the inner street.',
   'seq.4e':'House 7 · P+1E','seq.4h':'And you are<br><em>home.</em>','seq.4p':'273 m² built, 503 m² plot, a garage for two cars.',
-  'wheel.hint':'Hover the circle to make it spin · drag to choose','gal.h':'Every house,<br><em>up close.</em>','gal.p':'Official renders · scroll','ct.h':'Come home<br><em>to a new house.</em>',
-  'nav.sound':'Sound','nav.menu':'Menu','nav.det':'Details','nav.life':'Lifestyle','nav.plan':'Site plan','nav.site':'Site journal','menu.houses':'14 houses · pick yours',
+  'gal.h':'Every house,<br><em>up close.</em>','ct.h':'Come home<br><em>to a new house.</em>',
+  'nav.sound':'Sound','nav.menu':'Menu','nav.det':'Details','nav.life':'Lifestyle','nav.plan':'Site plan','nav.site':'Site journal','menu.houses':'14 houses',
   'yt.idx':'Site journal','yt.h':'Built<br><em>in plain sight.</em>','yt.p':'The presentation film and drone footage from the building site, published on the Ciocârliei Houses channel.','yt.f':'The presentation <em>film</em>','yt.all':'All films on YouTube',
-  'map.sat':'Satellite','map.osm':'Map','map.gm':'Open in Google Maps','map.hint':'Drag to explore',
+  'map.sat':'Satellite','map.osm':'Map','map.gm':'Open in Google Maps',
   'loc.q':'Mornings begin with a walk through Valea Morilor, evenings end on the terrace with the city glowing on the horizon. <em>In between, exactly the life you want.</em>',
   'hero.n1':'June 2027','hero.b1':'Completion date. A private enclave of 14 houses for families who choose quiet without giving up the city.',
   'hero.b2':'Two-level houses with a terrace, a double garage and a private courtyard of 415–533 m².','hero.pause':'Pause',
   'philo.p1':'Each of the fourteen houses is conceived as a standalone piece of architecture: pure volumes, calm proportions and a direct link between living room, terrace and garden.',
   'philo.p2':'Two typologies: seven houses with ground and upper floor (P+1E) and seven with lower ground and ground floor (D+P), following the slope of the land.',
   'mat.1':'Natural stone','mat.1d':'Travertine-toned façade cladding','mat.2':'Anthracite & wood','mat.2d':'Dark volumes, warm accents','mat.3':'Panoramic windows','mat.3d':'Floor-to-ceiling glazing','mat.4':'Terrace & double garage','mat.4d':'In every house',
-  'st.2':'Built area','st.4':'Private plot','sp.p':'Tap the glowing points on the façade of House 7 to open the sheet for each element.',
+  'st.2':'Built area','st.4':'Private plot',
   'hs.0':'Stone façade','hs.1':'Upper balcony','hs.2':'Panoramic glazing','hs.3':'Private courtyard','fac.4':'Private access',
-  'cat.idx':'Site plan','cat.h':'Choose your place.<br><em>Fourteen</em> houses.','cat.p':'Hover the plan and tap a plot to open its gallery, floor plan and price. Completion: June 2027.','cat.hint':'← swipe the plan →',
+  'cat.idx':'Site plan','cat.h':'Choose your place.<br><em>Fourteen</em> houses.',
   'cat.f0':'All','cat.f1':'ground + upper','cat.f2':'lower ground + ground','cat.f3':'Available','cat.site':'Site plan','st.av':'Available','st.rs':'Reserved','st.sd':'Sold',
   'cat.plan':'View the house plan','cat.btn':'Book a viewing','cat.note':'Prices as listed on ciocarliei.md','f.interest':'I am interested in'
 });
@@ -2575,21 +2567,25 @@ const LAND = { x:346, y:86, scale:.4 };
 $$('[data-logo]').forEach(el => {
   el.innerHTML = logoSVG();
   const b = $('.lg-bird', el);
-  if (hasG) { gsap.set(b, { transformOrigin:'50% 60%', x:LAND.x, y:LAND.y, scale:LAND.scale }); gsap.set($$('.wing', el), { scaleY:.3, transformOrigin:'100% 100%' }); }
+  if (hasG) { gsap.set(b, { transformOrigin:'50% 60%', x:LAND.x, y:LAND.y, scale:LAND.scale }); }
   else b.setAttribute('transform', `translate(${LAND.x} ${LAND.y}) scale(${LAND.scale})`);
+  wingSet(el, .25);
 });
 fitAll && setTimeout(fitAll, 0);
 
-function flapOn(root, speed = .1){ return gsap.fromTo($$('.wing', root), { scaleY:1 }, { scaleY:-.55, duration:speed, repeat:-1, yoyo:true, ease:'sine.inOut', transformOrigin:'100% 100%' }); }
-function fold(root){ gsap.to($$('.wing', root), { scaleY:.25, duration:.3, transformOrigin:'100% 100%' }); }
+/* wings pivot on a hinge point sitting inside the body, so they can never come apart from it */
+function wingSet(root, v){ root._ws = v; const t = `translate(6 -5.5) scale(1 ${v.toFixed(3)}) translate(-6 5.5)`; $$('.wing', root).forEach(w => w.setAttribute('transform', t)); }
+function wingTo(root, v, d){ const o = { v:root._ws ?? .25 }; return gsap.to(o, { v, duration:d, ease:'power2.out', onUpdate:() => wingSet(root, o.v) }); }
+function flapOn(root, speed = .1){ const o = { v:1 }; return gsap.fromTo(o, { v:1 }, { v:-.55, duration:speed, repeat:-1, yoyo:true, ease:'sine.inOut', onUpdate:() => wingSet(root, o.v) }); }
+function fold(root){ return wingTo(root, .25, .3); }
 /* the lark comes in from the left, glides, flares with a few quick wing beats and settles inside the Â */
 function glideIn(tl, root, t0, dur){
-  const bird = $('.lg-bird', root), wings = $$('.wing', root);
+  const bird = $('.lg-bird', root);
   tl.add(() => { root._f && root._f.kill(); gsap.set(bird, { x:-130, y:-26, scale:1, rotation:0, opacity:1 }); root._f = flapOn(root, .11); }, t0);
   if (hasMP) tl.to(bird, { duration:dur, ease:'power1.inOut', motionPath:{ path:[{x:-130,y:-26},{x:50,y:-34},{x:180,y:0},{x:285,y:52},{x:LAND.x - 14,y:LAND.y - 14},{x:LAND.x,y:LAND.y}], curviness:1.2, autoRotate:true } }, t0);
   else tl.to(bird, { x:LAND.x, y:LAND.y, duration:dur, ease:'power2.inOut' }, t0);
   tl.to(bird, { scale:LAND.scale, duration:.8, ease:'power2.in' }, t0 + dur - .8)
-    .add(() => { root._f && root._f.kill(); gsap.to(wings, { scaleY:.72, duration:.35, transformOrigin:'100% 100%' }); }, t0 + .55)
+    .add(() => { root._f && root._f.kill(); wingTo(root, .72, .35); }, t0 + .55)
     .add(() => { root._f = flapOn(root, .07); }, t0 + dur - .45)
     .to(bird, { rotation:0, duration:.3, ease:'power2.out' }, t0 + dur - .1)
     .add(() => { root._f && root._f.kill(); fold(root); }, t0 + dur + .1);
@@ -2756,7 +2752,7 @@ const Amb = (() => {
   function pan(node, amt = .7){ if (!ctx.createStereoPanner) return node; const p = ctx.createStereoPanner(); p.pan.value = rnd(-amt, amt); node.connect(p); return p; }
   function init(){
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) throw new Error('no-audio');
-    ctx = new AC();
+    ctx = new AC(); ctx.onstatechange = () => { api.onchange && api.onchange(); };
     master = ctx.createGain(); master.gain.value = 0;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3.5; comp.attack.value = .02; comp.release.value = .4;
     const make = ctx.createGain(); make.gain.value = .72;                     // make-up gain: the sources below are gentle, this brings them to a clearly audible level
@@ -2817,16 +2813,22 @@ const Amb = (() => {
       o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02); t += d + rnd(.015, .06);
     }
   }
-  function loop(fn, a, b, first){ const r = () => { if (!on) return; fn(); timers.push(setTimeout(r, rnd(a, b))); }; timers.push(setTimeout(r, first == null ? rnd(a, b) * .4 : first)); }
-  function start(){
-    if (!ctx) init(); ctx.resume(); on = true;
+  const running = () => ctx && ctx.state === 'running';
+  function loop(fn, a, b, first){ const r = () => { if (!on) return; if (running()) fn(); timers.push(setTimeout(r, rnd(a, b))); }; timers.push(setTimeout(r, first == null ? rnd(a, b) * .4 : first)); }
+  function begin(){
     master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(.95, ctx.currentTime + 1.6);
-    pad(); timers.push(setInterval(() => on && pad(), 8000));
+    pad();
+  }
+  function start(){
+    if (!ctx) init(); on = true; Promise.resolve(ctx.resume()).catch(() => {});
+    if (running()) begin(); else { const h = () => { if (running() && on) { ctx.removeEventListener('statechange', h); begin(); } }; ctx.addEventListener('statechange', h); }
+    timers.push(setInterval(() => { if (on && running()) pad(); }, 8000));
     loop(pluck, 520, 1250, 700); loop(bell, 3600, 7500, 2500); loop(lark, 6500, 13000, 4200);
   }
   function stop(){ on = false; timers.forEach(x => { clearTimeout(x); clearInterval(x); }); timers = []; if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, .3); } }
   document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
-  return { toggle(){ on ? stop() : start(); return on; }, state:() => ctx ? ctx.state : 'none', get on(){ return on; } };
+  const api = { toggle(){ on ? stop() : start(); return on; }, start, resume(){ ctx && Promise.resolve(ctx.resume()).catch(() => {}); }, state:() => ctx ? ctx.state : 'none', get on(){ return on; }, onchange:null };
+  return api;
 })();
 let sndToastT;
 function sndToast(msg){
@@ -2834,15 +2836,28 @@ function sndToast(msg){
   if (!t) { t = document.createElement('div'); t.id = 'sndToast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   t.textContent = msg; t.classList.add('is-on'); clearTimeout(sndToastT); sndToastT = setTimeout(() => t.classList.remove('is-on'), 3200);
 }
-const SND_MSG = { ro:['Muzică ambientală pornită. Dacă nu auzi, crește volumul.', 'Muzica a fost oprită.', 'Browserul tău nu permite sunetul.', 'Apasă încă o dată ca să pornești sunetul.'],
-  ru:['Фоновая музыка включена. Если не слышно, прибавьте громкость.', 'Музыка выключена.', 'Ваш браузер не поддерживает звук.', 'Нажмите ещё раз, чтобы включить звук.'],
-  en:['Ambient music on. If you hear nothing, turn the volume up.', 'Music is off.', 'Your browser does not allow sound.', 'Tap once more to start the sound.'] };
-$('#snd').addEventListener('click', e => {
-  const btn = e.currentTarget, M = SND_MSG[LANG] || SND_MSG.ro; let on = false;
-  try { on = Amb.toggle(); } catch (err) { btn.classList.remove('is-on'); btn.setAttribute('aria-pressed', 'false'); sndToast(M[2]); return; }
-  btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); sndToast(on ? M[0] : M[1]);
-  if (on) setTimeout(() => { if (Amb.on && Amb.state() === 'suspended') { btn.classList.remove('is-on'); sndToast(M[3]); Amb.toggle(); } }, 700);
+const SND_MSG = { ro:['Muzică pornită', 'Muzică oprită', 'Browserul tău nu permite sunetul.'], ru:['Музыка включена', 'Музыка выключена', 'Ваш браузер не поддерживает звук.'], en:['Music on', 'Music off', 'Your browser does not allow sound.'] };
+const sndBtn = $('#snd'); let sndManualOff = false;
+function sndUI(){ const run = Amb.on && Amb.state() === 'running'; sndBtn.classList.toggle('is-on', run); sndBtn.setAttribute('aria-pressed', String(run)); }
+Amb.onchange = sndUI;
+sndBtn.addEventListener('click', () => {
+  const M = SND_MSG[LANG] || SND_MSG.ro;
+  if (Amb.on && Amb.state() !== 'running') { sndManualOff = false; Amb.resume(); return; }   // it was waiting for the browser's permission: this click is it
+  let on = false;
+  try { on = Amb.toggle(); } catch (err) { sndToast(M[2]); return; }
+  sndManualOff = !on; sndUI(); sndToast(on ? M[0] : M[1]);
 });
+/* autoplay: ask for the music right away; browsers only let sound begin after the first click, tap or key press, so that first gesture starts it */
+const SND_EVS = ['pointerdown', 'keydown', 'touchend', 'click'];
+function sndKick(e){
+  if (sndManualOff || (e.target && e.target.closest && e.target.closest('#snd'))) return;
+  try { if (!Amb.on) Amb.start(); else Amb.resume(); } catch (err) { return; }
+  if (Amb.state() === 'running') SND_EVS.forEach(ev => removeEventListener(ev, sndKick, true));
+  sndUI();
+}
+try { Amb.start(); } catch (err) {}
+SND_EVS.forEach(ev => addEventListener(ev, sndKick, { capture:true, passive:true }));
+sndUI();
 
 /* ---------- jurnal de șantier (official YouTube films) ---------- */
 const FILMS = [
